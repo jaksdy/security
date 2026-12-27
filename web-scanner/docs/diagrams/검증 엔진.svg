@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 790" font-family="'Malgun Gothic','Apple SD Gothic Neo',sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect width="1040" height="790" fill="#ffffff"/>
+  <text x="40" y="46" font-size="26" font-weight="700" fill="#0f172a">검증 엔진 구조 — AI 웹 취약점 스캐너</text>
+  <text x="40" y="72" font-size="14" fill="#64748b">AI(LLM)는 분류·우회 입력 제안, 최종 판정은 결정적 코드(oracle). 점검 21종, 모두 탐지만 한다.</text>
+
+  <!-- 파이프라인 -->
+  <g font-size="15" fill="#0f172a">
+    <rect x="40" y="104" width="150" height="60" rx="10" fill="#eef2ff" stroke="#6366f1"/>
+    <text x="115" y="130" text-anchor="middle" font-weight="700">크롤러</text>
+    <text x="115" y="150" text-anchor="middle" font-size="12" fill="#475569">엔드포인트·응답 수집</text>
+
+    <rect x="230" y="104" width="150" height="60" rx="10" fill="#eef2ff" stroke="#6366f1"/>
+    <text x="305" y="130" text-anchor="middle" font-weight="700">분류기 (plan)</text>
+    <text x="305" y="150" text-anchor="middle" font-size="12" fill="#475569">규칙 / LLM</text>
+
+    <rect x="420" y="104" width="170" height="60" rx="10" fill="#e0f2fe" stroke="#0284c7"/>
+    <text x="505" y="130" text-anchor="middle" font-weight="700">검증 엔진 (Engine)</text>
+    <text x="505" y="150" text-anchor="middle" font-size="12" fill="#475569">단위별로 점검 실행</text>
+
+    <rect x="630" y="104" width="160" height="60" rx="10" fill="#dcfce7" stroke="#16a34a"/>
+    <text x="710" y="128" text-anchor="middle" font-weight="700">oracle 판정</text>
+    <text x="710" y="149" text-anchor="middle" font-size="12" fill="#475569">결정적 코드 · 취약/아님</text>
+
+    <rect x="830" y="104" width="170" height="60" rx="10" fill="#f1f5f9" stroke="#475569"/>
+    <text x="915" y="128" text-anchor="middle" font-weight="700">Finding</text>
+    <text x="915" y="149" text-anchor="middle" font-size="12" fill="#475569">result.json → 보고서</text>
+
+    <g stroke="#475569" stroke-width="2" marker-end="url(#arr)">
+      <line x1="190" y1="134" x2="228" y2="134"/>
+      <line x1="380" y1="134" x2="418" y2="134"/>
+      <line x1="590" y1="134" x2="628" y2="134"/>
+      <line x1="790" y1="134" x2="828" y2="134"/>
+    </g>
+  </g>
+
+  <!-- 검증 엔진 확대: 점검 단위 3 -->
+  <rect x="40" y="210" width="960" height="400" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="60" y="242" font-size="16" font-weight="700" fill="#0f172a">점검 단위 (unit) — 같은 틀 Check 를 상속, run() 만 채운다</text>
+
+  <rect x="60" y="262" width="300" height="330" rx="12" fill="#ffffff" stroke="#0284c7"/>
+  <text x="76" y="290" font-size="15" font-weight="700" fill="#0369a1">site · 호스트마다 한 번</text>
+  <text x="76" y="312" font-size="12.5" fill="#475569">서버 설정 — 페이지마다 같은 결과</text>
+  <g font-size="13.5" fill="#0f172a">
+    <text x="76" y="340">OW-SH 보안 헤더</text>
+    <text x="76" y="362">OW-CK 쿠키 보안 속성</text>
+    <text x="76" y="384">OW-CO CORS 설정</text>
+    <text x="76" y="406">DI 디렉터리 인덱싱</text>
+    <text x="76" y="428">EP 에러 페이지 노출</text>
+    <text x="76" y="450">AE 관리자 페이지</text>
+    <text x="76" y="472">WM 불필요한 메서드</text>
+    <text x="76" y="494" font-weight="700" fill="#15803d">OW-VC 취약 버전 구성요소</text>
+    <text x="76" y="516" font-weight="700" fill="#15803d">IL 정보 노출 (가린 값만)</text>
+    <text x="76" y="538" font-weight="700" fill="#15803d">IS 세션 관리 · JWT</text>
+    <text x="76" y="560" font-weight="700" fill="#15803d">CC 권한 쿠키 변조</text>
+  </g>
+
+  <rect x="380" y="262" width="240" height="330" rx="12" fill="#ffffff" stroke="#9333ea"/>
+  <text x="396" y="290" font-size="15" font-weight="700" fill="#7e22ce">endpoint · 폼마다 한 번</text>
+  <text x="396" y="312" font-size="12.5" fill="#475569">폼 전체를 봐야 판단</text>
+  <g font-size="13.5" fill="#0f172a">
+    <text x="396" y="340">SN 데이터 평문 전송</text>
+    <text x="396" y="362" font-weight="700" fill="#15803d">CF CSRF (토큰·SameSite)</text>
+    <text x="396" y="384" font-weight="700" fill="#15803d">PV 프로세스 검증 (후보만)</text>
+  </g>
+
+  <rect x="640" y="262" width="340" height="330" rx="12" fill="#ffffff" stroke="#ea580c"/>
+  <text x="656" y="290" font-size="15" font-weight="700" fill="#c2410c">param · 분류된 파라미터만</text>
+  <text x="656" y="312" font-size="12.5" fill="#475569">분류기가 그 점검을 붙인 파라미터</text>
+  <g font-size="13.5" fill="#0f172a">
+    <text x="656" y="340">XS 크로스사이트 스크립트</text>
+    <text x="656" y="362">SI SQL 인젝션 (에러·불리언)</text>
+    <text x="656" y="384">FD 경로 조작</text>
+    <text x="656" y="406">CI 명령 인젝션 + LLM 우회 제안</text>
+    <text x="656" y="428" font-weight="700" fill="#15803d">OW-OR 오픈 리다이렉트</text>
+    <text x="656" y="450" font-weight="700" fill="#15803d">FU 파일 업로드 (무해 마커)</text>
+    <text x="656" y="472" font-weight="700" fill="#15803d">AC 접근 제어 (인증우회·IDOR)</text>
+    <text x="656" y="512" font-size="12" fill="#94a3b8">규칙 페이로드가 다 막히면 LLM 이 다음 입력 제안</text>
+    <text x="656" y="530" font-size="12" fill="#94a3b8">→ 전송·판정은 그대로 oracle. 파괴 명령 없음</text>
+  </g>
+
+  <text x="60" y="602" font-size="0"></text>
+  <g font-size="12" fill="#475569"><text x="760" y="242">초록 = 세션 3 추가 (9종)</text></g>
+
+  <!-- 원칙 띠 -->
+  <rect x="40" y="630" width="960" height="140" rx="12" fill="#0f172a"/>
+  <text x="60" y="660" font-size="15" font-weight="700" fill="#e2e8f0">지키는 원칙</text>
+  <g font-size="13.5" fill="#cbd5e1">
+    <text x="60" y="685">· 모든 요청은 ScopedClient 통과 — 허용 호스트 밖으로는 코드 차원에서 차단 · 탐지만 (파괴·무한 명령 금지)</text>
+    <text x="60" y="709">· 전제조건(auth 등) 없으면 건너뜀 · 한 점검 에러가 전체를 멈추지 않음 · oracle 은 네트워크·LLM 없이 받은 값만 봄</text>
+    <text x="60" y="733">· 정확도: DVWA 4단계(low~impossible) 정탐 21 · 오탐 0 · 미탐 0 (주입류 XS·SI·FD·CI + OW-OR)</text>
+    <text x="60" y="757">· 결과는 confirmed(확인) / candidate(후보, 사람·LLM 확인 필요)로 나눠 보고</text>
+  </g>
+</svg>

@@ -12,6 +12,7 @@
 | [CVE](cve/) | 오픈소스 취약점 분석·제보 (AI 보조 리서치 중심) |
 | [Web Scanner](web-scanner/) | LLM을 보조로 쓰는 웹 취약점 점검 도구 (설계 + 소스) |
 | [모바일 앱 진단](mobile/) | SSL Pinning 우회, anti-repackaging, 루팅·탈옥 탐지, Frida 환경 (대상 비식별) |
+| [학습 노트](learning/) | 웹·안드로이드·iOS·SSL Pinning·CVE 헌팅·CTF·AI 보안 주제별 점검 방법론 |
 
 ## 다루는 역량
 
