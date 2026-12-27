@@ -1,0 +1,18 @@
+# SSRF 연습 페이지(labs/compose.yaml 의 ssrf-lab) 점검용 스코프
+targets:
+  - http://127.0.0.1:4290/index.php
+allowed_hosts:
+  - 127.0.0.1:4290
+max_requests_per_second: 10
+max_pages: 20
+
+# SF 점검용 콜백 리스너
+#   listen       : 내 PC 에서만 열리게 127.0.0.1 에 묶음
+#   callback_url : 대상이 도커 컨테이너라서 컨테이너 안에서 내 PC 를 부르는 이름(host.docker.internal) 사용
+oob:
+  listen: 127.0.0.1:8765
+  callback_url: http://host.docker.internal:8765
+  wait_seconds: 3
+
+llm:
+  provider: none

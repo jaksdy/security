@@ -1,0 +1,3142 @@
+{
+  "meta": {
+    "tool": "webscanner-study/0.1",
+    "targets": [
+      "http://127.0.0.1:4300/index.jsp"
+    ],
+    "allowed_hosts": [
+      "127.0.0.1:4300"
+    ],
+    "started_at": "2026-12-01T17:03:31+09:00",
+    "finished_at": "2026-12-01T17:05:28+09:00",
+    "llm": "none",
+    "llm_calls": null,
+    "llm_cost_usd": null,
+    "requests": 1008,
+    "authenticated": true,
+    "second_account": true,
+    "oob": false,
+    "submit_forms": true,
+    "upload_files": false,
+    "browser_verify": true
+  },
+  "complete": true,
+  "results": [
+    {
+      "endpoint": {
+        "method": "GET",
+        "url": "http://127.0.0.1:4300/index.jsp",
+        "params": [],
+        "found_on": "http://127.0.0.1:4300/index.jsp",
+        "buttons": {},
+        "login_form": false
+      },
+      "plan": []
+    },
+    {
+      "endpoint": {
+        "method": "GET",
+        "url": "http://127.0.0.1:4300/search.jsp",
+        "params": [
+          {
+            "name": "q",
+            "location": "query",
+            "sample_value": "",
+            "input_type": "text"
+          }
+        ],
+        "found_on": "http://127.0.0.1:4300/index.jsp",
+        "buttons": {},
+        "login_form": false
+      },
+      "plan": [
+        {
+          "name": "q",
+          "type": "search",
+          "by": "rule",
+          "checks": [
+            {
+              "code": "CI",
+              "kisa": [
+                "CI"
+              ],
+              "name": "코드 인젝션",
+              "owasp": [
+                "A05"
+              ]
+            },
+            {
+              "code": "SI",
+              "kisa": [
+                "SI"
+              ],
+              "name": "SQL 인젝션",
+              "owasp": [
+                "A05"
+              ]
+            },
+            {
+              "code": "XS",
+              "kisa": [
+                "XS"
+              ],
+              "name": "크로스사이트 스크립트",
+              "owasp": [
+                "A05"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "endpoint": {
+        "method": "GET",
+        "url": "http://127.0.0.1:4300/mypage.jsp",
+        "params": [],
+        "found_on": "http://127.0.0.1:4300/mypage.jsp",
+        "buttons": {},
+        "login_form": false
+      },
+      "plan": []
+    },
+    {
+      "endpoint": {
+        "method": "GET",
+        "url": "http://127.0.0.1:4300/notice.jsp",
+        "params": [],
+        "found_on": "http://127.0.0.1:4300/notice.jsp",
+        "buttons": {},
+        "login_form": false
+      },
+      "plan": []
+    },
+    {
+      "endpoint": {
+        "method": "GET",
+        "url": "http://127.0.0.1:4300/cart.jsp",
+        "params": [],
+        "found_on": "http://127.0.0.1:4300/cart.jsp",
+        "buttons": {},
+        "login_form": false
+      },
+      "plan": []
+    },
+    {
+      "endpoint": {
+        "method": "GET",
+        "url": "http://127.0.0.1:4300/list.jsp",
+        "params": [
+          {
+            "name": "cat",
+            "location": "query",
+            "sample_value": "digital",
+            "input_type": ""
+          }
+        ],
+        "found_on": "http://127.0.0.1:4300/list.jsp?cat=digital",
+        "buttons": {},
+        "login_form": false
+      },
+      "plan": [
+        {
+          "name": "cat",
+          "type": "other",
+          "by": "rule",
+          "checks": [
+            {
+              "code": "CI",
+              "kisa": [
+                "CI"
+              ],
+              "name": "코드 인젝션",
+              "owasp": [
+                "A05"
+              ]
+            },
+            {
+              "code": "SI",
+              "kisa": [
+                "SI"
+              ],
+              "name": "SQL 인젝션",
+              "owasp": [
+                "A05"
+              ]
+            },
+            {
+              "code": "XS",
+              "kisa": [
+                "XS"
+              ],
+              "name": "크로스사이트 스크립트",
+              "owasp": [
+                "A05"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "endpoint": {
+        "method": "GET",
+        "url": "http://127.0.0.1:4300/list.jsp",
+        "params": [
+          {
+            "name": "cat",
+            "location": "query",
+            "sample_value": "digital",
+            "input_type": ""
+          },
+          {
+            "name": "sort",
+            "location": "query",
+            "sample_value": "price",
+            "input_type": ""
+          }
+        ],
+        "found_on": "http://127.0.0.1:4300/list.jsp?cat=digital&sort=price",
+        "buttons": {},
+        "login_form": false
+      },
+      "plan": [
+        {
+          "name": "cat",
+          "type": "other",
+          "by": "rule",
+          "checks": [
+            {
+              "code": "CI",
+              "kisa": [
+                "CI"
+              ],
+              "name": "코드 인젝션",
+              "owasp": [
+                "A05"
+              ]
+            },
+            {
+              "code": "SI",
+              "kisa": [
+                "SI"
+              ],
+              "name": "SQL 인젝션",
+              "owasp": [
+                "A05"
+              ]
+            },
+            {
+              "code": "XS",
+              "kisa": [
+                "XS"
+              ],
+              "name": "크로스사이트 스크립트",
+              "owasp": [
+                "A05"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "sort",
+          "type": "other",
+          "by": "rule",
+          "checks": [
+            {
+              "code": "CI",
+              "kisa": [
+                "CI"
+              ],
+              "name": "코드 인젝션",
+              "owasp": [
+                "A05"
+              ]
+            },
+            {
+              "code": "SI",
+              "kisa": [
+                "SI"
+              ],
+              "name": "SQL 인젝션",
+              "owasp": [
+                "A05"
+              ]
+            },
+            {
+              "code": "XS",
+              "kisa": [
+                "XS"
+              ],
+              "name": "크로스사이트 스크립트",
+              "owasp": [
+                "A05"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "endpoint": {
+        "method": "GET",
+        "url": "http://127.0.0.1:4300/signup.jsp",
+        "params": [],
+        "found_on": "http://127.0.0.1:4300/signup.jsp",
+        "buttons": {},
+        "login_form": false
+      },
+      "plan": []
+    },
+    {
+      "endpoint": {
+        "method": "GET",
+        "url": "http://127.0.0.1:4300/product.jsp",
+        "params": [
+          {
+            "name": "id",
+            "location": "query",
+            "sample_value": "11",
+            "input_type": ""
+          }
+        ],
+        "found_on": "http://127.0.0.1:4300/product.jsp?id=11",
+        "buttons": {},
+        "login_form": false
+      },
+      "plan": [
+        {
+          "name": "id",
+          "type": "id",
+          "by": "rule",
+          "checks": [
+            {
+              "code": "SI",
+              "kisa": [
+                "SI"
+              ],
+              "name": "SQL 인젝션",
+              "owasp": [
+                "A05"
+              ]
+            },
+            {
+              "code": "AC",
+              "kisa": [
+                "IA",
+                "IN"
+              ],
+              "name": "접근 제어 우회 (IDOR·인증 우회)",
+              "owasp": [
+                "A01",
+                "A07"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "endpoint": {
+        "method": "POST",
+        "url": "http://127.0.0.1:4300/order_new.jsp",
+        "params": [
+          {
+            "name": "productId",
+            "location": "form",
+            "sample_value": "11",
+            "input_type": "hidden"
+          },
+          {
+            "name": "qty",
+            "location": "form",
+            "sample_value": "1",
+            "input_type": "text"
+          },
+          {
+            "name": "receiver",
+            "location": "form",
+            "sample_value": "김하늘",
+            "input_type": "text"
+          },
+          {
+            "name": "address",
+            "location": "form",
+            "sample_value": "",
+            "input_type": "text"
+          },
+          {
+            "name": "phone",
+            "location": "form",
+            "sample_value": "",
+            "input_type": "text"
+          }
+        ],
+        "found_on": "http://127.0.0.1:4300/product.jsp?id=11",
+        "buttons": {},
+        "login_form": false
+      },
+      "plan": [
+        {
+          "name": "productId",
+          "type": "other",
+          "by": "rule",
+          "checks": [
+            {
+              "code": "CI",
+              "kisa": [
+                "CI"
+              ],
+              "name": "코드 인젝션",
+              "owasp": [
+                "A05"
+              ]
+            },
+            {
+              "code": "SI",
+              "kisa": [
+                "SI"
+              ],
+              "name": "SQL 인젝션",
+              "owasp": [
+                "A05"
+              ]
+            },
+            {
+              "code": "XS",
+              "kisa": [
+                "XS"
+              ],
+              "name": "크로스사이트 스크립트",
+              "owasp": [
+                "A05"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "qty",
+          "type": "number",
+          "by": "rule",
+          "checks": [
+            {
+              "code": "SI",
+              "kisa": [
+                "SI"
+              ],
+              "name": "SQL 인젝션",
+              "owasp": [
+                "A05"
+              ]
+            },
+            {
+              "code": "PV",
+              "kisa": [
+                "PV"
+              ],
+              "name": "프로세스 검증 누락",
+              "owasp": [
+                "A06"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "receiver",
+          "type": "other",
+          "by": "rule",
+          "checks": [
+            {
+              "code": "CI",
+              "kisa": [
+                "CI"
+              ],
+              "name": "코드 인젝션",
+              "owasp": [
+                "A05"
+              ]
+            },
+            {
+              "code": "SI",
+              "kisa": [
+                "SI"
+              ],
+              "name": "SQL 인젝션",
+              "owasp": [
+                "A05"
+              ]
+            },
+            {
+              "code": "XS",
+              "kisa": [
+                "XS"
+              ],
+              "name": "크로스사이트 스크립트",
+              "owasp": [
+                "A05"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "address",
+          "type": "other",
+          "by": "rule",
+          "checks": [
+            {
+              "code": "CI",
+              "kisa": [
+                "CI"
+              ],
+              "name": "코드 인젝션",
+              "owasp": [
+                "A05"
+              ]
+            },
+            {
+              "code": "SI",
+              "kisa": [
+                "SI"
+              ],
+              "name": "SQL 인젝션",
+              "owasp": [
+                "A05"
+              ]
+            },
+            {
+              "code": "XS",
+              "kisa": [
+                "XS"
+              ],
+              "name": "크로스사이트 스크립트",
+              "owasp": [
+                "A05"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "phone",
+          "type": "other",
+          "by": "rule",
+          "checks": [
+            {
+              "code": "CI",
+              "kisa": [
+                "CI"
+              ],
+              "name": "코드 인젝션",
+              "owasp": [
+                "A05"
+              ]
+            },
+            {
+              "code": "SI",
+              "kisa": [
+                "SI"
+              ],
+              "name": "SQL 인젝션",
+              "owasp": [
+                "A05"
+              ]
+            },
+            {
+              "code": "XS",
+              "kisa": [
+                "XS"
+              ],
+              "name": "크로스사이트 스크립트",
+              "owasp": [
+                "A05"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "endpoint": {
+        "method": "POST",
+        "url": "http://127.0.0.1:4300/review_write.jsp",
+        "params": [
+          {
+            "name": "productId",
+            "location": "form",
+            "sample_value": "11",
+            "input_type": "hidden"
+          },
+          {
+            "name": "content",
+            "location": "form",
+            "sample_value": "",
+            "input_type": "textarea"
+          },
+          {
+            "name": "rating",
+            "location": "form",
+            "sample_value": "5",
+            "input_type": "select"
+          }
+        ],
+        "found_on": "http://127.0.0.1:4300/product.jsp?id=11",
+        "buttons": {},
+        "login_form": false
+      },
+      "plan": [
+        {
+          "name": "productId",
+          "type": "other",
+          "by": "rule",
+          "checks": [
+            {
+              "code": "CI",
+              "kisa": [
+                "CI"
+              ],
+              "name": "코드 인젝션",
+              "owasp": [
+                "A05"
+              ]
+            },
+            {
+              "code": "SI",
+              "kisa": [
+                "SI"
+              ],
+              "name": "SQL 인젝션",
+              "owasp": [
+                "A05"
+              ]
+            },
+            {
+              "code": "XS",
+              "kisa": [
+                "XS"
+              ],
+              "name": "크로스사이트 스크립트",
+              "owasp": [
+                "A05"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "content",
+          "type": "text",
+          "by": "rule",
+          "checks": [
+            {
+              "code": "CI",
+              "kisa": [
+                "CI"
+              ],
+              "name": "코드 인젝션",
+              "owasp": [
+                "A05"
+              ]
+            },
+            {
+              "code": "XS",
+              "kisa": [
+                "XS"
+              ],
+              "name": "크로스사이트 스크립트",
+              "owasp": [
+                "A05"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "rating",
+          "type": "other",
+          "by": "rule",
+          "checks": [
+            {
+              "code": "CI",
+              "kisa": [
+                "CI"
+              ],
+              "name": "코드 인젝션",
+              "owasp": [
+                "A05"
+              ]
+            },
+            {
+              "code": "SI",
+              "kisa": [
+                "SI"
+              ],
+              "name": "SQL 인젝션",
+              "owasp": [
+                "A05"
+              ]
+            },
+            {
+              "code": "XS",
+              "kisa": [
+                "XS"
+              ],
+              "name": "크로스사이트 스크립트",
+              "owasp": [
+                "A05"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "endpoint": {
+        "method": "GET",
+        "url": "http://127.0.0.1:4300/order.jsp",
+        "params": [
+          {
+            "name": "no",
+            "location": "query",
+            "sample_value": "2",
+            "input_type": ""
+          }
+        ],
+        "found_on": "http://127.0.0.1:4300/order.jsp?no=2",
+        "buttons": {},
+        "login_form": false
+      },
+      "plan": [
+        {
+          "name": "no",
+          "type": "id",
+          "by": "rule",
+          "checks": [
+            {
+              "code": "SI",
+              "kisa": [
+                "SI"
+              ],
+              "name": "SQL 인젝션",
+              "owasp": [
+                "A05"
+              ]
+            },
+            {
+              "code": "AC",
+              "kisa": [
+                "IA",
+                "IN"
+              ],
+              "name": "접근 제어 우회 (IDOR·인증 우회)",
+              "owasp": [
+                "A01",
+                "A07"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "endpoint": {
+        "method": "GET",
+        "url": "http://127.0.0.1:4300/download.jsp",
+        "params": [
+          {
+            "name": "file",
+            "location": "query",
+            "sample_value": "refund.txt",
+            "input_type": ""
+          }
+        ],
+        "found_on": "http://127.0.0.1:4300/download.jsp?file=refund.txt",
+        "buttons": {},
+        "login_form": false
+      },
+      "plan": [
+        {
+          "name": "file",
+          "type": "file",
+          "by": "rule",
+          "checks": [
+            {
+              "code": "FU",
+              "kisa": [
+                "FU"
+              ],
+              "name": "악성 파일 업로드",
+              "owasp": [
+                "A06"
+              ]
+            },
+            {
+              "code": "FD",
+              "kisa": [
+                "FD"
+              ],
+              "name": "파일 다운로드",
+              "owasp": [
+                "A01"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "endpoint": {
+        "method": "POST",
+        "url": "http://127.0.0.1:4300/login.jsp",
+        "params": [
+          {
+            "name": "returnUrl",
+            "location": "form",
+            "sample_value": "/index.jsp",
+            "input_type": "hidden"
+          },
+          {
+            "name": "username",
+            "location": "form",
+            "sample_value": "",
+            "input_type": "text"
+          },
+          {
+            "name": "password",
+            "location": "form",
+            "sample_value": "",
+            "input_type": "password"
+          }
+        ],
+        "found_on": "http://127.0.0.1:4300/login.jsp",
+        "buttons": {},
+        "login_form": true
+      },
+      "plan": [
+        {
+          "name": "returnUrl",
+          "type": "other",
+          "by": "rule",
+          "checks": [
+            {
+              "code": "CI",
+              "kisa": [
+                "CI"
+              ],
+              "name": "코드 인젝션",
+              "owasp": [
+                "A05"
+              ]
+            },
+            {
+              "code": "SI",
+              "kisa": [
+                "SI"
+              ],
+              "name": "SQL 인젝션",
+              "owasp": [
+                "A05"
+              ]
+            },
+            {
+              "code": "XS",
+              "kisa": [
+                "XS"
+              ],
+              "name": "크로스사이트 스크립트",
+              "owasp": [
+                "A05"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "username",
+          "type": "other",
+          "by": "rule",
+          "checks": [
+            {
+              "code": "CI",
+              "kisa": [
+                "CI"
+              ],
+              "name": "코드 인젝션",
+              "owasp": [
+                "A05"
+              ]
+            },
+            {
+              "code": "SI",
+              "kisa": [
+                "SI"
+              ],
+              "name": "SQL 인젝션",
+              "owasp": [
+                "A05"
+              ]
+            },
+            {
+              "code": "XS",
+              "kisa": [
+                "XS"
+              ],
+              "name": "크로스사이트 스크립트",
+              "owasp": [
+                "A05"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "password",
+          "type": "credential",
+          "by": "rule",
+          "checks": [
+            {
+              "code": "CF",
+              "kisa": [
+                "CF"
+              ],
+              "name": "크로스사이트 요청 위조(CSRF)",
+              "owasp": [
+                "A01"
+              ]
+            },
+            {
+              "code": "IS",
+              "kisa": [
+                "IS"
+              ],
+              "name": "불충분한 세션 관리",
+              "owasp": [
+                "A07"
+              ]
+            },
+            {
+              "code": "SN",
+              "kisa": [
+                "SN"
+              ],
+              "name": "데이터 평문 전송",
+              "owasp": [
+                "A04"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "skipped": [
+    {
+      "url": "http://127.0.0.1:4300/logout.jsp",
+      "kind": "danger",
+      "reason": "위험 키워드: logout"
+    }
+  ],
+  "verify": {
+    "findings": [
+      {
+        "code": "OW-SH",
+        "name": "보안 헤더 미적용",
+        "severity": "하",
+        "kisa": [],
+        "owasp": [
+          "A02"
+        ],
+        "url": "http://127.0.0.1:4300/login.jsp",
+        "param": "",
+        "title": "Content-Security-Policy 없음",
+        "evidence": "HTML 응답 32개 중 32개에서 확인. 예: http://127.0.0.1:4300/login.jsp",
+        "grade": "proven",
+        "proof_kind": "observed",
+        "note": null,
+        "ai": null
+      },
+      {
+        "code": "OW-SH",
+        "name": "보안 헤더 미적용",
+        "severity": "하",
+        "kisa": [],
+        "owasp": [
+          "A02"
+        ],
+        "url": "http://127.0.0.1:4300/login.jsp",
+        "param": "",
+        "title": "X-Frame-Options 없음 (CSP frame-ancestors 도 없음)",
+        "evidence": "HTML 응답 32개 중 32개에서 확인. 예: http://127.0.0.1:4300/login.jsp",
+        "grade": "proven",
+        "proof_kind": "observed",
+        "note": null,
+        "ai": null
+      },
+      {
+        "code": "OW-SH",
+        "name": "보안 헤더 미적용",
+        "severity": "하",
+        "kisa": [],
+        "owasp": [
+          "A02"
+        ],
+        "url": "http://127.0.0.1:4300/login.jsp",
+        "param": "",
+        "title": "X-Content-Type-Options: nosniff 없음",
+        "evidence": "HTML 응답 32개 중 32개에서 확인. 예: http://127.0.0.1:4300/login.jsp",
+        "grade": "proven",
+        "proof_kind": "observed",
+        "note": null,
+        "ai": null
+      },
+      {
+        "code": "OW-SH",
+        "name": "보안 헤더 미적용",
+        "severity": "하",
+        "kisa": [],
+        "owasp": [
+          "A02"
+        ],
+        "url": "http://127.0.0.1:4300/login.jsp",
+        "param": "",
+        "title": "Referrer-Policy 없음",
+        "evidence": "HTML 응답 32개 중 32개에서 확인. 예: http://127.0.0.1:4300/login.jsp",
+        "grade": "proven",
+        "proof_kind": "observed",
+        "note": null,
+        "ai": null
+      },
+      {
+        "code": "OW-CK",
+        "name": "쿠키 보안 속성 미설정",
+        "severity": "중",
+        "kisa": [],
+        "owasp": [
+          "A02",
+          "A07"
+        ],
+        "url": "http://127.0.0.1:4300/login.jsp",
+        "param": "",
+        "title": "세션 쿠키 JSESSIONID: SameSite 없음",
+        "evidence": "Set-Cookie: JSESSIONID=DE120C67DC85A60E27B45F2BC7ABBEAB; Path=/; HttpOnly",
+        "grade": "proven",
+        "proof_kind": "observed",
+        "note": null,
+        "ai": null
+      },
+      {
+        "code": "SN",
+        "name": "데이터 평문 전송",
+        "severity": "상",
+        "kisa": [
+          "SN"
+        ],
+        "owasp": [
+          "A04"
+        ],
+        "url": "http://127.0.0.1:4300/login.jsp",
+        "param": "",
+        "title": "비밀번호 평문 전송",
+        "evidence": "비밀번호 입력 폼이 암호화되지 않은 HTTP 로 전송됨: http://127.0.0.1:4300/login.jsp (발견 위치: http://127.0.0.1:4300/login.jsp)",
+        "grade": "proven",
+        "proof_kind": "observed",
+        "note": null,
+        "ai": null
+      },
+      {
+        "code": "XS",
+        "name": "크로스사이트 스크립트",
+        "severity": "상",
+        "kisa": [
+          "XS"
+        ],
+        "owasp": [
+          "A05"
+        ],
+        "url": "http://127.0.0.1:4300/search.jsp?q=wsx8bfd0b69%22%27%3C%3Ewsx8bfd0b69",
+        "param": "q",
+        "title": "Reflected XSS — HTML 본문",
+        "evidence": "보낸 값: wsx8bfd0b69\"'<>wsx8bfd0b69\n반사 위치: HTML 본문, 이스케이프 안 된 문자: \"'<>\n응답 일부: div class=\"listhead\">\r\n  <h1>'wsx8bfd0b69\"'<>wsx8bfd0b69' 검색 결과<sm\n마크업 주입: 무해한 마커 태그 <wsx4e92f54a></wsx4e92f54a> 가 응답에서 이스케이프 없이 '요소'로 파싱됨\n브라우저 실행 확인: 입력 '<img src=x onerror=__wsx_c26bb761()>' 을 넣은 응답을 Chromium 으로 열자 마커 함수 __wsx_c26bb761() 가 실제로 호출됨 (네트워크 차단 상태, 원래 응답 헤더·CSP 적용)",
+        "grade": "proven",
+        "proof_kind": "exec",
+        "note": null,
+        "ai": null
+      },
+      {
+        "code": "XS",
+        "name": "크로스사이트 스크립트",
+        "severity": "상",
+        "kisa": [
+          "XS"
+        ],
+        "owasp": [
+          "A05"
+        ],
+        "url": "http://127.0.0.1:4300/product.jsp?id=11",
+        "param": "content",
+        "title": "Stored XSS — HTML 본문",
+        "evidence": "보낸 값: wsxc1dd2ae3\"'<>wsxc1dd2ae3\n반사 위치: HTML 본문, 이스케이프 안 된 문자: \"'<>\n응답 일부: /b>2026.12.01</div>\r\n    <div>wsxc1dd2ae3\"'<>wsxc1dd2ae3</div>\r\n  \n저장 확인: 점검 값 없이 http://127.0.0.1:4300/product.jsp?id=11 를 다시 열어도 마커가 이스케이프 없이 출력됨\n마크업 주입: 무해한 마커 태그 <wsx24b0934d></wsx24b0934d> 가 응답에서 이스케이프 없이 '요소'로 파싱됨\n브라우저 실행 확인: 입력 '<img src=x onerror=__wsx_9c53b28a()>' 을 넣은 응답을 Chromium 으로 열자 마커 함수 __wsx_9c53b28a() 가 실제로 호출됨 (네트워크 차단 상태, 원래 응답 헤더·CSP 적용)",
+        "grade": "proven",
+        "proof_kind": "exec",
+        "note": null,
+        "ai": null
+      },
+      {
+        "code": "SI",
+        "name": "SQL 인젝션",
+        "severity": "상",
+        "kisa": [
+          "SI"
+        ],
+        "owasp": [
+          "A05"
+        ],
+        "url": "http://127.0.0.1:4300/list.jsp",
+        "param": "sort",
+        "title": "SQL 인젝션 신호 (에러 기반, MySQL/MariaDB)",
+        "evidence": "보낸 값: price'\n원래 값(price) 응답에는 없던 DB 에러 문구가 나타남 (상태 200)\n(후보: 에러 노출만으로는 미확정 — 불리언/시간 차분 재현 또는 사람·모델 확인 필요)",
+        "grade": "signal",
+        "proof_kind": "",
+        "note": null,
+        "ai": null
+      },
+      {
+        "code": "FD",
+        "name": "파일 다운로드",
+        "severity": "상",
+        "kisa": [
+          "FD"
+        ],
+        "owasp": [
+          "A01"
+        ],
+        "url": "http://127.0.0.1:4300/download.jsp?file=....%2F%2F....%2F%2F....%2F%2F....%2F%2F....%2F%2F....%2F%2F....%2F%2F....%2F%2Fetc%2Fpasswd",
+        "param": "file",
+        "title": "경로 조작 — 리눅스 /etc/passwd 노출",
+        "evidence": "보낸 값: ....//....//....//....//....//....//....//....//etc/passwd\n원래 응답에는 없던 리눅스 /etc/passwd 의 고유 문자열이 응답에 나타남",
+        "grade": "proven",
+        "proof_kind": "content",
+        "note": null,
+        "ai": null
+      },
+      {
+        "code": "AE",
+        "name": "관리자 페이지 노출",
+        "severity": "상",
+        "kisa": [
+          "AE"
+        ],
+        "owasp": [
+          "A01",
+          "A02"
+        ],
+        "url": "http://127.0.0.1:4300/admin/",
+        "param": "",
+        "title": "관리자 페이지 접근 가능 — /admin/",
+        "evidence": "/admin/ 가 200 응답, 로그인 폼 또는 관리자 신호 있음 (진짜 관리자 화면인지 확인 필요)",
+        "grade": "signal",
+        "proof_kind": "",
+        "note": null,
+        "ai": null
+      },
+      {
+        "code": "OW-VC",
+        "name": "알려진 취약 컴포넌트 사용",
+        "severity": "중",
+        "kisa": [],
+        "owasp": [
+          "A03"
+        ],
+        "url": "https://code.jquery.com/jquery-1.12.4.min.js",
+        "param": "",
+        "title": "취약 컴포넌트 — jquery 1.12.4 (CVE-2020-11022)",
+        "evidence": "https://code.jquery.com/jquery-1.12.4.min.js 에서 jquery 1.12.4 확인 → CVE-2020-11022: htmlPrefilter XSS",
+        "grade": "proven",
+        "proof_kind": "observed",
+        "note": null,
+        "ai": null
+      },
+      {
+        "code": "CF",
+        "name": "크로스사이트 요청 위조(CSRF)",
+        "severity": "상",
+        "kisa": [
+          "CF"
+        ],
+        "owasp": [
+          "A01"
+        ],
+        "url": "http://127.0.0.1:4300/order_new.jsp",
+        "param": "",
+        "title": "CSRF 토큰 없는 상태 변경 요청",
+        "evidence": "POST http://127.0.0.1:4300/order_new.jsp 요청에 CSRF 토큰으로 보이는 값이 없음 · 세션 쿠키 SameSite 미설정. SameSite 쿠키 등 다른 방어가 있는지 확인 필요",
+        "grade": "signal",
+        "proof_kind": "",
+        "note": null,
+        "ai": null
+      },
+      {
+        "code": "CF",
+        "name": "크로스사이트 요청 위조(CSRF)",
+        "severity": "상",
+        "kisa": [
+          "CF"
+        ],
+        "owasp": [
+          "A01"
+        ],
+        "url": "http://127.0.0.1:4300/review_write.jsp",
+        "param": "",
+        "title": "CSRF 토큰 없는 상태 변경 요청",
+        "evidence": "POST http://127.0.0.1:4300/review_write.jsp 요청에 CSRF 토큰으로 보이는 값이 없음 · 세션 쿠키 SameSite 미설정. SameSite 쿠키 등 다른 방어가 있는지 확인 필요",
+        "grade": "signal",
+        "proof_kind": "",
+        "note": null,
+        "ai": null
+      },
+      {
+        "code": "CF",
+        "name": "크로스사이트 요청 위조(CSRF)",
+        "severity": "상",
+        "kisa": [
+          "CF"
+        ],
+        "owasp": [
+          "A01"
+        ],
+        "url": "http://127.0.0.1:4300/login.jsp",
+        "param": "",
+        "title": "CSRF 토큰 없는 상태 변경 요청",
+        "evidence": "POST http://127.0.0.1:4300/login.jsp 요청에 CSRF 토큰으로 보이는 값이 없음 · 세션 쿠키 SameSite 미설정. SameSite 쿠키 등 다른 방어가 있는지 확인 필요",
+        "grade": "signal",
+        "proof_kind": "",
+        "note": null,
+        "ai": null
+      },
+      {
+        "code": "PV",
+        "name": "프로세스 검증 누락",
+        "severity": "상",
+        "kisa": [
+          "PV"
+        ],
+        "owasp": [
+          "A06"
+        ],
+        "url": "http://127.0.0.1:4300/order_new.jsp",
+        "param": "",
+        "title": "프로세스 검증 누락 가능 — qty 값 변조",
+        "evidence": "qty 에 '-1', '0', '999999999' 를 각각 넣어 POST http://127.0.0.1:4300/order_new.jsp 요청. 서버가 재검증하는지는 응답만으로 단정 못 함 (확인 필요)",
+        "grade": "signal",
+        "proof_kind": "",
+        "note": null,
+        "ai": null
+      },
+      {
+        "code": "AC",
+        "name": "접근 제어 우회 (IDOR·인증 우회)",
+        "severity": "상",
+        "kisa": [
+          "IA",
+          "IN"
+        ],
+        "owasp": [
+          "A01",
+          "A07"
+        ],
+        "url": "http://127.0.0.1:4300/product.jsp",
+        "param": "id",
+        "title": "접근 제어 미흡 — IDOR 의심 (id 값 변조)",
+        "evidence": "http://127.0.0.1:4300/product.jsp (식별자 id=11 → 10, 이웃 값으로 바꿈) — 같은 세션으로 id 값만 이웃 값으로 바꿔 다시 보내도 접근 가능 — IDOR 의심 (id 값 변조). 응답 내용이 실제로 다른 사용자의 것인지 확인 필요",
+        "grade": "signal",
+        "proof_kind": "",
+        "note": null,
+        "ai": null
+      },
+      {
+        "code": "AC",
+        "name": "접근 제어 우회 (IDOR·인증 우회)",
+        "severity": "상",
+        "kisa": [
+          "IA",
+          "IN"
+        ],
+        "owasp": [
+          "A01",
+          "A07"
+        ],
+        "url": "http://127.0.0.1:4300/order.jsp",
+        "param": "no",
+        "title": "접근 제어 미흡 — IDOR 의심",
+        "evidence": "http://127.0.0.1:4300/order.jsp (식별자 no=2) — 로그인은 필요하지만, 다른 계정(B) 세션으로도 계정 A 의 내용에 접근 가능 — IDOR 의심. 응답 내용이 실제로 다른 사용자의 것인지 확인 필요",
+        "grade": "signal",
+        "proof_kind": "",
+        "note": null,
+        "ai": null
+      }
+    ],
+    "skipped": [
+      {
+        "code": "SF",
+        "reason": "전제 조건 없음: oob"
+      }
+    ],
+    "errors": [],
+    "runs_by_code": {
+      "OW-HP": 14,
+      "OW-SH": 1,
+      "OW-CK": 1,
+      "SN": 1,
+      "XS": 11,
+      "SI": 13,
+      "FD": 1,
+      "CI": 11,
+      "DI": 1,
+      "EP": 1,
+      "AE": 1,
+      "WM": 1,
+      "OW-CO": 1,
+      "OW-VC": 1,
+      "IL": 1,
+      "IS": 1,
+      "CF": 3,
+      "CC": 1,
+      "PV": 1,
+      "AC": 2
+    },
+    "attempts": [
+      {
+        "code": "OW-HP",
+        "target": "GET http://127.0.0.1:4300/index.jsp",
+        "outcome": "not_detected",
+        "requests": 15,
+        "families": {
+          "규칙": 15
+        },
+        "samples": [
+          {
+            "debug": "wshp22dd6e"
+          },
+          {
+            "test": "wshp305f8f"
+          },
+          {
+            "admin": "wshp0453a0"
+          },
+          {
+            "format": "wshp327c45"
+          },
+          {
+            "callback": "wshp928281"
+          }
+        ]
+      },
+      {
+        "code": "OW-HP",
+        "target": "GET http://127.0.0.1:4300/search.jsp",
+        "outcome": "not_detected",
+        "requests": 15,
+        "families": {
+          "규칙": 15
+        },
+        "samples": [
+          {
+            "debug": "wshpf0d8e8"
+          },
+          {
+            "test": "wshp63a8cc"
+          },
+          {
+            "admin": "wshpa2417a"
+          },
+          {
+            "format": "wshp889a17"
+          },
+          {
+            "callback": "wshp894dec"
+          }
+        ]
+      },
+      {
+        "code": "OW-HP",
+        "target": "GET http://127.0.0.1:4300/mypage.jsp",
+        "outcome": "not_detected",
+        "requests": 15,
+        "families": {
+          "규칙": 15
+        },
+        "samples": [
+          {
+            "debug": "wshp41f9ad"
+          },
+          {
+            "test": "wshpdacc4d"
+          },
+          {
+            "admin": "wshp35881b"
+          },
+          {
+            "format": "wshp67235c"
+          },
+          {
+            "callback": "wshp53225f"
+          }
+        ]
+      },
+      {
+        "code": "OW-HP",
+        "target": "GET http://127.0.0.1:4300/notice.jsp",
+        "outcome": "not_detected",
+        "requests": 15,
+        "families": {
+          "규칙": 15
+        },
+        "samples": [
+          {
+            "debug": "wshpcc3a6b"
+          },
+          {
+            "test": "wshp88e727"
+          },
+          {
+            "admin": "wshpe9a81a"
+          },
+          {
+            "format": "wshpa4849f"
+          },
+          {
+            "callback": "wshpb691a3"
+          }
+        ]
+      },
+      {
+        "code": "OW-HP",
+        "target": "GET http://127.0.0.1:4300/cart.jsp",
+        "outcome": "not_detected",
+        "requests": 15,
+        "families": {
+          "규칙": 15
+        },
+        "samples": [
+          {
+            "debug": "wshp0453fa"
+          },
+          {
+            "test": "wshpa66b64"
+          },
+          {
+            "admin": "wshpd54730"
+          },
+          {
+            "format": "wshp02cc1d"
+          },
+          {
+            "callback": "wshp507dc8"
+          }
+        ]
+      },
+      {
+        "code": "OW-HP",
+        "target": "GET http://127.0.0.1:4300/list.jsp",
+        "outcome": "not_detected",
+        "requests": 15,
+        "families": {
+          "규칙": 15
+        },
+        "samples": [
+          {
+            "debug": "wshp6fe4f2"
+          },
+          {
+            "test": "wshp3e524a"
+          },
+          {
+            "admin": "wshpe3721a"
+          },
+          {
+            "format": "wshp92f38d"
+          },
+          {
+            "callback": "wshp89e694"
+          }
+        ]
+      },
+      {
+        "code": "OW-HP",
+        "target": "GET http://127.0.0.1:4300/list.jsp",
+        "outcome": "not_detected",
+        "requests": 15,
+        "families": {
+          "규칙": 15
+        },
+        "samples": [
+          {
+            "debug": "wshp1033e9"
+          },
+          {
+            "test": "wshp8033c0"
+          },
+          {
+            "admin": "wshp9fc8aa"
+          },
+          {
+            "format": "wshp654e5d"
+          },
+          {
+            "callback": "wshpc0f676"
+          }
+        ]
+      },
+      {
+        "code": "OW-HP",
+        "target": "GET http://127.0.0.1:4300/signup.jsp",
+        "outcome": "not_detected",
+        "requests": 30,
+        "families": {
+          "규칙": 15,
+          "직접 요청": 15
+        },
+        "samples": [
+          {
+            "debug": "wshpb5aa6b"
+          },
+          {
+            "test": "wshpd27e22"
+          },
+          {
+            "admin": "wshp5ad99f"
+          },
+          {
+            "format": "wshp2f25b0"
+          },
+          {
+            "callback": "wshp25983e"
+          }
+        ]
+      },
+      {
+        "code": "OW-HP",
+        "target": "GET http://127.0.0.1:4300/product.jsp",
+        "outcome": "not_detected",
+        "requests": 15,
+        "families": {
+          "규칙": 15
+        },
+        "samples": [
+          {
+            "debug": "wshpb101f3"
+          },
+          {
+            "test": "wshp0da1f5"
+          },
+          {
+            "admin": "wshp85b84c"
+          },
+          {
+            "format": "wshpee36e6"
+          },
+          {
+            "callback": "wshp2ebcaf"
+          }
+        ]
+      },
+      {
+        "code": "OW-HP",
+        "target": "POST http://127.0.0.1:4300/order_new.jsp",
+        "outcome": "not_detected",
+        "requests": 30,
+        "families": {
+          "규칙": 15,
+          "직접 요청": 15
+        },
+        "samples": [
+          {
+            "debug": "wshpcd31a5"
+          },
+          {
+            "test": "wshp41da3b"
+          },
+          {
+            "admin": "wshp5d9c47"
+          },
+          {
+            "format": "wshpb54f10"
+          },
+          {
+            "callback": "wshp857810"
+          }
+        ]
+      },
+      {
+        "code": "OW-HP",
+        "target": "POST http://127.0.0.1:4300/review_write.jsp",
+        "outcome": "not_detected",
+        "requests": 30,
+        "families": {
+          "규칙": 15,
+          "직접 요청": 15
+        },
+        "samples": [
+          {
+            "debug": "wshpa795dd"
+          },
+          {
+            "test": "wshpd1b158"
+          },
+          {
+            "admin": "wshpb389a2"
+          },
+          {
+            "format": "wshp662b6e"
+          },
+          {
+            "callback": "wshp61e316"
+          }
+        ]
+      },
+      {
+        "code": "OW-HP",
+        "target": "GET http://127.0.0.1:4300/order.jsp",
+        "outcome": "not_detected",
+        "requests": 15,
+        "families": {
+          "규칙": 15
+        },
+        "samples": [
+          {
+            "debug": "wshpaff79b"
+          },
+          {
+            "test": "wshpd51a15"
+          },
+          {
+            "admin": "wshp98f58b"
+          },
+          {
+            "format": "wshpbe9c18"
+          },
+          {
+            "callback": "wshp04192b"
+          }
+        ]
+      },
+      {
+        "code": "OW-HP",
+        "target": "GET http://127.0.0.1:4300/download.jsp",
+        "outcome": "not_detected",
+        "requests": 15,
+        "families": {
+          "규칙": 15
+        },
+        "samples": [
+          {
+            "debug": "wshp08213c"
+          },
+          {
+            "test": "wshpa40a82"
+          },
+          {
+            "admin": "wshp72f3d7"
+          },
+          {
+            "format": "wshpd16d69"
+          },
+          {
+            "callback": "wshpac7244"
+          }
+        ]
+      },
+      {
+        "code": "OW-HP",
+        "target": "POST http://127.0.0.1:4300/login.jsp",
+        "outcome": "not_detected",
+        "requests": 0,
+        "families": {},
+        "samples": []
+      },
+      {
+        "code": "OW-SH",
+        "target": "http://127.0.0.1:4300",
+        "outcome": "found",
+        "requests": 0,
+        "families": {},
+        "samples": []
+      },
+      {
+        "code": "OW-CK",
+        "target": "http://127.0.0.1:4300",
+        "outcome": "found",
+        "requests": 0,
+        "families": {},
+        "samples": []
+      },
+      {
+        "code": "SN",
+        "target": "POST http://127.0.0.1:4300/login.jsp",
+        "outcome": "found",
+        "requests": 0,
+        "families": {},
+        "samples": []
+      },
+      {
+        "code": "XS",
+        "target": "GET http://127.0.0.1:4300/search.jsp [q]",
+        "outcome": "found",
+        "requests": 3,
+        "families": {
+          "규칙": 3
+        },
+        "samples": [
+          {
+            "q": "wsx8bfd0b69\"'<>wsx8bfd0b69"
+          },
+          {
+            "q": "<wsx4e92f54a></wsx4e92f54a>"
+          },
+          {
+            "q": "<img src=x onerror=__wsx_c26bb761()>"
+          }
+        ]
+      },
+      {
+        "code": "XS",
+        "target": "GET http://127.0.0.1:4300/list.jsp [cat]",
+        "outcome": "not_detected",
+        "requests": 1,
+        "families": {
+          "규칙": 1
+        },
+        "samples": [
+          {
+            "cat": "wsxaa932134\"'<>wsxaa932134"
+          }
+        ]
+      },
+      {
+        "code": "XS",
+        "target": "GET http://127.0.0.1:4300/list.jsp [cat]",
+        "outcome": "not_detected",
+        "requests": 1,
+        "families": {
+          "규칙": 1
+        },
+        "samples": [
+          {
+            "cat": "wsx56ce0a66\"'<>wsx56ce0a66"
+          }
+        ]
+      },
+      {
+        "code": "XS",
+        "target": "GET http://127.0.0.1:4300/list.jsp [sort]",
+        "outcome": "not_detected",
+        "requests": 1,
+        "families": {
+          "규칙": 1
+        },
+        "samples": [
+          {
+            "sort": "wsx6c06ff0d\"'<>wsx6c06ff0d"
+          }
+        ]
+      },
+      {
+        "code": "XS",
+        "target": "POST http://127.0.0.1:4300/order_new.jsp [productId]",
+        "outcome": "not_detected",
+        "requests": 2,
+        "families": {
+          "규칙": 1,
+          "직접 요청": 1
+        },
+        "samples": [
+          {
+            "productId": "wsx09aa843d\"'<>wsx09aa843d"
+          }
+        ]
+      },
+      {
+        "code": "XS",
+        "target": "POST http://127.0.0.1:4300/order_new.jsp [receiver]",
+        "outcome": "not_detected",
+        "requests": 3,
+        "families": {
+          "규칙": 1,
+          "직접 요청": 2
+        },
+        "samples": [
+          {
+            "receiver": "wsx32eb7156\"'<>wsx32eb7156"
+          }
+        ]
+      },
+      {
+        "code": "XS",
+        "target": "POST http://127.0.0.1:4300/order_new.jsp [address]",
+        "outcome": "not_detected",
+        "requests": 3,
+        "families": {
+          "규칙": 1,
+          "직접 요청": 2
+        },
+        "samples": [
+          {
+            "address": "wsx3c5c58bf\"'<>wsx3c5c58bf"
+          }
+        ]
+      },
+      {
+        "code": "XS",
+        "target": "POST http://127.0.0.1:4300/order_new.jsp [phone]",
+        "outcome": "not_detected",
+        "requests": 2,
+        "families": {
+          "규칙": 1,
+          "직접 요청": 1
+        },
+        "samples": [
+          {
+            "phone": "wsx35796e9a\"'<>wsx35796e9a"
+          }
+        ]
+      },
+      {
+        "code": "XS",
+        "target": "POST http://127.0.0.1:4300/review_write.jsp [productId]",
+        "outcome": "not_detected",
+        "requests": 2,
+        "families": {
+          "규칙": 1,
+          "직접 요청": 1
+        },
+        "samples": [
+          {
+            "productId": "wsxf54a5709\"'<>wsxf54a5709"
+          }
+        ]
+      },
+      {
+        "code": "XS",
+        "target": "POST http://127.0.0.1:4300/review_write.jsp [content]",
+        "outcome": "found",
+        "requests": 9,
+        "families": {
+          "규칙": 3,
+          "직접 요청": 6
+        },
+        "samples": [
+          {
+            "content": "wsxc1dd2ae3\"'<>wsxc1dd2ae3"
+          },
+          {
+            "content": "<wsx24b0934d></wsx24b0934d>"
+          },
+          {
+            "content": "<img src=x onerror=__wsx_9c53b28a()>"
+          }
+        ]
+      },
+      {
+        "code": "XS",
+        "target": "POST http://127.0.0.1:4300/review_write.jsp [rating]",
+        "outcome": "not_detected",
+        "requests": 2,
+        "families": {
+          "규칙": 1,
+          "직접 요청": 1
+        },
+        "samples": [
+          {
+            "rating": "wsxce50dfc7\"'<>wsxce50dfc7"
+          }
+        ]
+      },
+      {
+        "code": "SI",
+        "target": "GET http://127.0.0.1:4300/search.jsp [q]",
+        "outcome": "not_detected",
+        "requests": 15,
+        "families": {
+          "규칙": 15
+        },
+        "samples": [
+          {
+            "q": "1"
+          },
+          {
+            "q": "1'"
+          },
+          {
+            "q": "1 AND 1=1"
+          },
+          {
+            "q": "1 AND 1=2"
+          },
+          {
+            "q": "1' AND '1'='1"
+          }
+        ]
+      },
+      {
+        "code": "SI",
+        "target": "GET http://127.0.0.1:4300/list.jsp [cat]",
+        "outcome": "not_detected",
+        "requests": 11,
+        "families": {
+          "규칙": 11
+        },
+        "samples": [
+          {
+            "cat": "digital"
+          },
+          {
+            "cat": "digital'"
+          },
+          {
+            "cat": "digital AND 1=1"
+          },
+          {
+            "cat": "digital AND 1=2"
+          },
+          {
+            "cat": "digital' AND '1'='1"
+          }
+        ]
+      },
+      {
+        "code": "SI",
+        "target": "GET http://127.0.0.1:4300/list.jsp [cat]",
+        "outcome": "not_detected",
+        "requests": 11,
+        "families": {
+          "규칙": 11
+        },
+        "samples": [
+          {
+            "cat": "digital"
+          },
+          {
+            "cat": "digital'"
+          },
+          {
+            "cat": "digital AND 1=1"
+          },
+          {
+            "cat": "digital AND 1=2"
+          },
+          {
+            "cat": "digital' AND '1'='1"
+          }
+        ]
+      },
+      {
+        "code": "SI",
+        "target": "GET http://127.0.0.1:4300/list.jsp [sort]",
+        "outcome": "found",
+        "requests": 3,
+        "families": {
+          "규칙": 3
+        },
+        "samples": [
+          {
+            "sort": "price"
+          },
+          {
+            "sort": "price'"
+          }
+        ]
+      },
+      {
+        "code": "SI",
+        "target": "GET http://127.0.0.1:4300/product.jsp [id]",
+        "outcome": "not_detected",
+        "requests": 11,
+        "families": {
+          "규칙": 11
+        },
+        "samples": [
+          {
+            "id": "11"
+          },
+          {
+            "id": "11'"
+          },
+          {
+            "id": "11 AND 1=1"
+          },
+          {
+            "id": "11 AND 1=2"
+          },
+          {
+            "id": "11' AND '1'='1"
+          }
+        ]
+      },
+      {
+        "code": "SI",
+        "target": "POST http://127.0.0.1:4300/order_new.jsp [productId]",
+        "outcome": "not_detected",
+        "requests": 13,
+        "families": {
+          "규칙": 11,
+          "직접 요청": 2
+        },
+        "samples": [
+          {
+            "productId": "11"
+          },
+          {
+            "productId": "11'"
+          },
+          {
+            "productId": "11 AND 1=1"
+          },
+          {
+            "productId": "11 AND 1=2"
+          },
+          {
+            "productId": "11' AND '1'='1"
+          }
+        ]
+      },
+      {
+        "code": "SI",
+        "target": "POST http://127.0.0.1:4300/order_new.jsp [qty]",
+        "outcome": "not_detected",
+        "requests": 13,
+        "families": {
+          "규칙": 11,
+          "직접 요청": 2
+        },
+        "samples": [
+          {
+            "qty": "1"
+          },
+          {
+            "qty": "1'"
+          },
+          {
+            "qty": "1 AND 1=1"
+          },
+          {
+            "qty": "1 AND 1=2"
+          },
+          {
+            "qty": "1' AND '1'='1"
+          }
+        ]
+      },
+      {
+        "code": "SI",
+        "target": "POST http://127.0.0.1:4300/order_new.jsp [receiver]",
+        "outcome": "not_detected",
+        "requests": 22,
+        "families": {
+          "규칙": 11,
+          "직접 요청": 11
+        },
+        "samples": [
+          {
+            "receiver": "김하늘"
+          },
+          {
+            "receiver": "김하늘'"
+          },
+          {
+            "receiver": "김하늘 AND 1=1"
+          },
+          {
+            "receiver": "김하늘 AND 1=2"
+          },
+          {
+            "receiver": "김하늘' AND '1'='1"
+          }
+        ]
+      },
+      {
+        "code": "SI",
+        "target": "POST http://127.0.0.1:4300/order_new.jsp [address]",
+        "outcome": "not_detected",
+        "requests": 30,
+        "families": {
+          "규칙": 15,
+          "직접 요청": 15
+        },
+        "samples": [
+          {
+            "address": "1"
+          },
+          {
+            "address": "1'"
+          },
+          {
+            "address": "1 AND 1=1"
+          },
+          {
+            "address": "1 AND 1=2"
+          },
+          {
+            "address": "1' AND '1'='1"
+          }
+        ]
+      },
+      {
+        "code": "SI",
+        "target": "POST http://127.0.0.1:4300/order_new.jsp [phone]",
+        "outcome": "not_detected",
+        "requests": 30,
+        "families": {
+          "규칙": 15,
+          "직접 요청": 15
+        },
+        "samples": [
+          {
+            "phone": "1"
+          },
+          {
+            "phone": "1'"
+          },
+          {
+            "phone": "1 AND 1=1"
+          },
+          {
+            "phone": "1 AND 1=2"
+          },
+          {
+            "phone": "1' AND '1'='1"
+          }
+        ]
+      },
+      {
+        "code": "SI",
+        "target": "POST http://127.0.0.1:4300/review_write.jsp [productId]",
+        "outcome": "not_detected",
+        "requests": 13,
+        "families": {
+          "규칙": 11,
+          "직접 요청": 2
+        },
+        "samples": [
+          {
+            "productId": "11"
+          },
+          {
+            "productId": "11'"
+          },
+          {
+            "productId": "11 AND 1=1"
+          },
+          {
+            "productId": "11 AND 1=2"
+          },
+          {
+            "productId": "11' AND '1'='1"
+          }
+        ]
+      },
+      {
+        "code": "SI",
+        "target": "POST http://127.0.0.1:4300/review_write.jsp [rating]",
+        "outcome": "not_detected",
+        "requests": 13,
+        "families": {
+          "규칙": 11,
+          "직접 요청": 2
+        },
+        "samples": [
+          {
+            "rating": "5"
+          },
+          {
+            "rating": "5'"
+          },
+          {
+            "rating": "5 AND 1=1"
+          },
+          {
+            "rating": "5 AND 1=2"
+          },
+          {
+            "rating": "5' AND '1'='1"
+          }
+        ]
+      },
+      {
+        "code": "SI",
+        "target": "GET http://127.0.0.1:4300/order.jsp [no]",
+        "outcome": "not_detected",
+        "requests": 11,
+        "families": {
+          "규칙": 11
+        },
+        "samples": [
+          {
+            "no": "2"
+          },
+          {
+            "no": "2'"
+          },
+          {
+            "no": "2 AND 1=1"
+          },
+          {
+            "no": "2 AND 1=2"
+          },
+          {
+            "no": "2' AND '1'='1"
+          }
+        ]
+      },
+      {
+        "code": "FD",
+        "target": "GET http://127.0.0.1:4300/download.jsp [file]",
+        "outcome": "found",
+        "requests": 4,
+        "families": {
+          "규칙": 4
+        },
+        "samples": [
+          {
+            "file": "../../../../../../../../etc/passwd"
+          },
+          {
+            "file": "/etc/passwd"
+          },
+          {
+            "file": "....//....//....//....//....//....//....//....//etc/passwd"
+          }
+        ]
+      },
+      {
+        "code": "CI",
+        "target": "GET http://127.0.0.1:4300/search.jsp [q]",
+        "outcome": "not_detected",
+        "requests": 23,
+        "families": {
+          "규칙": 23
+        },
+        "samples": [
+          {
+            "q": ""
+          },
+          {
+            "q": "{{37*72}}"
+          },
+          {
+            "q": "${37*72}"
+          },
+          {
+            "q": "#{37*72}"
+          },
+          {
+            "q": "<%= 37*72 %>"
+          }
+        ]
+      },
+      {
+        "code": "CI",
+        "target": "GET http://127.0.0.1:4300/list.jsp [cat]",
+        "outcome": "not_detected",
+        "requests": 23,
+        "families": {
+          "규칙": 23
+        },
+        "samples": [
+          {
+            "cat": "digital"
+          },
+          {
+            "cat": "{{20*20}}"
+          },
+          {
+            "cat": "${20*20}"
+          },
+          {
+            "cat": "#{20*20}"
+          },
+          {
+            "cat": "<%= 20*20 %>"
+          }
+        ]
+      },
+      {
+        "code": "CI",
+        "target": "GET http://127.0.0.1:4300/list.jsp [cat]",
+        "outcome": "not_detected",
+        "requests": 23,
+        "families": {
+          "규칙": 23
+        },
+        "samples": [
+          {
+            "cat": "digital"
+          },
+          {
+            "cat": "{{55*77}}"
+          },
+          {
+            "cat": "${55*77}"
+          },
+          {
+            "cat": "#{55*77}"
+          },
+          {
+            "cat": "<%= 55*77 %>"
+          }
+        ]
+      },
+      {
+        "code": "CI",
+        "target": "GET http://127.0.0.1:4300/list.jsp [sort]",
+        "outcome": "not_detected",
+        "requests": 23,
+        "families": {
+          "규칙": 23
+        },
+        "samples": [
+          {
+            "sort": "price"
+          },
+          {
+            "sort": "{{58*47}}"
+          },
+          {
+            "sort": "${58*47}"
+          },
+          {
+            "sort": "#{58*47}"
+          },
+          {
+            "sort": "<%= 58*47 %>"
+          }
+        ]
+      },
+      {
+        "code": "CI",
+        "target": "POST http://127.0.0.1:4300/order_new.jsp [productId]",
+        "outcome": "not_detected",
+        "requests": 24,
+        "families": {
+          "규칙": 23,
+          "직접 요청": 1
+        },
+        "samples": [
+          {
+            "productId": "11"
+          },
+          {
+            "productId": "{{85*54}}"
+          },
+          {
+            "productId": "${85*54}"
+          },
+          {
+            "productId": "#{85*54}"
+          },
+          {
+            "productId": "<%= 85*54 %>"
+          }
+        ]
+      },
+      {
+        "code": "CI",
+        "target": "POST http://127.0.0.1:4300/order_new.jsp [receiver]",
+        "outcome": "not_detected",
+        "requests": 46,
+        "families": {
+          "규칙": 23,
+          "직접 요청": 23
+        },
+        "samples": [
+          {
+            "receiver": "김하늘"
+          },
+          {
+            "receiver": "{{66*36}}"
+          },
+          {
+            "receiver": "${66*36}"
+          },
+          {
+            "receiver": "#{66*36}"
+          },
+          {
+            "receiver": "<%= 66*36 %>"
+          }
+        ]
+      },
+      {
+        "code": "CI",
+        "target": "POST http://127.0.0.1:4300/order_new.jsp [address]",
+        "outcome": "not_detected",
+        "requests": 46,
+        "families": {
+          "규칙": 23,
+          "직접 요청": 23
+        },
+        "samples": [
+          {
+            "address": ""
+          },
+          {
+            "address": "{{17*74}}"
+          },
+          {
+            "address": "${17*74}"
+          },
+          {
+            "address": "#{17*74}"
+          },
+          {
+            "address": "<%= 17*74 %>"
+          }
+        ]
+      },
+      {
+        "code": "CI",
+        "target": "POST http://127.0.0.1:4300/order_new.jsp [phone]",
+        "outcome": "not_detected",
+        "requests": 38,
+        "families": {
+          "규칙": 23,
+          "직접 요청": 15
+        },
+        "samples": [
+          {
+            "phone": ""
+          },
+          {
+            "phone": "{{42*96}}"
+          },
+          {
+            "phone": "${42*96}"
+          },
+          {
+            "phone": "#{42*96}"
+          },
+          {
+            "phone": "<%= 42*96 %>"
+          }
+        ]
+      },
+      {
+        "code": "CI",
+        "target": "POST http://127.0.0.1:4300/review_write.jsp [productId]",
+        "outcome": "not_detected",
+        "requests": 24,
+        "families": {
+          "규칙": 23,
+          "직접 요청": 1
+        },
+        "samples": [
+          {
+            "productId": "11"
+          },
+          {
+            "productId": "{{71*80}}"
+          },
+          {
+            "productId": "${71*80}"
+          },
+          {
+            "productId": "#{71*80}"
+          },
+          {
+            "productId": "<%= 71*80 %>"
+          }
+        ]
+      },
+      {
+        "code": "CI",
+        "target": "POST http://127.0.0.1:4300/review_write.jsp [content]",
+        "outcome": "not_detected",
+        "requests": 46,
+        "families": {
+          "규칙": 23,
+          "직접 요청": 23
+        },
+        "samples": [
+          {
+            "content": ""
+          },
+          {
+            "content": "{{22*70}}"
+          },
+          {
+            "content": "${22*70}"
+          },
+          {
+            "content": "#{22*70}"
+          },
+          {
+            "content": "<%= 22*70 %>"
+          }
+        ]
+      },
+      {
+        "code": "CI",
+        "target": "POST http://127.0.0.1:4300/review_write.jsp [rating]",
+        "outcome": "not_detected",
+        "requests": 24,
+        "families": {
+          "규칙": 23,
+          "직접 요청": 1
+        },
+        "samples": [
+          {
+            "rating": "5"
+          },
+          {
+            "rating": "{{61*21}}"
+          },
+          {
+            "rating": "${61*21}"
+          },
+          {
+            "rating": "#{61*21}"
+          },
+          {
+            "rating": "<%= 61*21 %>"
+          }
+        ]
+      },
+      {
+        "code": "DI",
+        "target": "http://127.0.0.1:4300",
+        "outcome": "not_detected",
+        "requests": 1,
+        "families": {
+          "직접 요청": 1
+        },
+        "samples": []
+      },
+      {
+        "code": "EP",
+        "target": "http://127.0.0.1:4300",
+        "outcome": "not_detected",
+        "requests": 1,
+        "families": {
+          "직접 요청": 1
+        },
+        "samples": []
+      },
+      {
+        "code": "AE",
+        "target": "http://127.0.0.1:4300",
+        "outcome": "found",
+        "requests": 40,
+        "families": {
+          "직접 요청": 40
+        },
+        "samples": []
+      },
+      {
+        "code": "WM",
+        "target": "http://127.0.0.1:4300",
+        "outcome": "not_detected",
+        "requests": 2,
+        "families": {
+          "직접 요청": 2
+        },
+        "samples": []
+      },
+      {
+        "code": "OW-CO",
+        "target": "http://127.0.0.1:4300",
+        "outcome": "not_detected",
+        "requests": 1,
+        "families": {
+          "직접 요청": 1
+        },
+        "samples": []
+      },
+      {
+        "code": "OW-VC",
+        "target": "http://127.0.0.1:4300",
+        "outcome": "found",
+        "requests": 15,
+        "families": {
+          "직접 요청": 15
+        },
+        "samples": []
+      },
+      {
+        "code": "IL",
+        "target": "http://127.0.0.1:4300",
+        "outcome": "not_detected",
+        "requests": 66,
+        "families": {
+          "직접 요청": 66
+        },
+        "samples": []
+      },
+      {
+        "code": "IS",
+        "target": "http://127.0.0.1:4300",
+        "outcome": "not_detected",
+        "requests": 22,
+        "families": {
+          "직접 요청": 22
+        },
+        "samples": []
+      },
+      {
+        "code": "CF",
+        "target": "POST http://127.0.0.1:4300/order_new.jsp",
+        "outcome": "found",
+        "requests": 0,
+        "families": {},
+        "samples": []
+      },
+      {
+        "code": "CF",
+        "target": "POST http://127.0.0.1:4300/review_write.jsp",
+        "outcome": "found",
+        "requests": 0,
+        "families": {},
+        "samples": []
+      },
+      {
+        "code": "CF",
+        "target": "POST http://127.0.0.1:4300/login.jsp",
+        "outcome": "found",
+        "requests": 0,
+        "families": {},
+        "samples": []
+      },
+      {
+        "code": "CC",
+        "target": "http://127.0.0.1:4300",
+        "outcome": "not_detected",
+        "requests": 1,
+        "families": {
+          "직접 요청": 1
+        },
+        "samples": []
+      },
+      {
+        "code": "PV",
+        "target": "POST http://127.0.0.1:4300/order_new.jsp",
+        "outcome": "found",
+        "requests": 5,
+        "families": {
+          "규칙": 4,
+          "직접 요청": 1
+        },
+        "samples": [
+          {
+            "qty": "-1"
+          },
+          {
+            "qty": "0"
+          },
+          {
+            "qty": "999999999"
+          }
+        ]
+      },
+      {
+        "code": "AC",
+        "target": "GET http://127.0.0.1:4300/product.jsp [id]",
+        "outcome": "found",
+        "requests": 4,
+        "families": {
+          "규칙": 2,
+          "직접 요청": 2
+        },
+        "samples": [
+          {
+            "id": "10"
+          }
+        ]
+      },
+      {
+        "code": "AC",
+        "target": "GET http://127.0.0.1:4300/order.jsp [no]",
+        "outcome": "found",
+        "requests": 5,
+        "families": {
+          "규칙": 3,
+          "직접 요청": 2
+        },
+        "samples": [
+          {
+            "no": "1"
+          },
+          {
+            "no": "3"
+          }
+        ]
+      }
+    ],
+    "attempts_by_code": {
+      "OW-HP": {
+        "targets": 14,
+        "requests": 240,
+        "families": {
+          "규칙": 195,
+          "직접 요청": 45
+        }
+      },
+      "OW-SH": {
+        "targets": 1,
+        "requests": 0,
+        "families": {}
+      },
+      "OW-CK": {
+        "targets": 1,
+        "requests": 0,
+        "families": {}
+      },
+      "SN": {
+        "targets": 1,
+        "requests": 0,
+        "families": {}
+      },
+      "XS": {
+        "targets": 11,
+        "requests": 29,
+        "families": {
+          "규칙": 15,
+          "직접 요청": 14
+        }
+      },
+      "SI": {
+        "targets": 13,
+        "requests": 196,
+        "families": {
+          "규칙": 147,
+          "직접 요청": 49
+        }
+      },
+      "FD": {
+        "targets": 1,
+        "requests": 4,
+        "families": {
+          "규칙": 4
+        }
+      },
+      "CI": {
+        "targets": 11,
+        "requests": 340,
+        "families": {
+          "규칙": 253,
+          "직접 요청": 87
+        }
+      },
+      "DI": {
+        "targets": 1,
+        "requests": 1,
+        "families": {
+          "직접 요청": 1
+        }
+      },
+      "EP": {
+        "targets": 1,
+        "requests": 1,
+        "families": {
+          "직접 요청": 1
+        }
+      },
+      "AE": {
+        "targets": 1,
+        "requests": 40,
+        "families": {
+          "직접 요청": 40
+        }
+      },
+      "WM": {
+        "targets": 1,
+        "requests": 2,
+        "families": {
+          "직접 요청": 2
+        }
+      },
+      "OW-CO": {
+        "targets": 1,
+        "requests": 1,
+        "families": {
+          "직접 요청": 1
+        }
+      },
+      "OW-VC": {
+        "targets": 1,
+        "requests": 15,
+        "families": {
+          "직접 요청": 15
+        }
+      },
+      "IL": {
+        "targets": 1,
+        "requests": 66,
+        "families": {
+          "직접 요청": 66
+        }
+      },
+      "IS": {
+        "targets": 1,
+        "requests": 22,
+        "families": {
+          "직접 요청": 22
+        }
+      },
+      "CF": {
+        "targets": 3,
+        "requests": 0,
+        "families": {}
+      },
+      "CC": {
+        "targets": 1,
+        "requests": 1,
+        "families": {
+          "직접 요청": 1
+        }
+      },
+      "PV": {
+        "targets": 1,
+        "requests": 5,
+        "families": {
+          "규칙": 4,
+          "직접 요청": 1
+        }
+      },
+      "AC": {
+        "targets": 2,
+        "requests": 9,
+        "families": {
+          "규칙": 5,
+          "직접 요청": 4
+        }
+      }
+    },
+    "relogins": []
+  },
+  "catalog": [
+    {
+      "code": "CI",
+      "name": "코드 인젝션",
+      "severity": "상",
+      "kisa": [
+        "CI"
+      ],
+      "owasp": [
+        "A05"
+      ],
+      "automation": "auto",
+      "needs": [],
+      "fix": "사용자 입력을 명령·템플릿 문자열에 이어 붙이지 않는다. OS 명령은 인자 배열 방식 API 로 호출하고, 템플릿은 사용자 입력을 렌더링 대상이 아닌 데이터로만 넘긴다. 허용 문자 화이트리스트 검증을 함께 둔다."
+    },
+    {
+      "code": "SI",
+      "name": "SQL 인젝션",
+      "severity": "상",
+      "kisa": [
+        "SI"
+      ],
+      "owasp": [
+        "A05"
+      ],
+      "automation": "auto",
+      "needs": [],
+      "fix": "모든 쿼리를 Prepared Statement(바인딩 변수)로 작성한다. 정렬 컬럼처럼 바인딩이 안 되는 자리는 허용 값 목록으로만 받는다. DB 계정 권한을 최소화하고 DB 에러 메시지를 화면에 출력하지 않는다."
+    },
+    {
+      "code": "DI",
+      "name": "디렉터리 인덱싱",
+      "severity": "상",
+      "kisa": [
+        "DI"
+      ],
+      "owasp": [
+        "A02"
+      ],
+      "automation": "auto",
+      "needs": [],
+      "fix": "웹 서버의 디렉터리 목록 기능을 끈다 (Apache Options -Indexes, Nginx autoindex off). 목록이 필요한 폴더도 인덱스 파일을 둔다."
+    },
+    {
+      "code": "EP",
+      "name": "에러 페이지 적용 미흡",
+      "severity": "상",
+      "kisa": [
+        "EP"
+      ],
+      "owasp": [
+        "A02",
+        "A10"
+      ],
+      "automation": "auto",
+      "needs": [],
+      "fix": "공통 에러 페이지를 지정하고 상세 에러·스택 트레이스·서버 버전을 응답에 내보내지 않는다 (ServerTokens Prod, display_errors Off 등)."
+    },
+    {
+      "code": "IL",
+      "name": "정보 누출",
+      "severity": "상",
+      "kisa": [
+        "IL"
+      ],
+      "owasp": [
+        "A02"
+      ],
+      "automation": "llm_assist",
+      "needs": [],
+      "fix": "주석·백업 파일·테스트 페이지를 배포물에서 제거하고, 개인정보는 화면·응답에 마스킹해 출력한다. phpinfo 등 진단 페이지는 운영에서 삭제한다."
+    },
+    {
+      "code": "XS",
+      "name": "크로스사이트 스크립트",
+      "severity": "상",
+      "kisa": [
+        "XS"
+      ],
+      "owasp": [
+        "A05"
+      ],
+      "automation": "auto",
+      "needs": [],
+      "fix": "출력 위치(HTML 본문·속성·JS·URL)에 맞게 출력 인코딩을 적용하고, 리치 텍스트는 검증된 HTML 새니타이저로만 허용한다. Content-Security-Policy 를 함께 적용한다."
+    },
+    {
+      "code": "CF",
+      "name": "크로스사이트 요청 위조(CSRF)",
+      "severity": "상",
+      "kisa": [
+        "CF"
+      ],
+      "owasp": [
+        "A01"
+      ],
+      "automation": "llm_assist",
+      "needs": [
+        "auth"
+      ],
+      "fix": "상태를 바꾸는 요청에 세션별 예측 불가 CSRF 토큰을 넣고 서버에서 검증한다. 세션 쿠키에 SameSite=Lax 이상을 설정하고, 비밀번호 변경 등 중요 요청은 현재 비밀번호를 재확인한다."
+    },
+    {
+      "code": "SF",
+      "name": "서버사이드 요청 위조(SSRF)",
+      "severity": "상",
+      "kisa": [
+        "SF"
+      ],
+      "owasp": [
+        "A01"
+      ],
+      "automation": "auto",
+      "needs": [
+        "oob"
+      ],
+      "fix": "서버가 요청할 대상은 허용 목록(스킴·호스트·포트)으로 제한하고, URL 은 문자열 비교가 아니라 파싱한 호스트로 검사한다. 리다이렉트 추종을 끄고, 내부망·메타데이터 주소(169.254.169.254 등)로의 egress 를 네트워크에서도 차단한다."
+    },
+    {
+      "code": "AC",
+      "name": "접근 제어 우회 (IDOR·인증 우회)",
+      "severity": "상",
+      "kisa": [
+        "IA",
+        "IN"
+      ],
+      "owasp": [
+        "A01",
+        "A07"
+      ],
+      "automation": "llm_assist",
+      "needs": [
+        "auth",
+        "second_account"
+      ],
+      "fix": "모든 요청에서 서버가 세션 사용자의 권한과 데이터 소유자를 확인한다. 식별자만으로 조회하지 말고 '세션 사용자 소유인지' 조건을 쿼리에 포함한다. 인증이 필요한 페이지는 공통 필터로 강제한다."
+    },
+    {
+      "code": "PV",
+      "name": "프로세스 검증 누락",
+      "severity": "상",
+      "kisa": [
+        "PV"
+      ],
+      "owasp": [
+        "A06"
+      ],
+      "automation": "llm_assist",
+      "needs": [
+        "auth"
+      ],
+      "fix": "단계·금액·수량 등 업무 로직 값은 서버가 세션 상태와 DB 기준으로 다시 계산·검증한다. 클라이언트가 보낸 단계 번호나 가격을 신뢰하지 않는다."
+    },
+    {
+      "code": "FU",
+      "name": "악성 파일 업로드",
+      "severity": "상",
+      "kisa": [
+        "FU"
+      ],
+      "owasp": [
+        "A06"
+      ],
+      "automation": "llm_assist",
+      "needs": [
+        "auth"
+      ],
+      "fix": "허용 확장자 화이트리스트와 파일 내용(매직 바이트) 검증을 하고, 저장 파일명은 서버가 새로 만든다. 업로드 폴더는 웹 루트 밖에 두거나 스크립트 실행을 끈다."
+    },
+    {
+      "code": "FD",
+      "name": "파일 다운로드",
+      "severity": "상",
+      "kisa": [
+        "FD"
+      ],
+      "owasp": [
+        "A01"
+      ],
+      "automation": "auto",
+      "needs": [],
+      "fix": "파일은 경로가 아니라 DB 의 파일 ID 로 지정하게 한다. 경로를 받아야 하면 정규화(realpath) 후 허용 폴더 안인지 확인하고 ../ 등 경로 문자를 거부한다."
+    },
+    {
+      "code": "IS",
+      "name": "불충분한 세션 관리",
+      "severity": "상",
+      "kisa": [
+        "IS"
+      ],
+      "owasp": [
+        "A07"
+      ],
+      "automation": "auto",
+      "needs": [
+        "auth"
+      ],
+      "fix": "세션 ID 는 충분히 긴 난수로 만들고, 로그인 성공 시 새로 발급한다. 로그아웃·타임아웃 시 서버에서 세션을 폐기한다. JWT 는 서명 알고리즘을 고정하고 강한 키와 만료(exp)를 사용한다."
+    },
+    {
+      "code": "SN",
+      "name": "데이터 평문 전송",
+      "severity": "상",
+      "kisa": [
+        "SN"
+      ],
+      "owasp": [
+        "A04"
+      ],
+      "automation": "auto",
+      "needs": [],
+      "fix": "로그인·개인정보 입력 페이지를 포함한 전 구간에 HTTPS 를 적용하고 HTTP 요청은 HTTPS 로 리다이렉트한다. HSTS 를 설정하고, 비밀번호를 GET 파라미터로 보내지 않는다."
+    },
+    {
+      "code": "CC",
+      "name": "쿠키 변조",
+      "severity": "상",
+      "kisa": [
+        "CC"
+      ],
+      "owasp": [
+        "A08",
+        "A07"
+      ],
+      "automation": "llm_assist",
+      "needs": [
+        "auth"
+      ],
+      "fix": "권한·사용자 식별 정보를 쿠키에 두지 않고 서버 세션에 저장한다. 쿠키에 둬야 하면 서명(HMAC)해 변조를 검출한다."
+    },
+    {
+      "code": "AE",
+      "name": "관리자 페이지 노출",
+      "severity": "상",
+      "kisa": [
+        "AE"
+      ],
+      "owasp": [
+        "A01",
+        "A02"
+      ],
+      "automation": "auto",
+      "needs": [],
+      "fix": "관리자 페이지는 별도 포트·접속 IP 제한·추가 인증으로 보호하고, 유추하기 쉬운 경로(/admin 등)를 피한다."
+    },
+    {
+      "code": "WM",
+      "name": "불필요한 Method 악용",
+      "severity": "상",
+      "kisa": [
+        "WM"
+      ],
+      "owasp": [
+        "A02"
+      ],
+      "automation": "auto",
+      "needs": [],
+      "fix": "필요한 메서드(GET·POST 등)만 허용하고 PUT·DELETE·TRACE 등 쓰지 않는 메서드는 웹 서버에서 차단한다."
+    },
+    {
+      "code": "OW-OR",
+      "name": "오픈 리다이렉트",
+      "severity": "중",
+      "kisa": [],
+      "owasp": [
+        "A01"
+      ],
+      "automation": "auto",
+      "needs": [],
+      "fix": "이동할 주소는 허용 목록의 내부 경로·호스트로만 받는다. 외부 URL 을 받아야 하면 파싱한 호스트를 허용 목록과 비교하고, // 로 시작하는 값도 외부 주소로 취급한다."
+    },
+    {
+      "code": "OW-SH",
+      "name": "보안 헤더 미적용",
+      "severity": "하",
+      "kisa": [],
+      "owasp": [
+        "A02"
+      ],
+      "automation": "auto",
+      "needs": [],
+      "fix": "Content-Security-Policy, X-Frame-Options(또는 CSP frame-ancestors), X-Content-Type-Options: nosniff, Referrer-Policy, HTTPS 구간의 Strict-Transport-Security 를 응답에 추가한다."
+    },
+    {
+      "code": "OW-CK",
+      "name": "쿠키 보안 속성 미설정",
+      "severity": "중",
+      "kisa": [],
+      "owasp": [
+        "A02",
+        "A07"
+      ],
+      "automation": "auto",
+      "needs": [],
+      "fix": "세션 쿠키에 HttpOnly, Secure(HTTPS), SameSite=Lax 이상을 설정한다."
+    },
+    {
+      "code": "OW-CO",
+      "name": "CORS 설정 오류",
+      "severity": "중",
+      "kisa": [],
+      "owasp": [
+        "A02",
+        "A01"
+      ],
+      "automation": "auto",
+      "needs": [],
+      "fix": "Access-Control-Allow-Origin 은 허용 목록의 Origin 만 돌려주고, 요청 Origin 을 그대로 반사하거나 null 을 허용하지 않는다. 자격 증명이 필요 없으면 Allow-Credentials 를 끈다."
+    },
+    {
+      "code": "OW-VC",
+      "name": "알려진 취약 컴포넌트 사용",
+      "severity": "중",
+      "kisa": [],
+      "owasp": [
+        "A03"
+      ],
+      "automation": "llm_assist",
+      "needs": [],
+      "fix": "취약 버전 컴포넌트를 보안 패치된 버전으로 올리고, 응답 헤더·파일명에서 버전 정보를 숨긴다. 의존성 목록을 정기적으로 취약점 DB(OSV·NVD)와 대조한다."
+    },
+    {
+      "code": "OW-HP",
+      "name": "숨은 파라미터",
+      "severity": "중",
+      "kisa": [],
+      "owasp": [
+        "A04"
+      ],
+      "automation": "llm_assist",
+      "needs": [],
+      "fix": "쓰지 않는 디버그·우회용 파라미터는 코드에서 제거한다. 남겨야 한다면 운영 환경에서는 비활성화하고 인증된 사용자만 쓰게 한다."
+    }
+  ]
+}

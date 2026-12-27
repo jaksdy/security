@@ -1,0 +1,12 @@
+# OWASP Juice Shop (labs/compose.yaml) 점검용 스코프
+targets:
+  - http://127.0.0.1:3000/
+allowed_hosts:
+  - 127.0.0.1:3000
+max_requests_per_second: 10
+max_pages: 30
+browser_crawl: true
+
+llm:
+  provider: claude-code
+  model: claude-sonnet-5-5

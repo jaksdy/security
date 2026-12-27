@@ -1,0 +1,6 @@
+<%-- JSON API 공통: DB 연결 함수만 (HTML 헤더·세션 변수 없음) --%><%!
+  static Connection db() throws Exception {
+    Class.forName("org.mariadb.jdbc.Driver");
+    return DriverManager.getConnection("jdbc:mariadb://shop-db:3306/shop", "shop", "shop");
+  }
+%><% request.setCharacterEncoding("UTF-8"); %>

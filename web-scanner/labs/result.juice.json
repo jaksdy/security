@@ -1,0 +1,2144 @@
+{
+  "meta": {
+    "tool": "webscanner-study/0.1",
+    "targets": [
+      "http://127.0.0.1:3000/"
+    ],
+    "allowed_hosts": [
+      "127.0.0.1:3000"
+    ],
+    "started_at": "2026-12-02T11:59:21+09:00",
+    "finished_at": "2026-12-02T12:02:26+09:00",
+    "llm": "none",
+    "llm_calls": null,
+    "llm_cost_usd": null,
+    "requests": 947,
+    "authenticated": false,
+    "second_account": false,
+    "oob": false,
+    "submit_forms": false,
+    "upload_files": false,
+    "browser_verify": true
+  },
+  "complete": true,
+  "results": [
+    {
+      "endpoint": {
+        "method": "GET",
+        "url": "http://127.0.0.1:3000/",
+        "params": [],
+        "found_on": "http://127.0.0.1:3000/",
+        "buttons": {},
+        "login_form": false,
+        "json_body": null
+      },
+      "plan": []
+    },
+    {
+      "endpoint": {
+        "method": "GET",
+        "url": "http://127.0.0.1:3000/rest/admin/application-version",
+        "params": [],
+        "found_on": "http://127.0.0.1:3000/",
+        "buttons": {},
+        "login_form": false,
+        "json_body": null
+      },
+      "plan": []
+    },
+    {
+      "endpoint": {
+        "method": "GET",
+        "url": "http://127.0.0.1:3000/rest/admin/application-configuration",
+        "params": [],
+        "found_on": "http://127.0.0.1:3000/",
+        "buttons": {},
+        "login_form": false,
+        "json_body": null
+      },
+      "plan": []
+    },
+    {
+      "endpoint": {
+        "method": "GET",
+        "url": "http://127.0.0.1:3000/api/Challenges/",
+        "params": [
+          {
+            "name": "name",
+            "location": "query",
+            "sample_value": "Score Board",
+            "input_type": ""
+          },
+          {
+            "name": "key",
+            "location": "query",
+            "sample_value": "1",
+            "input_type": ""
+          }
+        ],
+        "found_on": "http://127.0.0.1:3000/",
+        "buttons": {},
+        "login_form": false,
+        "json_body": null
+      },
+      "plan": [
+        {
+          "name": "name",
+          "type": "template",
+          "by": "rule",
+          "checks": [
+            {
+              "code": "CI",
+              "kisa": [
+                "CI"
+              ],
+              "name": "코드 인젝션",
+              "owasp": [
+                "A05"
+              ]
+            },
+            {
+              "code": "XS",
+              "kisa": [
+                "XS"
+              ],
+              "name": "크로스사이트 스크립트",
+              "owasp": [
+                "A05"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "key",
+          "type": "credential",
+          "by": "hidden+rule",
+          "checks": [
+            {
+              "code": "CF",
+              "kisa": [
+                "CF"
+              ],
+              "name": "크로스사이트 요청 위조(CSRF)",
+              "owasp": [
+                "A01"
+              ]
+            },
+            {
+              "code": "IS",
+              "kisa": [
+                "IS"
+              ],
+              "name": "불충분한 세션 관리",
+              "owasp": [
+                "A07"
+              ]
+            },
+            {
+              "code": "SN",
+              "kisa": [
+                "SN"
+              ],
+              "name": "데이터 평문 전송",
+              "owasp": [
+                "A04"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "endpoint": {
+        "method": "GET",
+        "url": "http://127.0.0.1:3000/rest/languages",
+        "params": [],
+        "found_on": "http://127.0.0.1:3000/",
+        "buttons": {},
+        "login_form": false,
+        "json_body": null
+      },
+      "plan": []
+    },
+    {
+      "endpoint": {
+        "method": "GET",
+        "url": "http://127.0.0.1:3000/api/Quantitys/",
+        "params": [],
+        "found_on": "http://127.0.0.1:3000/",
+        "buttons": {},
+        "login_form": false,
+        "json_body": null
+      },
+      "plan": []
+    },
+    {
+      "endpoint": {
+        "method": "GET",
+        "url": "http://127.0.0.1:3000/rest/products/search",
+        "params": [
+          {
+            "name": "q",
+            "location": "query",
+            "sample_value": "",
+            "input_type": ""
+          }
+        ],
+        "found_on": "http://127.0.0.1:3000/",
+        "buttons": {},
+        "login_form": false,
+        "json_body": null
+      },
+      "plan": [
+        {
+          "name": "q",
+          "type": "search",
+          "by": "rule",
+          "checks": [
+            {
+              "code": "CI",
+              "kisa": [
+                "CI"
+              ],
+              "name": "코드 인젝션",
+              "owasp": [
+                "A05"
+              ]
+            },
+            {
+              "code": "SI",
+              "kisa": [
+                "SI"
+              ],
+              "name": "SQL 인젝션",
+              "owasp": [
+                "A05"
+              ]
+            },
+            {
+              "code": "XS",
+              "kisa": [
+                "XS"
+              ],
+              "name": "크로스사이트 스크립트",
+              "owasp": [
+                "A05"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "endpoint": {
+        "method": "GET",
+        "url": "http://127.0.0.1:3000/rest/user/whoami",
+        "params": [
+          {
+            "name": "fields",
+            "location": "query",
+            "sample_value": "email",
+            "input_type": ""
+          },
+          {
+            "name": "callback",
+            "location": "query",
+            "sample_value": "1",
+            "input_type": ""
+          }
+        ],
+        "found_on": "http://127.0.0.1:3000/#/login",
+        "buttons": {},
+        "login_form": false,
+        "json_body": null
+      },
+      "plan": [
+        {
+          "name": "fields",
+          "type": "other",
+          "by": "rule",
+          "checks": [
+            {
+              "code": "CI",
+              "kisa": [
+                "CI"
+              ],
+              "name": "코드 인젝션",
+              "owasp": [
+                "A05"
+              ]
+            },
+            {
+              "code": "SI",
+              "kisa": [
+                "SI"
+              ],
+              "name": "SQL 인젝션",
+              "owasp": [
+                "A05"
+              ]
+            },
+            {
+              "code": "XS",
+              "kisa": [
+                "XS"
+              ],
+              "name": "크로스사이트 스크립트",
+              "owasp": [
+                "A05"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "callback",
+          "type": "url",
+          "by": "hidden+rule",
+          "checks": [
+            {
+              "code": "XS",
+              "kisa": [
+                "XS"
+              ],
+              "name": "크로스사이트 스크립트",
+              "owasp": [
+                "A05"
+              ]
+            },
+            {
+              "code": "SF",
+              "kisa": [
+                "SF"
+              ],
+              "name": "서버사이드 요청 위조(SSRF)",
+              "owasp": [
+                "A01"
+              ]
+            },
+            {
+              "code": "OW-OR",
+              "kisa": [],
+              "name": "오픈 리다이렉트",
+              "owasp": [
+                "A01"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "endpoint": {
+        "method": "GET",
+        "url": "http://127.0.0.1:3000/rest/user/whoami",
+        "params": [
+          {
+            "name": "callback",
+            "location": "query",
+            "sample_value": "1",
+            "input_type": ""
+          }
+        ],
+        "found_on": "http://127.0.0.1:3000/#/login",
+        "buttons": {},
+        "login_form": false,
+        "json_body": null
+      },
+      "plan": [
+        {
+          "name": "callback",
+          "type": "url",
+          "by": "hidden+rule",
+          "checks": [
+            {
+              "code": "XS",
+              "kisa": [
+                "XS"
+              ],
+              "name": "크로스사이트 스크립트",
+              "owasp": [
+                "A05"
+              ]
+            },
+            {
+              "code": "SF",
+              "kisa": [
+                "SF"
+              ],
+              "name": "서버사이드 요청 위조(SSRF)",
+              "owasp": [
+                "A01"
+              ]
+            },
+            {
+              "code": "OW-OR",
+              "kisa": [],
+              "name": "오픈 리다이렉트",
+              "owasp": [
+                "A01"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "endpoint": {
+        "method": "POST",
+        "url": "http://127.0.0.1:3000/rest/user/login",
+        "params": [
+          {
+            "name": "email",
+            "location": "json",
+            "sample_value": "test",
+            "input_type": ""
+          },
+          {
+            "name": "password",
+            "location": "json",
+            "sample_value": "",
+            "input_type": "password"
+          }
+        ],
+        "found_on": "http://127.0.0.1:3000/#/login",
+        "buttons": {},
+        "login_form": false,
+        "json_body": {
+          "email": "test",
+          "password": ""
+        }
+      },
+      "plan": [
+        {
+          "name": "email",
+          "type": "email",
+          "by": "rule",
+          "checks": [
+            {
+              "code": "AC",
+              "kisa": [
+                "IA",
+                "IN"
+              ],
+              "name": "접근 제어 우회 (IDOR·인증 우회)",
+              "owasp": [
+                "A01",
+                "A07"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "password",
+          "type": "credential",
+          "by": "rule",
+          "checks": [
+            {
+              "code": "CF",
+              "kisa": [
+                "CF"
+              ],
+              "name": "크로스사이트 요청 위조(CSRF)",
+              "owasp": [
+                "A01"
+              ]
+            },
+            {
+              "code": "IS",
+              "kisa": [
+                "IS"
+              ],
+              "name": "불충분한 세션 관리",
+              "owasp": [
+                "A07"
+              ]
+            },
+            {
+              "code": "SN",
+              "kisa": [
+                "SN"
+              ],
+              "name": "데이터 평문 전송",
+              "owasp": [
+                "A04"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "endpoint": {
+        "method": "GET",
+        "url": "http://127.0.0.1:3000/rest/captcha/",
+        "params": [],
+        "found_on": "http://127.0.0.1:3000/#/contact",
+        "buttons": {},
+        "login_form": false,
+        "json_body": null
+      },
+      "plan": []
+    },
+    {
+      "endpoint": {
+        "method": "GET",
+        "url": "http://127.0.0.1:3000/api/Feedbacks/",
+        "params": [],
+        "found_on": "http://127.0.0.1:3000/#/about",
+        "buttons": {},
+        "login_form": false,
+        "json_body": null
+      },
+      "plan": []
+    },
+    {
+      "endpoint": {
+        "method": "GET",
+        "url": "http://127.0.0.1:3000/rest/memories/",
+        "params": [],
+        "found_on": "http://127.0.0.1:3000/#/photo-wall",
+        "buttons": {},
+        "login_form": false,
+        "json_body": null
+      },
+      "plan": []
+    },
+    {
+      "endpoint": {
+        "method": "GET",
+        "url": "http://127.0.0.1:3000/redirect",
+        "params": [
+          {
+            "name": "to",
+            "location": "query",
+            "sample_value": "https://github.com/juice-shop/juice-shop",
+            "input_type": ""
+          }
+        ],
+        "found_on": "http://127.0.0.1:3000/redirect?to=https://github.com/juice-shop/juice-shop",
+        "buttons": {},
+        "login_form": false,
+        "json_body": null
+      },
+      "plan": [
+        {
+          "name": "to",
+          "type": "other",
+          "by": "rule",
+          "checks": [
+            {
+              "code": "CI",
+              "kisa": [
+                "CI"
+              ],
+              "name": "코드 인젝션",
+              "owasp": [
+                "A05"
+              ]
+            },
+            {
+              "code": "SI",
+              "kisa": [
+                "SI"
+              ],
+              "name": "SQL 인젝션",
+              "owasp": [
+                "A05"
+              ]
+            },
+            {
+              "code": "XS",
+              "kisa": [
+                "XS"
+              ],
+              "name": "크로스사이트 스크립트",
+              "owasp": [
+                "A05"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "endpoint": {
+        "method": "GET",
+        "url": "http://127.0.0.1:3000/search",
+        "params": [],
+        "found_on": "http://127.0.0.1:3000/search",
+        "buttons": {},
+        "login_form": false,
+        "json_body": null
+      },
+      "plan": []
+    },
+    {
+      "endpoint": {
+        "method": "GET",
+        "url": "http://127.0.0.1:3000/basket",
+        "params": [],
+        "found_on": "http://127.0.0.1:3000/basket",
+        "buttons": {},
+        "login_form": false,
+        "json_body": null
+      },
+      "plan": []
+    },
+    {
+      "endpoint": {
+        "method": "GET",
+        "url": "http://127.0.0.1:3000/api/SecurityQuestions/",
+        "params": [],
+        "found_on": "http://127.0.0.1:3000/#/register",
+        "buttons": {},
+        "login_form": false,
+        "json_body": null
+      },
+      "plan": []
+    },
+    {
+      "endpoint": {
+        "method": "GET",
+        "url": "http://127.0.0.1:3000/rest/user/security-question",
+        "params": [
+          {
+            "name": "email",
+            "location": "query",
+            "sample_value": "test@example.com",
+            "input_type": ""
+          }
+        ],
+        "found_on": "http://127.0.0.1:3000/#/register",
+        "buttons": {},
+        "login_form": false,
+        "json_body": null
+      },
+      "plan": [
+        {
+          "name": "email",
+          "type": "email",
+          "by": "rule",
+          "checks": [
+            {
+              "code": "AC",
+              "kisa": [
+                "IA",
+                "IN"
+              ],
+              "name": "접근 제어 우회 (IDOR·인증 우회)",
+              "owasp": [
+                "A01",
+                "A07"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "endpoint": {
+        "method": "GET",
+        "url": "http://127.0.0.1:3000/ftp/legal.md",
+        "params": [],
+        "found_on": "http://127.0.0.1:3000/ftp/legal.md",
+        "buttons": {},
+        "login_form": false,
+        "json_body": null
+      },
+      "plan": []
+    }
+  ],
+  "skipped": [],
+  "verify": {
+    "findings": [
+      {
+        "code": "OW-HP",
+        "name": "숨은 파라미터",
+        "severity": "중",
+        "kisa": [],
+        "owasp": [
+          "A04"
+        ],
+        "url": "http://127.0.0.1:3000/api/Challenges/",
+        "param": "",
+        "title": "숨은 파라미터 발견 — key",
+        "evidence": "GET http://127.0.0.1:3000/api/Challenges/ 에 크롤링으론 없던 파라미터 'key=wshp954035' 를 추가해 보내니 응답이 달라짐 (실제로 영향을 주는 파라미터로 보임 — 무엇을 하는 파라미터인지, 노출돼도 되는지 확인 필요)",
+        "grade": "signal",
+        "proof_kind": "",
+        "note": null,
+        "ai": null
+      },
+      {
+        "code": "OW-HP",
+        "name": "숨은 파라미터",
+        "severity": "중",
+        "kisa": [],
+        "owasp": [
+          "A04"
+        ],
+        "url": "http://127.0.0.1:3000/rest/user/whoami",
+        "param": "",
+        "title": "숨은 파라미터 발견 — callback",
+        "evidence": "GET http://127.0.0.1:3000/rest/user/whoami 에 크롤링으론 없던 파라미터 'callback=wshpeb2164' 를 추가해 보내니 응답이 달라짐 (실제로 영향을 주는 파라미터로 보임 — 무엇을 하는 파라미터인지, 노출돼도 되는지 확인 필요)",
+        "grade": "signal",
+        "proof_kind": "",
+        "note": null,
+        "ai": null
+      },
+      {
+        "code": "OW-HP",
+        "name": "숨은 파라미터",
+        "severity": "중",
+        "kisa": [],
+        "owasp": [
+          "A04"
+        ],
+        "url": "http://127.0.0.1:3000/rest/user/whoami",
+        "param": "",
+        "title": "숨은 파라미터 발견 — callback",
+        "evidence": "GET http://127.0.0.1:3000/rest/user/whoami 에 크롤링으론 없던 파라미터 'callback=wshpe3d334' 를 추가해 보내니 응답이 달라짐 (실제로 영향을 주는 파라미터로 보임 — 무엇을 하는 파라미터인지, 노출돼도 되는지 확인 필요)",
+        "grade": "signal",
+        "proof_kind": "",
+        "note": null,
+        "ai": null
+      },
+      {
+        "code": "OW-SH",
+        "name": "보안 헤더 미적용",
+        "severity": "하",
+        "kisa": [],
+        "owasp": [
+          "A02"
+        ],
+        "url": "http://127.0.0.1:3000/",
+        "param": "",
+        "title": "Content-Security-Policy 없음",
+        "evidence": "HTML 응답 27개 중 27개에서 확인. 예: http://127.0.0.1:3000/",
+        "grade": "proven",
+        "proof_kind": "observed",
+        "note": null,
+        "ai": null
+      },
+      {
+        "code": "OW-SH",
+        "name": "보안 헤더 미적용",
+        "severity": "하",
+        "kisa": [],
+        "owasp": [
+          "A02"
+        ],
+        "url": "http://127.0.0.1:3000/",
+        "param": "",
+        "title": "Referrer-Policy 없음",
+        "evidence": "HTML 응답 27개 중 27개에서 확인. 예: http://127.0.0.1:3000/",
+        "grade": "proven",
+        "proof_kind": "observed",
+        "note": null,
+        "ai": null
+      },
+      {
+        "code": "SN",
+        "name": "데이터 평문 전송",
+        "severity": "상",
+        "kisa": [
+          "SN"
+        ],
+        "owasp": [
+          "A04"
+        ],
+        "url": "http://127.0.0.1:3000/rest/user/login",
+        "param": "",
+        "title": "비밀번호 평문 전송",
+        "evidence": "비밀번호 입력 폼이 암호화되지 않은 HTTP 로 전송됨: http://127.0.0.1:3000/rest/user/login (발견 위치: http://127.0.0.1:3000/#/login)",
+        "grade": "proven",
+        "proof_kind": "observed",
+        "note": null,
+        "ai": null
+      },
+      {
+        "code": "SI",
+        "name": "SQL 인젝션",
+        "severity": "상",
+        "kisa": [
+          "SI"
+        ],
+        "owasp": [
+          "A05"
+        ],
+        "url": "http://127.0.0.1:3000/rest/products/search",
+        "param": "q",
+        "title": "SQL 인젝션 신호 (에러 기반, SQLite)",
+        "evidence": "보낸 값: 1'\n원래 값(1) 응답에는 없던 DB 에러 문구가 나타남 (상태 500)\n(후보: 에러 노출만으로는 미확정 — 불리언/시간 차분 재현 또는 사람·모델 확인 필요)",
+        "grade": "signal",
+        "proof_kind": "",
+        "note": null,
+        "ai": null
+      }
+    ],
+    "skipped": [
+      {
+        "code": "IS",
+        "reason": "전제 조건 없음: auth"
+      },
+      {
+        "code": "CF",
+        "reason": "전제 조건 없음: auth"
+      },
+      {
+        "code": "FU",
+        "reason": "전제 조건 없음: auth"
+      },
+      {
+        "code": "CC",
+        "reason": "전제 조건 없음: auth"
+      },
+      {
+        "code": "PV",
+        "reason": "전제 조건 없음: auth"
+      },
+      {
+        "code": "AC",
+        "reason": "전제 조건 없음: auth, second_account"
+      },
+      {
+        "code": "SF",
+        "reason": "전제 조건 없음: oob"
+      }
+    ],
+    "errors": [],
+    "runs_by_code": {
+      "OW-HP": 19,
+      "OW-SH": 1,
+      "OW-CK": 1,
+      "SN": 1,
+      "XS": 6,
+      "SI": 3,
+      "CI": 4,
+      "DI": 1,
+      "EP": 1,
+      "AE": 1,
+      "WM": 1,
+      "OW-CO": 1,
+      "OW-OR": 2,
+      "OW-VC": 1,
+      "IL": 1
+    },
+    "attempts": [
+      {
+        "code": "OW-HP",
+        "target": "GET http://127.0.0.1:3000/",
+        "outcome": "not_detected",
+        "requests": 17,
+        "families": {
+          "규칙": 17
+        },
+        "samples": [
+          {
+            "debug": "wshpe3601f"
+          },
+          {
+            "test": "wshp5efd21"
+          },
+          {
+            "admin": "wshpc86a29"
+          },
+          {
+            "format": "wshp01591d"
+          },
+          {
+            "callback": "wshp0f0834"
+          }
+        ]
+      },
+      {
+        "code": "OW-HP",
+        "target": "GET http://127.0.0.1:3000/rest/admin/application-version",
+        "outcome": "not_detected",
+        "requests": 17,
+        "families": {
+          "규칙": 17
+        },
+        "samples": [
+          {
+            "debug": "wshpb5679a"
+          },
+          {
+            "test": "wshpc27d2c"
+          },
+          {
+            "admin": "wshp9c23ff"
+          },
+          {
+            "format": "wshp0bdd23"
+          },
+          {
+            "callback": "wshp2607dc"
+          }
+        ]
+      },
+      {
+        "code": "OW-HP",
+        "target": "GET http://127.0.0.1:3000/rest/admin/application-configuration",
+        "outcome": "not_detected",
+        "requests": 17,
+        "families": {
+          "규칙": 17
+        },
+        "samples": [
+          {
+            "debug": "wshpfbaf4e"
+          },
+          {
+            "test": "wshp53e6f5"
+          },
+          {
+            "admin": "wshp4382e8"
+          },
+          {
+            "format": "wshpbe7684"
+          },
+          {
+            "callback": "wshpbad07e"
+          }
+        ]
+      },
+      {
+        "code": "OW-HP",
+        "target": "GET http://127.0.0.1:3000/api/Challenges/",
+        "outcome": "found",
+        "requests": 18,
+        "families": {
+          "규칙": 18
+        },
+        "samples": [
+          {
+            "debug": "wshpf15652"
+          },
+          {
+            "test": "wshp08824f"
+          },
+          {
+            "admin": "wshp7e702f"
+          },
+          {
+            "format": "wshpf9416e"
+          },
+          {
+            "callback": "wshpcf0a0b"
+          }
+        ]
+      },
+      {
+        "code": "OW-HP",
+        "target": "GET http://127.0.0.1:3000/rest/languages",
+        "outcome": "not_detected",
+        "requests": 17,
+        "families": {
+          "규칙": 17
+        },
+        "samples": [
+          {
+            "debug": "wshp7db9a4"
+          },
+          {
+            "test": "wshp19ae1a"
+          },
+          {
+            "admin": "wshpcd39b5"
+          },
+          {
+            "format": "wshp2700c2"
+          },
+          {
+            "callback": "wshp09392f"
+          }
+        ]
+      },
+      {
+        "code": "OW-HP",
+        "target": "GET http://127.0.0.1:3000/api/Quantitys/",
+        "outcome": "not_detected",
+        "requests": 17,
+        "families": {
+          "규칙": 17
+        },
+        "samples": [
+          {
+            "debug": "wshpd6e61e"
+          },
+          {
+            "test": "wshpde7acb"
+          },
+          {
+            "admin": "wshp1e6988"
+          },
+          {
+            "format": "wshp31d9ca"
+          },
+          {
+            "callback": "wshp756bee"
+          }
+        ]
+      },
+      {
+        "code": "OW-HP",
+        "target": "GET http://127.0.0.1:3000/rest/products/search",
+        "outcome": "not_detected",
+        "requests": 17,
+        "families": {
+          "규칙": 17
+        },
+        "samples": [
+          {
+            "debug": "wshpd47efe"
+          },
+          {
+            "test": "wshpdf573c"
+          },
+          {
+            "admin": "wshp58039b"
+          },
+          {
+            "format": "wshp579f74"
+          },
+          {
+            "callback": "wshp4ff6b9"
+          }
+        ]
+      },
+      {
+        "code": "OW-HP",
+        "target": "GET http://127.0.0.1:3000/rest/user/whoami",
+        "outcome": "found",
+        "requests": 18,
+        "families": {
+          "규칙": 18
+        },
+        "samples": [
+          {
+            "debug": "wshpf0d06f"
+          },
+          {
+            "test": "wshpfbc1ad"
+          },
+          {
+            "admin": "wshp6145c5"
+          },
+          {
+            "format": "wshpc24ce9"
+          },
+          {
+            "callback": "wshpeb2164"
+          }
+        ]
+      },
+      {
+        "code": "OW-HP",
+        "target": "GET http://127.0.0.1:3000/rest/user/whoami",
+        "outcome": "found",
+        "requests": 18,
+        "families": {
+          "규칙": 18
+        },
+        "samples": [
+          {
+            "debug": "wshp65a6e2"
+          },
+          {
+            "test": "wshp2639e3"
+          },
+          {
+            "admin": "wshp193be9"
+          },
+          {
+            "format": "wshp8f2a13"
+          },
+          {
+            "callback": "wshpe3d334"
+          }
+        ]
+      },
+      {
+        "code": "OW-HP",
+        "target": "POST http://127.0.0.1:3000/rest/user/login",
+        "outcome": "not_detected",
+        "requests": 0,
+        "families": {},
+        "samples": []
+      },
+      {
+        "code": "OW-HP",
+        "target": "GET http://127.0.0.1:3000/rest/captcha/",
+        "outcome": "not_detected",
+        "requests": 18,
+        "families": {
+          "규칙": 18
+        },
+        "samples": [
+          {
+            "debug": "wshp954244"
+          },
+          {
+            "test": "wshp31b21b"
+          },
+          {
+            "admin": "wshp99366d"
+          },
+          {
+            "format": "wshpfd2372"
+          },
+          {
+            "callback": "wshp4fec67"
+          }
+        ]
+      },
+      {
+        "code": "OW-HP",
+        "target": "GET http://127.0.0.1:3000/api/Feedbacks/",
+        "outcome": "not_detected",
+        "requests": 17,
+        "families": {
+          "규칙": 17
+        },
+        "samples": [
+          {
+            "debug": "wshp6d28ec"
+          },
+          {
+            "test": "wshp5fb97f"
+          },
+          {
+            "admin": "wshp21bfca"
+          },
+          {
+            "format": "wshp393b2c"
+          },
+          {
+            "callback": "wshp414bcf"
+          }
+        ]
+      },
+      {
+        "code": "OW-HP",
+        "target": "GET http://127.0.0.1:3000/rest/memories/",
+        "outcome": "not_detected",
+        "requests": 17,
+        "families": {
+          "규칙": 17
+        },
+        "samples": [
+          {
+            "debug": "wshp4ea694"
+          },
+          {
+            "test": "wshp2e7a96"
+          },
+          {
+            "admin": "wshp939088"
+          },
+          {
+            "format": "wshp020297"
+          },
+          {
+            "callback": "wshp18c4eb"
+          }
+        ]
+      },
+      {
+        "code": "OW-HP",
+        "target": "GET http://127.0.0.1:3000/redirect",
+        "outcome": "not_detected",
+        "requests": 17,
+        "families": {
+          "규칙": 17
+        },
+        "samples": [
+          {
+            "debug": "wshp01b22b"
+          },
+          {
+            "test": "wshp4e12a2"
+          },
+          {
+            "admin": "wshp03797f"
+          },
+          {
+            "format": "wshp769990"
+          },
+          {
+            "callback": "wshp30acd7"
+          }
+        ]
+      },
+      {
+        "code": "OW-HP",
+        "target": "GET http://127.0.0.1:3000/search",
+        "outcome": "not_detected",
+        "requests": 17,
+        "families": {
+          "규칙": 17
+        },
+        "samples": [
+          {
+            "debug": "wshp5fc713"
+          },
+          {
+            "test": "wshpceeff9"
+          },
+          {
+            "admin": "wshpe36312"
+          },
+          {
+            "format": "wshp1d0b7d"
+          },
+          {
+            "callback": "wshpde6bd6"
+          }
+        ]
+      },
+      {
+        "code": "OW-HP",
+        "target": "GET http://127.0.0.1:3000/basket",
+        "outcome": "not_detected",
+        "requests": 17,
+        "families": {
+          "규칙": 17
+        },
+        "samples": [
+          {
+            "debug": "wshp69c251"
+          },
+          {
+            "test": "wshp40903e"
+          },
+          {
+            "admin": "wshpd51d79"
+          },
+          {
+            "format": "wshp1974f3"
+          },
+          {
+            "callback": "wshpd2e6cb"
+          }
+        ]
+      },
+      {
+        "code": "OW-HP",
+        "target": "GET http://127.0.0.1:3000/api/SecurityQuestions/",
+        "outcome": "not_detected",
+        "requests": 17,
+        "families": {
+          "규칙": 17
+        },
+        "samples": [
+          {
+            "debug": "wshp73684d"
+          },
+          {
+            "test": "wshp042fcc"
+          },
+          {
+            "admin": "wshpaadaac"
+          },
+          {
+            "format": "wshp3b5439"
+          },
+          {
+            "callback": "wshpef5082"
+          }
+        ]
+      },
+      {
+        "code": "OW-HP",
+        "target": "GET http://127.0.0.1:3000/rest/user/security-question",
+        "outcome": "not_detected",
+        "requests": 17,
+        "families": {
+          "규칙": 17
+        },
+        "samples": [
+          {
+            "debug": "wshp080be7"
+          },
+          {
+            "test": "wshp9f8430"
+          },
+          {
+            "admin": "wshpe1b6a0"
+          },
+          {
+            "format": "wshpbbc8bb"
+          },
+          {
+            "callback": "wshp0996ce"
+          }
+        ]
+      },
+      {
+        "code": "OW-HP",
+        "target": "GET http://127.0.0.1:3000/ftp/legal.md",
+        "outcome": "not_detected",
+        "requests": 17,
+        "families": {
+          "규칙": 17
+        },
+        "samples": [
+          {
+            "debug": "wshp72e961"
+          },
+          {
+            "test": "wshped6802"
+          },
+          {
+            "admin": "wshp1167ef"
+          },
+          {
+            "format": "wshp50e36f"
+          },
+          {
+            "callback": "wshp0eafd6"
+          }
+        ]
+      },
+      {
+        "code": "OW-SH",
+        "target": "http://127.0.0.1:3000",
+        "outcome": "found",
+        "requests": 0,
+        "families": {},
+        "samples": []
+      },
+      {
+        "code": "OW-CK",
+        "target": "http://127.0.0.1:3000",
+        "outcome": "not_detected",
+        "requests": 0,
+        "families": {},
+        "samples": []
+      },
+      {
+        "code": "SN",
+        "target": "POST http://127.0.0.1:3000/rest/user/login",
+        "outcome": "found",
+        "requests": 0,
+        "families": {},
+        "samples": []
+      },
+      {
+        "code": "XS",
+        "target": "GET http://127.0.0.1:3000/api/Challenges/ [name]",
+        "outcome": "not_detected",
+        "requests": 1,
+        "families": {
+          "규칙": 1
+        },
+        "samples": [
+          {
+            "name": "wsx22dacf77\"'<>wsx22dacf77"
+          }
+        ]
+      },
+      {
+        "code": "XS",
+        "target": "GET http://127.0.0.1:3000/rest/products/search [q]",
+        "outcome": "not_detected",
+        "requests": 1,
+        "families": {
+          "규칙": 1
+        },
+        "samples": [
+          {
+            "q": "wsxf330e976\"'<>wsxf330e976"
+          }
+        ]
+      },
+      {
+        "code": "XS",
+        "target": "GET http://127.0.0.1:3000/rest/user/whoami [fields]",
+        "outcome": "not_detected",
+        "requests": 1,
+        "families": {
+          "규칙": 1
+        },
+        "samples": [
+          {
+            "fields": "wsxe63a8012\"'<>wsxe63a8012"
+          }
+        ]
+      },
+      {
+        "code": "XS",
+        "target": "GET http://127.0.0.1:3000/rest/user/whoami [callback]",
+        "outcome": "not_detected",
+        "requests": 1,
+        "families": {
+          "규칙": 1
+        },
+        "samples": [
+          {
+            "callback": "wsxa6be2b91\"'<>wsxa6be2b91"
+          }
+        ]
+      },
+      {
+        "code": "XS",
+        "target": "GET http://127.0.0.1:3000/rest/user/whoami [callback]",
+        "outcome": "not_detected",
+        "requests": 1,
+        "families": {
+          "규칙": 1
+        },
+        "samples": [
+          {
+            "callback": "wsx70e0aaac\"'<>wsx70e0aaac"
+          }
+        ]
+      },
+      {
+        "code": "XS",
+        "target": "GET http://127.0.0.1:3000/redirect [to]",
+        "outcome": "not_detected",
+        "requests": 1,
+        "families": {
+          "규칙": 1
+        },
+        "samples": [
+          {
+            "to": "wsxce76410d\"'<>wsxce76410d"
+          }
+        ]
+      },
+      {
+        "code": "SI",
+        "target": "GET http://127.0.0.1:3000/rest/products/search [q]",
+        "outcome": "found",
+        "requests": 3,
+        "families": {
+          "규칙": 3
+        },
+        "samples": [
+          {
+            "q": "1"
+          },
+          {
+            "q": "1'"
+          }
+        ]
+      },
+      {
+        "code": "SI",
+        "target": "GET http://127.0.0.1:3000/rest/user/whoami [fields]",
+        "outcome": "not_detected",
+        "requests": 11,
+        "families": {
+          "규칙": 11
+        },
+        "samples": [
+          {
+            "fields": "email"
+          },
+          {
+            "fields": "email'"
+          },
+          {
+            "fields": "email AND 1=1"
+          },
+          {
+            "fields": "email AND 1=2"
+          },
+          {
+            "fields": "email' AND '1'='1"
+          }
+        ]
+      },
+      {
+        "code": "SI",
+        "target": "GET http://127.0.0.1:3000/redirect [to]",
+        "outcome": "not_detected",
+        "requests": 11,
+        "families": {
+          "규칙": 11
+        },
+        "samples": [
+          {
+            "to": "https://github.com/juice-shop/juice-shop"
+          },
+          {
+            "to": "https://github.com/juice-shop/juice-shop'"
+          },
+          {
+            "to": "https://github.com/juice-shop/juice-shop AND 1=1"
+          },
+          {
+            "to": "https://github.com/juice-shop/juice-shop AND 1=2"
+          },
+          {
+            "to": "https://github.com/juice-shop/juice-shop' AND '1'='1"
+          }
+        ]
+      },
+      {
+        "code": "CI",
+        "target": "GET http://127.0.0.1:3000/api/Challenges/ [name]",
+        "outcome": "not_detected",
+        "requests": 23,
+        "families": {
+          "규칙": 23
+        },
+        "samples": [
+          {
+            "name": "Score Board"
+          },
+          {
+            "name": "{{44*42}}"
+          },
+          {
+            "name": "${44*42}"
+          },
+          {
+            "name": "#{44*42}"
+          },
+          {
+            "name": "<%= 44*42 %>"
+          }
+        ]
+      },
+      {
+        "code": "CI",
+        "target": "GET http://127.0.0.1:3000/rest/products/search [q]",
+        "outcome": "not_detected",
+        "requests": 23,
+        "families": {
+          "규칙": 23
+        },
+        "samples": [
+          {
+            "q": ""
+          },
+          {
+            "q": "{{14*77}}"
+          },
+          {
+            "q": "${14*77}"
+          },
+          {
+            "q": "#{14*77}"
+          },
+          {
+            "q": "<%= 14*77 %>"
+          }
+        ]
+      },
+      {
+        "code": "CI",
+        "target": "GET http://127.0.0.1:3000/rest/user/whoami [fields]",
+        "outcome": "not_detected",
+        "requests": 23,
+        "families": {
+          "규칙": 23
+        },
+        "samples": [
+          {
+            "fields": "email"
+          },
+          {
+            "fields": "{{51*95}}"
+          },
+          {
+            "fields": "${51*95}"
+          },
+          {
+            "fields": "#{51*95}"
+          },
+          {
+            "fields": "<%= 51*95 %>"
+          }
+        ]
+      },
+      {
+        "code": "CI",
+        "target": "GET http://127.0.0.1:3000/redirect [to]",
+        "outcome": "not_detected",
+        "requests": 23,
+        "families": {
+          "규칙": 23
+        },
+        "samples": [
+          {
+            "to": "https://github.com/juice-shop/juice-shop"
+          },
+          {
+            "to": "{{88*81}}"
+          },
+          {
+            "to": "${88*81}"
+          },
+          {
+            "to": "#{88*81}"
+          },
+          {
+            "to": "<%= 88*81 %>"
+          }
+        ]
+      },
+      {
+        "code": "DI",
+        "target": "http://127.0.0.1:3000",
+        "outcome": "not_detected",
+        "requests": 20,
+        "families": {
+          "직접 요청": 20
+        },
+        "samples": []
+      },
+      {
+        "code": "EP",
+        "target": "http://127.0.0.1:3000",
+        "outcome": "not_detected",
+        "requests": 1,
+        "families": {
+          "직접 요청": 1
+        },
+        "samples": []
+      },
+      {
+        "code": "AE",
+        "target": "http://127.0.0.1:3000",
+        "outcome": "not_detected",
+        "requests": 40,
+        "families": {
+          "직접 요청": 40
+        },
+        "samples": []
+      },
+      {
+        "code": "WM",
+        "target": "http://127.0.0.1:3000",
+        "outcome": "not_detected",
+        "requests": 2,
+        "families": {
+          "직접 요청": 2
+        },
+        "samples": []
+      },
+      {
+        "code": "OW-CO",
+        "target": "http://127.0.0.1:3000",
+        "outcome": "not_detected",
+        "requests": 1,
+        "families": {
+          "직접 요청": 1
+        },
+        "samples": []
+      },
+      {
+        "code": "OW-OR",
+        "target": "GET http://127.0.0.1:3000/rest/user/whoami [callback]",
+        "outcome": "not_detected",
+        "requests": 6,
+        "families": {
+          "규칙": 6
+        },
+        "samples": [
+          {
+            "callback": "https://evil.example/"
+          },
+          {
+            "callback": "//evil.example/"
+          },
+          {
+            "callback": "/\\evil.example/"
+          },
+          {
+            "callback": "https:evil.example"
+          },
+          {
+            "callback": "https://127.0.0.1.evil.example/"
+          }
+        ]
+      },
+      {
+        "code": "OW-OR",
+        "target": "GET http://127.0.0.1:3000/rest/user/whoami [callback]",
+        "outcome": "not_detected",
+        "requests": 6,
+        "families": {
+          "규칙": 6
+        },
+        "samples": [
+          {
+            "callback": "https://evil.example/"
+          },
+          {
+            "callback": "//evil.example/"
+          },
+          {
+            "callback": "/\\evil.example/"
+          },
+          {
+            "callback": "https:evil.example"
+          },
+          {
+            "callback": "https://127.0.0.1.evil.example/"
+          }
+        ]
+      },
+      {
+        "code": "OW-VC",
+        "target": "http://127.0.0.1:3000",
+        "outcome": "not_detected",
+        "requests": 27,
+        "families": {
+          "직접 요청": 27
+        },
+        "samples": []
+      },
+      {
+        "code": "IL",
+        "target": "http://127.0.0.1:3000",
+        "outcome": "not_detected",
+        "requests": 26,
+        "families": {
+          "직접 요청": 26
+        },
+        "samples": []
+      }
+    ],
+    "attempts_by_code": {
+      "OW-HP": {
+        "targets": 19,
+        "requests": 310,
+        "families": {
+          "규칙": 310
+        }
+      },
+      "OW-SH": {
+        "targets": 1,
+        "requests": 0,
+        "families": {}
+      },
+      "OW-CK": {
+        "targets": 1,
+        "requests": 0,
+        "families": {}
+      },
+      "SN": {
+        "targets": 1,
+        "requests": 0,
+        "families": {}
+      },
+      "XS": {
+        "targets": 6,
+        "requests": 6,
+        "families": {
+          "규칙": 6
+        }
+      },
+      "SI": {
+        "targets": 3,
+        "requests": 25,
+        "families": {
+          "규칙": 25
+        }
+      },
+      "CI": {
+        "targets": 4,
+        "requests": 92,
+        "families": {
+          "규칙": 92
+        }
+      },
+      "DI": {
+        "targets": 1,
+        "requests": 20,
+        "families": {
+          "직접 요청": 20
+        }
+      },
+      "EP": {
+        "targets": 1,
+        "requests": 1,
+        "families": {
+          "직접 요청": 1
+        }
+      },
+      "AE": {
+        "targets": 1,
+        "requests": 40,
+        "families": {
+          "직접 요청": 40
+        }
+      },
+      "WM": {
+        "targets": 1,
+        "requests": 2,
+        "families": {
+          "직접 요청": 2
+        }
+      },
+      "OW-CO": {
+        "targets": 1,
+        "requests": 1,
+        "families": {
+          "직접 요청": 1
+        }
+      },
+      "OW-OR": {
+        "targets": 2,
+        "requests": 12,
+        "families": {
+          "규칙": 12
+        }
+      },
+      "OW-VC": {
+        "targets": 1,
+        "requests": 27,
+        "families": {
+          "직접 요청": 27
+        }
+      },
+      "IL": {
+        "targets": 1,
+        "requests": 26,
+        "families": {
+          "직접 요청": 26
+        }
+      }
+    },
+    "relogins": []
+  },
+  "catalog": [
+    {
+      "code": "CI",
+      "name": "코드 인젝션",
+      "severity": "상",
+      "kisa": [
+        "CI"
+      ],
+      "owasp": [
+        "A05"
+      ],
+      "automation": "auto",
+      "needs": [],
+      "fix": "사용자 입력을 명령·템플릿 문자열에 이어 붙이지 않는다. OS 명령은 인자 배열 방식 API 로 호출하고, 템플릿은 사용자 입력을 렌더링 대상이 아닌 데이터로만 넘긴다. 허용 문자 화이트리스트 검증을 함께 둔다."
+    },
+    {
+      "code": "SI",
+      "name": "SQL 인젝션",
+      "severity": "상",
+      "kisa": [
+        "SI"
+      ],
+      "owasp": [
+        "A05"
+      ],
+      "automation": "auto",
+      "needs": [],
+      "fix": "모든 쿼리를 Prepared Statement(바인딩 변수)로 작성한다. 정렬 컬럼처럼 바인딩이 안 되는 자리는 허용 값 목록으로만 받는다. DB 계정 권한을 최소화하고 DB 에러 메시지를 화면에 출력하지 않는다."
+    },
+    {
+      "code": "DI",
+      "name": "디렉터리 인덱싱",
+      "severity": "상",
+      "kisa": [
+        "DI"
+      ],
+      "owasp": [
+        "A02"
+      ],
+      "automation": "auto",
+      "needs": [],
+      "fix": "웹 서버의 디렉터리 목록 기능을 끈다 (Apache Options -Indexes, Nginx autoindex off). 목록이 필요한 폴더도 인덱스 파일을 둔다."
+    },
+    {
+      "code": "EP",
+      "name": "에러 페이지 적용 미흡",
+      "severity": "상",
+      "kisa": [
+        "EP"
+      ],
+      "owasp": [
+        "A02",
+        "A10"
+      ],
+      "automation": "auto",
+      "needs": [],
+      "fix": "공통 에러 페이지를 지정하고 상세 에러·스택 트레이스·서버 버전을 응답에 내보내지 않는다 (ServerTokens Prod, display_errors Off 등)."
+    },
+    {
+      "code": "IL",
+      "name": "정보 누출",
+      "severity": "상",
+      "kisa": [
+        "IL"
+      ],
+      "owasp": [
+        "A02"
+      ],
+      "automation": "llm_assist",
+      "needs": [],
+      "fix": "주석·백업 파일·테스트 페이지를 배포물에서 제거하고, 개인정보는 화면·응답에 마스킹해 출력한다. phpinfo 등 진단 페이지는 운영에서 삭제한다."
+    },
+    {
+      "code": "XS",
+      "name": "크로스사이트 스크립트",
+      "severity": "상",
+      "kisa": [
+        "XS"
+      ],
+      "owasp": [
+        "A05"
+      ],
+      "automation": "auto",
+      "needs": [],
+      "fix": "출력 위치(HTML 본문·속성·JS·URL)에 맞게 출력 인코딩을 적용하고, 리치 텍스트는 검증된 HTML 새니타이저로만 허용한다. Content-Security-Policy 를 함께 적용한다."
+    },
+    {
+      "code": "CF",
+      "name": "크로스사이트 요청 위조(CSRF)",
+      "severity": "상",
+      "kisa": [
+        "CF"
+      ],
+      "owasp": [
+        "A01"
+      ],
+      "automation": "llm_assist",
+      "needs": [
+        "auth"
+      ],
+      "fix": "상태를 바꾸는 요청에 세션별 예측 불가 CSRF 토큰을 넣고 서버에서 검증한다. 세션 쿠키에 SameSite=Lax 이상을 설정하고, 비밀번호 변경 등 중요 요청은 현재 비밀번호를 재확인한다."
+    },
+    {
+      "code": "SF",
+      "name": "서버사이드 요청 위조(SSRF)",
+      "severity": "상",
+      "kisa": [
+        "SF"
+      ],
+      "owasp": [
+        "A01"
+      ],
+      "automation": "auto",
+      "needs": [
+        "oob"
+      ],
+      "fix": "서버가 요청할 대상은 허용 목록(스킴·호스트·포트)으로 제한하고, URL 은 문자열 비교가 아니라 파싱한 호스트로 검사한다. 리다이렉트 추종을 끄고, 내부망·메타데이터 주소(169.254.169.254 등)로의 egress 를 네트워크에서도 차단한다."
+    },
+    {
+      "code": "AC",
+      "name": "접근 제어 우회 (IDOR·인증 우회)",
+      "severity": "상",
+      "kisa": [
+        "IA",
+        "IN"
+      ],
+      "owasp": [
+        "A01",
+        "A07"
+      ],
+      "automation": "llm_assist",
+      "needs": [
+        "auth",
+        "second_account"
+      ],
+      "fix": "모든 요청에서 서버가 세션 사용자의 권한과 데이터 소유자를 확인한다. 식별자만으로 조회하지 말고 '세션 사용자 소유인지' 조건을 쿼리에 포함한다. 인증이 필요한 페이지는 공통 필터로 강제한다."
+    },
+    {
+      "code": "PV",
+      "name": "프로세스 검증 누락",
+      "severity": "상",
+      "kisa": [
+        "PV"
+      ],
+      "owasp": [
+        "A06"
+      ],
+      "automation": "llm_assist",
+      "needs": [
+        "auth"
+      ],
+      "fix": "단계·금액·수량 등 업무 로직 값은 서버가 세션 상태와 DB 기준으로 다시 계산·검증한다. 클라이언트가 보낸 단계 번호나 가격을 신뢰하지 않는다."
+    },
+    {
+      "code": "FU",
+      "name": "악성 파일 업로드",
+      "severity": "상",
+      "kisa": [
+        "FU"
+      ],
+      "owasp": [
+        "A06"
+      ],
+      "automation": "llm_assist",
+      "needs": [
+        "auth"
+      ],
+      "fix": "허용 확장자 화이트리스트와 파일 내용(매직 바이트) 검증을 하고, 저장 파일명은 서버가 새로 만든다. 업로드 폴더는 웹 루트 밖에 두거나 스크립트 실행을 끈다."
+    },
+    {
+      "code": "FD",
+      "name": "파일 다운로드",
+      "severity": "상",
+      "kisa": [
+        "FD"
+      ],
+      "owasp": [
+        "A01"
+      ],
+      "automation": "auto",
+      "needs": [],
+      "fix": "파일은 경로가 아니라 DB 의 파일 ID 로 지정하게 한다. 경로를 받아야 하면 정규화(realpath) 후 허용 폴더 안인지 확인하고 ../ 등 경로 문자를 거부한다."
+    },
+    {
+      "code": "IS",
+      "name": "불충분한 세션 관리",
+      "severity": "상",
+      "kisa": [
+        "IS"
+      ],
+      "owasp": [
+        "A07"
+      ],
+      "automation": "auto",
+      "needs": [
+        "auth"
+      ],
+      "fix": "세션 ID 는 충분히 긴 난수로 만들고, 로그인 성공 시 새로 발급한다. 로그아웃·타임아웃 시 서버에서 세션을 폐기한다. JWT 는 서명 알고리즘을 고정하고 강한 키와 만료(exp)를 사용한다."
+    },
+    {
+      "code": "SN",
+      "name": "데이터 평문 전송",
+      "severity": "상",
+      "kisa": [
+        "SN"
+      ],
+      "owasp": [
+        "A04"
+      ],
+      "automation": "auto",
+      "needs": [],
+      "fix": "로그인·개인정보 입력 페이지를 포함한 전 구간에 HTTPS 를 적용하고 HTTP 요청은 HTTPS 로 리다이렉트한다. HSTS 를 설정하고, 비밀번호를 GET 파라미터로 보내지 않는다."
+    },
+    {
+      "code": "CC",
+      "name": "쿠키 변조",
+      "severity": "상",
+      "kisa": [
+        "CC"
+      ],
+      "owasp": [
+        "A08",
+        "A07"
+      ],
+      "automation": "llm_assist",
+      "needs": [
+        "auth"
+      ],
+      "fix": "권한·사용자 식별 정보를 쿠키에 두지 않고 서버 세션에 저장한다. 쿠키에 둬야 하면 서명(HMAC)해 변조를 검출한다."
+    },
+    {
+      "code": "AE",
+      "name": "관리자 페이지 노출",
+      "severity": "상",
+      "kisa": [
+        "AE"
+      ],
+      "owasp": [
+        "A01",
+        "A02"
+      ],
+      "automation": "auto",
+      "needs": [],
+      "fix": "관리자 페이지는 별도 포트·접속 IP 제한·추가 인증으로 보호하고, 유추하기 쉬운 경로(/admin 등)를 피한다."
+    },
+    {
+      "code": "WM",
+      "name": "불필요한 Method 악용",
+      "severity": "상",
+      "kisa": [
+        "WM"
+      ],
+      "owasp": [
+        "A02"
+      ],
+      "automation": "auto",
+      "needs": [],
+      "fix": "필요한 메서드(GET·POST 등)만 허용하고 PUT·DELETE·TRACE 등 쓰지 않는 메서드는 웹 서버에서 차단한다."
+    },
+    {
+      "code": "OW-OR",
+      "name": "오픈 리다이렉트",
+      "severity": "중",
+      "kisa": [],
+      "owasp": [
+        "A01"
+      ],
+      "automation": "auto",
+      "needs": [],
+      "fix": "이동할 주소는 허용 목록의 내부 경로·호스트로만 받는다. 외부 URL 을 받아야 하면 파싱한 호스트를 허용 목록과 비교하고, // 로 시작하는 값도 외부 주소로 취급한다."
+    },
+    {
+      "code": "OW-SH",
+      "name": "보안 헤더 미적용",
+      "severity": "하",
+      "kisa": [],
+      "owasp": [
+        "A02"
+      ],
+      "automation": "auto",
+      "needs": [],
+      "fix": "Content-Security-Policy, X-Frame-Options(또는 CSP frame-ancestors), X-Content-Type-Options: nosniff, Referrer-Policy, HTTPS 구간의 Strict-Transport-Security 를 응답에 추가한다."
+    },
+    {
+      "code": "OW-CK",
+      "name": "쿠키 보안 속성 미설정",
+      "severity": "중",
+      "kisa": [],
+      "owasp": [
+        "A02",
+        "A07"
+      ],
+      "automation": "auto",
+      "needs": [],
+      "fix": "세션 쿠키에 HttpOnly, Secure(HTTPS), SameSite=Lax 이상을 설정한다."
+    },
+    {
+      "code": "OW-CO",
+      "name": "CORS 설정 오류",
+      "severity": "중",
+      "kisa": [],
+      "owasp": [
+        "A02",
+        "A01"
+      ],
+      "automation": "auto",
+      "needs": [],
+      "fix": "Access-Control-Allow-Origin 은 허용 목록의 Origin 만 돌려주고, 요청 Origin 을 그대로 반사하거나 null 을 허용하지 않는다. 자격 증명이 필요 없으면 Allow-Credentials 를 끈다."
+    },
+    {
+      "code": "OW-VC",
+      "name": "알려진 취약 컴포넌트 사용",
+      "severity": "중",
+      "kisa": [],
+      "owasp": [
+        "A03"
+      ],
+      "automation": "llm_assist",
+      "needs": [],
+      "fix": "취약 버전 컴포넌트를 보안 패치된 버전으로 올리고, 응답 헤더·파일명에서 버전 정보를 숨긴다. 의존성 목록을 정기적으로 취약점 DB(OSV·NVD)와 대조한다."
+    },
+    {
+      "code": "OW-HP",
+      "name": "숨은 파라미터",
+      "severity": "중",
+      "kisa": [],
+      "owasp": [
+        "A04"
+      ],
+      "automation": "llm_assist",
+      "needs": [],
+      "fix": "쓰지 않는 디버그·우회용 파라미터는 코드에서 제거한다. 남겨야 한다면 운영 환경에서는 비활성화하고 인증된 사용자만 쓰게 한다."
+    }
+  ]
+}

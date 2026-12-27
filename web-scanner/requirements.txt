@@ -1,0 +1,6 @@
+httpx>=0.27          # HTTP 요청 라이브러리 (requests의 최신 대체품)
+beautifulsoup4>=4.12 # HTML 파싱 (링크·폼 추출)
+pyyaml>=6.0          # scope.yaml 설정 파일 읽기
+anthropic>=0.70      # Claude API (LLM 모드에서만 사용)
+pytest>=8            # 테스트 실행 (python -m pytest -q)
+playwright>=1.40   # (선택) XSS 실행 증명용 헤드리스 브라우저. 설치 후 python -m playwright install chromium

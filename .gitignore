@@ -1,0 +1,9 @@
+# 작업 산출물·비밀값
+work/
+.env
+*.env
+__pycache__/
+*.pyc
+.pytest_cache/
+# 로컬 대용량 보고서 PDF (HTML 샘플만 커밋)
+web-scanner/reports/*.pdf

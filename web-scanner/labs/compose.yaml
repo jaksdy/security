@@ -1,0 +1,80 @@
+# 연습용 취약 웹앱 (일부러 취약하게 만든 앱이므로 절대 외부에 노출하지 말 것)
+#
+# 실행:  docker compose -f labs/compose.yaml up -d
+# 중지:  docker compose -f labs/compose.yaml down
+#
+# 포트는 전부 127.0.0.1 에만 묶는다.
+# "3000:3000" 처럼 쓰면 0.0.0.0(모든 네트워크)에 열려서 같은 와이파이의 다른 사람도 접속할 수 있다.
+
+services:
+  # OWASP Juice Shop — Angular SPA + REST API. 접속: http://127.0.0.1:3000
+  juice-shop:
+    image: bkimminich/juice-shop:latest
+    ports:
+      - "127.0.0.1:3000:3000"
+    restart: unless-stopped
+
+  # DVWA (Damn Vulnerable Web Application) — 전통적인 PHP 서버 렌더링 앱. 접속: http://127.0.0.1:4280
+  # 첫 접속 시 setup.php 에서 "Create / Reset Database" 필요. 기본 계정 admin / password
+  dvwa:
+    image: ghcr.io/digininja/dvwa:latest
+    environment:
+      DB_SERVER: dvwa-db
+    depends_on:
+      - dvwa-db
+    ports:
+      - "127.0.0.1:4280:80"
+    restart: unless-stopped
+
+  dvwa-db:
+    image: docker.io/library/mariadb:10
+    environment:
+      MYSQL_ROOT_PASSWORD: dvwa
+      MYSQL_DATABASE: dvwa
+      MYSQL_USER: dvwa
+      MYSQL_PASSWORD: p@ssw0rd
+    volumes:
+      - dvwa-db:/var/lib/mysql
+    restart: unless-stopped
+    # 포트를 열지 않음: DVWA 컨테이너만 내부 네트워크로 접근
+
+  # SSRF 연습 페이지 (labs/ssrf, SF 점검 실측용). 접속: http://127.0.0.1:4290
+  # DVWA 에는 SSRF 모듈이 없어서(allow_url_include 도 Off) 직접 만든 4쪽짜리 페이지
+  ssrf-lab:
+    image: php:8.3-apache
+    volumes:
+      - ./ssrf:/var/www/html:ro
+    ports:
+      - "127.0.0.1:4290:80"
+    restart: unless-stopped
+
+  # JW SHOP — JSP(Tomcat 9) + MariaDB 쇼핑몰 (labs/shop). 접속: http://127.0.0.1:4300
+  # "보안을 적당히 챙긴" 사이트: 대부분 안전하게 짰지만 흔한 실수 몇 개가 일부러 남아 있음 (labs/shop/README.md)
+  # 연습용 계정 user1 / user1234!, user2 / user2345!, admin / admin1234!
+  shop:
+    build: ./shop
+    volumes:
+      - ./shop/app:/usr/local/tomcat/webapps/ROOT:ro   # JSP 를 고치면 바로 반영
+    depends_on:
+      - shop-db
+    ports:
+      - "127.0.0.1:4300:8080"
+    restart: unless-stopped
+
+  shop-db:
+    image: docker.io/library/mariadb:10
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    environment:
+      MYSQL_ROOT_PASSWORD: shoproot
+      MYSQL_DATABASE: shop
+      MYSQL_USER: shop
+      MYSQL_PASSWORD: shop
+    volumes:
+      - shop-db:/var/lib/mysql
+      - ./shop/db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    restart: unless-stopped
+    # 포트를 열지 않음: shop 컨테이너만 내부 네트워크로 접근
+
+volumes:
+  dvwa-db:
+  shop-db:

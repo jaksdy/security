@@ -1,0 +1,68 @@
+<%-- 모든 페이지 맨 위에 include: 출력 없이 공통 설정과 도우미 함수만 --%>
+<%@ page contentType="text/html; charset=UTF-8" import="java.sql.*, java.util.*" %>
+<%!
+  static Connection db() throws Exception {
+    Class.forName("org.mariadb.jdbc.Driver");
+    return DriverManager.getConnection("jdbc:mariadb://shop-db:3306/shop", "shop", "shop");
+  }
+
+  /** HTML 이스케이프 */
+  static String esc(String s) {
+    if (s == null) return "";
+    return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+            .replace("\"", "&quot;").replace("'", "&#39;");
+  }
+
+  static String won(int n) { return String.format("%,d원", n); }
+  static String num(int n) { return String.format("%,d", n); }
+
+  static final Map<String, String> CATS = new LinkedHashMap<>();
+  static {
+    CATS.put("digital", "디지털·가전");
+    CATS.put("fashion", "패션·잡화");
+    CATS.put("food", "신선·식품");
+  }
+
+  /** 상품 이미지 대신 쓰는 그림 타일 (카테고리 아이콘 + 상품마다 다른 색) */
+  static String thumb(int id, String cat, boolean big) {
+    int hue = (id * 47 + 12) % 360;
+    String icon;
+    if ("digital".equals(cat)) {
+      icon = "<rect x='22' y='14' width='56' height='72' rx='10'/><circle cx='50' cy='62' r='12'/><line x1='38' y1='28' x2='62' y2='28'/>";
+    } else if ("fashion".equals(cat)) {
+      icon = "<path d='M34 16 L22 26 L14 42 L26 48 L30 40 L30 86 L70 86 L70 40 L74 48 L86 42 L78 26 L66 16 Q50 28 34 16 Z'/>";
+    } else {
+      icon = "<circle cx='50' cy='56' r='28'/><path d='M50 28 Q52 16 64 12 Q62 24 50 28'/><line x1='50' y1='28' x2='50' y2='36'/>";
+    }
+    return "<div class='thumb" + (big ? " big" : "") + "' style='--h:" + hue + "'>"
+         + "<svg viewBox='0 0 100 100' aria-hidden='true'>" + icon + "</svg></div>";
+  }
+
+  /** 목록용 상품 카드 */
+  static String card(int id, String cat, String name, int price, int orig) {
+    StringBuilder b = new StringBuilder();
+    b.append("<a class='card' href='/product.jsp?id=").append(id).append("'>").append(thumb(id, cat, false));
+    b.append("<div class='info'><p class='nm'>").append(esc(name)).append("</p><p class='pr'>");
+    if (orig > price) b.append("<em>").append(Math.round((orig - price) * 100.0 / orig)).append("%</em>");
+    b.append("<b>").append(num(price)).append("</b>원</p>");
+    if (orig > price) b.append("<p class='org'>").append(num(orig)).append("원</p>");
+    b.append("<p class='tags'>");
+    if (price >= 30000) b.append("<span>무료배송</span>");
+    b.append("<span class='fast'>내일 도착</span></p></div></a>");
+    return b.toString();
+  }
+
+  static int cartCount(Map<Integer, Integer> cart) {
+    int n = 0;
+    if (cart != null) for (int q : cart.values()) n += q;
+    return n;
+  }
+%>
+<%
+  request.setCharacterEncoding("UTF-8");
+  Integer loginNo = (Integer) session.getAttribute("memberId");
+  String loginName = (String) session.getAttribute("memberName");
+  String loginRole = (String) session.getAttribute("role");
+  @SuppressWarnings("unchecked")
+  Map<Integer, Integer> cart = (Map<Integer, Integer>) session.getAttribute("cart");
+%>

@@ -1,0 +1,191 @@
+{
+  "target": "DVWA",
+  "mode": "규칙만 (--no-llm)",
+  "levels": {
+    "low": {
+      "XS": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "fp_items": [],
+        "fn_items": [],
+        "unsupported": [
+          "xss_d[default] — DOM XSS, 브라우저 JS 안에서 일어나 서버 응답만 보는 방식으로는 원리상 불가 (브라우저 기반 점검 필요)"
+        ]
+      },
+      "SI": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "fp_items": [],
+        "fn_items": [],
+        "unsupported": []
+      },
+      "CI": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "fp_items": [],
+        "fn_items": [],
+        "unsupported": []
+      },
+      "FD": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "fp_items": [],
+        "fn_items": [],
+        "unsupported": []
+      },
+      "OW-OR": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "fp_items": [],
+        "fn_items": [],
+        "unsupported": []
+      }
+    },
+    "medium": {
+      "XS": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "fp_items": [],
+        "fn_items": [],
+        "unsupported": [
+          "xss_d[default] — DOM XSS, 브라우저 JS 안에서 일어나 서버 응답만 보는 방식으로는 원리상 불가 (브라우저 기반 점검 필요)"
+        ]
+      },
+      "SI": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "fp_items": [],
+        "fn_items": [],
+        "unsupported": []
+      },
+      "CI": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "fp_items": [],
+        "fn_items": [],
+        "unsupported": []
+      },
+      "FD": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "fp_items": [],
+        "fn_items": [],
+        "unsupported": []
+      },
+      "OW-OR": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "fp_items": [],
+        "fn_items": [],
+        "unsupported": []
+      }
+    },
+    "high": {
+      "XS": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "fp_items": [],
+        "fn_items": [],
+        "unsupported": [
+          "csp — JSONP callback 을 통한 우회 (파라미터 반사가 아님)",
+          "xss_d[default] — DOM XSS, 브라우저 JS 안에서 일어나 서버 응답만 보는 방식으로는 원리상 불가 (브라우저 기반 점검 필요)"
+        ]
+      },
+      "SI": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "fp_items": [],
+        "fn_items": [],
+        "unsupported": [
+          "sqli[id] — 다른 창에서 입력한 값을 세션에 저장 후 사용 (2단계 흐름)",
+          "sqli_blind[id] — 쿠키 값으로 입력 (쿠키 점검 미지원)"
+        ]
+      },
+      "CI": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "fp_items": [],
+        "fn_items": [],
+        "unsupported": [
+          "exec[ip] — 규칙만으로는 미탐(구분자 차단). 공백 없는 파이프 `|sleep` 우회는 LLM 보조 루프 대상 — ANTHROPIC_API_KEY 로 claude provider 켜면 탐지"
+        ]
+      },
+      "FD": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "fp_items": [],
+        "fn_items": [],
+        "unsupported": []
+      },
+      "OW-OR": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "fp_items": [],
+        "fn_items": [],
+        "unsupported": []
+      }
+    },
+    "impossible": {
+      "XS": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "fp_items": [],
+        "fn_items": [],
+        "unsupported": []
+      },
+      "SI": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "fp_items": [],
+        "fn_items": [],
+        "unsupported": []
+      },
+      "CI": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "fp_items": [],
+        "fn_items": [],
+        "unsupported": []
+      },
+      "FD": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "fp_items": [],
+        "fn_items": [],
+        "unsupported": []
+      },
+      "OW-OR": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "fp_items": [],
+        "fn_items": [],
+        "unsupported": []
+      }
+    }
+  },
+  "total": {
+    "tp": 21,
+    "fp": 0,
+    "fn": 0
+  }
+}

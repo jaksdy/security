@@ -1,0 +1,3126 @@
+{
+  "meta": {
+    "tool": "webscanner-study/0.1",
+    "targets": [
+      "http://127.0.0.1:4280/index.php"
+    ],
+    "allowed_hosts": [
+      "127.0.0.1:4280"
+    ],
+    "started_at": "2026-11-28T16:00:32+09:00",
+    "finished_at": "2026-11-28T16:07:01+09:00",
+    "llm": "ollama",
+    "requests": 462,
+    "authenticated": true,
+    "second_account": true,
+    "oob": false,
+    "submit_forms": true,
+    "upload_files": true
+  },
+  "complete": true,
+  "results": [
+    {
+      "endpoint": {
+        "method": "GET",
+        "url": "http://127.0.0.1:4280/index.php",
+        "params": [],
+        "found_on": "http://127.0.0.1:4280/index.php",
+        "buttons": {}
+      },
+      "plan": []
+    },
+    {
+      "endpoint": {
+        "method": "GET",
+        "url": "http://127.0.0.1:4280/",
+        "params": [],
+        "found_on": "http://127.0.0.1:4280/",
+        "buttons": {}
+      },
+      "plan": []
+    },
+    {
+      "endpoint": {
+        "method": "GET",
+        "url": "http://127.0.0.1:4280/instructions.php",
+        "params": [],
+        "found_on": "http://127.0.0.1:4280/instructions.php",
+        "buttons": {}
+      },
+      "plan": []
+    },
+    {
+      "endpoint": {
+        "method": "GET",
+        "url": "http://127.0.0.1:4280/vulnerabilities/brute/",
+        "params": [],
+        "found_on": "http://127.0.0.1:4280/vulnerabilities/brute/",
+        "buttons": {}
+      },
+      "plan": []
+    },
+    {
+      "endpoint": {
+        "method": "POST",
+        "url": "http://127.0.0.1:4280/vulnerabilities/brute/",
+        "params": [
+          {
+            "name": "username",
+            "location": "form",
+            "sample_value": "",
+            "input_type": "text"
+          },
+          {
+            "name": "password",
+            "location": "form",
+            "sample_value": "",
+            "input_type": "password"
+          },
+          {
+            "name": "user_token",
+            "location": "form",
+            "sample_value": "7725d268bd360351e3f638cd59edf6e0",
+            "input_type": "hidden"
+          }
+        ],
+        "found_on": "http://127.0.0.1:4280/vulnerabilities/brute/",
+        "buttons": {
+          "Login": "Login"
+        }
+      },
+      "plan": [
+        {
+          "name": "username",
+          "type": "credential",
+          "by": "llm",
+          "checks": [
+            {
+              "code": "CF",
+              "kisa": [
+                "CF"
+              ],
+              "name": "크로스사이트 요청 위조(CSRF)",
+              "owasp": [
+                "A01"
+              ]
+            },
+            {
+              "code": "IS",
+              "kisa": [
+                "IS"
+              ],
+              "name": "불충분한 세션 관리",
+              "owasp": [
+                "A07"
+              ]
+            },
+            {
+              "code": "SN",
+              "kisa": [
+                "SN"
+              ],
+              "name": "데이터 평문 전송",
+              "owasp": [
+                "A04"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "password",
+          "type": "credential",
+          "by": "rule",
+          "checks": [
+            {
+              "code": "CF",
+              "kisa": [
+                "CF"
+              ],
+              "name": "크로스사이트 요청 위조(CSRF)",
+              "owasp": [
+                "A01"
+              ]
+            },
+            {
+              "code": "IS",
+              "kisa": [
+                "IS"
+              ],
+              "name": "불충분한 세션 관리",
+              "owasp": [
+                "A07"
+              ]
+            },
+            {
+              "code": "SN",
+              "kisa": [
+                "SN"
+              ],
+              "name": "데이터 평문 전송",
+              "owasp": [
+                "A04"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "user_token",
+          "type": "credential",
+          "by": "rule",
+          "checks": [
+            {
+              "code": "CF",
+              "kisa": [
+                "CF"
+              ],
+              "name": "크로스사이트 요청 위조(CSRF)",
+              "owasp": [
+                "A01"
+              ]
+            },
+            {
+              "code": "IS",
+              "kisa": [
+                "IS"
+              ],
+              "name": "불충분한 세션 관리",
+              "owasp": [
+                "A07"
+              ]
+            },
+            {
+              "code": "SN",
+              "kisa": [
+                "SN"
+              ],
+              "name": "데이터 평문 전송",
+              "owasp": [
+                "A04"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "endpoint": {
+        "method": "GET",
+        "url": "http://127.0.0.1:4280/vulnerabilities/exec/",
+        "params": [],
+        "found_on": "http://127.0.0.1:4280/vulnerabilities/exec/",
+        "buttons": {}
+      },
+      "plan": []
+    },
+    {
+      "endpoint": {
+        "method": "POST",
+        "url": "http://127.0.0.1:4280/vulnerabilities/exec/",
+        "params": [
+          {
+            "name": "ip",
+            "location": "form",
+            "sample_value": "",
+            "input_type": "text"
+          },
+          {
+            "name": "user_token",
+            "location": "form",
+            "sample_value": "052b56060296f6d39c004d109b83f436",
+            "input_type": "hidden"
+          }
+        ],
+        "found_on": "http://127.0.0.1:4280/vulnerabilities/exec/",
+        "buttons": {
+          "Submit": "Submit"
+        }
+      },
+      "plan": [
+        {
+          "name": "ip",
+          "type": "cmd",
+          "by": "llm",
+          "checks": [
+            {
+              "code": "CI",
+              "kisa": [
+                "CI"
+              ],
+              "name": "코드 인젝션",
+              "owasp": [
+                "A05"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "user_token",
+          "type": "credential",
+          "by": "rule",
+          "checks": [
+            {
+              "code": "CF",
+              "kisa": [
+                "CF"
+              ],
+              "name": "크로스사이트 요청 위조(CSRF)",
+              "owasp": [
+                "A01"
+              ]
+            },
+            {
+              "code": "IS",
+              "kisa": [
+                "IS"
+              ],
+              "name": "불충분한 세션 관리",
+              "owasp": [
+                "A07"
+              ]
+            },
+            {
+              "code": "SN",
+              "kisa": [
+                "SN"
+              ],
+              "name": "데이터 평문 전송",
+              "owasp": [
+                "A04"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "endpoint": {
+        "method": "GET",
+        "url": "http://127.0.0.1:4280/vulnerabilities/csrf/",
+        "params": [],
+        "found_on": "http://127.0.0.1:4280/vulnerabilities/csrf/",
+        "buttons": {}
+      },
+      "plan": []
+    },
+    {
+      "endpoint": {
+        "method": "GET",
+        "url": "http://127.0.0.1:4280/vulnerabilities/csrf/",
+        "params": [
+          {
+            "name": "password_current",
+            "location": "query",
+            "sample_value": "",
+            "input_type": "password"
+          },
+          {
+            "name": "password_new",
+            "location": "query",
+            "sample_value": "",
+            "input_type": "password"
+          },
+          {
+            "name": "password_conf",
+            "location": "query",
+            "sample_value": "",
+            "input_type": "password"
+          },
+          {
+            "name": "user_token",
+            "location": "query",
+            "sample_value": "ab0695b9c3d47668e00a4a15e237c818",
+            "input_type": "hidden"
+          }
+        ],
+        "found_on": "http://127.0.0.1:4280/vulnerabilities/csrf/",
+        "buttons": {
+          "Change": "Change"
+        }
+      },
+      "plan": [
+        {
+          "name": "password_current",
+          "type": "credential",
+          "by": "rule",
+          "checks": [
+            {
+              "code": "CF",
+              "kisa": [
+                "CF"
+              ],
+              "name": "크로스사이트 요청 위조(CSRF)",
+              "owasp": [
+                "A01"
+              ]
+            },
+            {
+              "code": "IS",
+              "kisa": [
+                "IS"
+              ],
+              "name": "불충분한 세션 관리",
+              "owasp": [
+                "A07"
+              ]
+            },
+            {
+              "code": "SN",
+              "kisa": [
+                "SN"
+              ],
+              "name": "데이터 평문 전송",
+              "owasp": [
+                "A04"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "password_new",
+          "type": "credential",
+          "by": "rule",
+          "checks": [
+            {
+              "code": "CF",
+              "kisa": [
+                "CF"
+              ],
+              "name": "크로스사이트 요청 위조(CSRF)",
+              "owasp": [
+                "A01"
+              ]
+            },
+            {
+              "code": "IS",
+              "kisa": [
+                "IS"
+              ],
+              "name": "불충분한 세션 관리",
+              "owasp": [
+                "A07"
+              ]
+            },
+            {
+              "code": "SN",
+              "kisa": [
+                "SN"
+              ],
+              "name": "데이터 평문 전송",
+              "owasp": [
+                "A04"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "password_conf",
+          "type": "credential",
+          "by": "rule",
+          "checks": [
+            {
+              "code": "CF",
+              "kisa": [
+                "CF"
+              ],
+              "name": "크로스사이트 요청 위조(CSRF)",
+              "owasp": [
+                "A01"
+              ]
+            },
+            {
+              "code": "IS",
+              "kisa": [
+                "IS"
+              ],
+              "name": "불충분한 세션 관리",
+              "owasp": [
+                "A07"
+              ]
+            },
+            {
+              "code": "SN",
+              "kisa": [
+                "SN"
+              ],
+              "name": "데이터 평문 전송",
+              "owasp": [
+                "A04"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "user_token",
+          "type": "credential",
+          "by": "rule",
+          "checks": [
+            {
+              "code": "CF",
+              "kisa": [
+                "CF"
+              ],
+              "name": "크로스사이트 요청 위조(CSRF)",
+              "owasp": [
+                "A01"
+              ]
+            },
+            {
+              "code": "IS",
+              "kisa": [
+                "IS"
+              ],
+              "name": "불충분한 세션 관리",
+              "owasp": [
+                "A07"
+              ]
+            },
+            {
+              "code": "SN",
+              "kisa": [
+                "SN"
+              ],
+              "name": "데이터 평문 전송",
+              "owasp": [
+                "A04"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "endpoint": {
+        "method": "GET",
+        "url": "http://127.0.0.1:4280/vulnerabilities/fi/",
+        "params": [
+          {
+            "name": "page",
+            "location": "query",
+            "sample_value": "include.php",
+            "input_type": ""
+          }
+        ],
+        "found_on": "http://127.0.0.1:4280/vulnerabilities/fi/?page=include.php",
+        "buttons": {}
+      },
+      "plan": [
+        {
+          "name": "page",
+          "type": "file",
+          "by": "llm",
+          "checks": [
+            {
+              "code": "FU",
+              "kisa": [
+                "FU"
+              ],
+              "name": "악성 파일 업로드",
+              "owasp": [
+                "A06"
+              ]
+            },
+            {
+              "code": "FD",
+              "kisa": [
+                "FD"
+              ],
+              "name": "파일 다운로드",
+              "owasp": [
+                "A01"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "endpoint": {
+        "method": "GET",
+        "url": "http://127.0.0.1:4280/vulnerabilities/upload/",
+        "params": [],
+        "found_on": "http://127.0.0.1:4280/vulnerabilities/upload/",
+        "buttons": {}
+      },
+      "plan": []
+    },
+    {
+      "endpoint": {
+        "method": "POST",
+        "url": "http://127.0.0.1:4280/vulnerabilities/upload/",
+        "params": [
+          {
+            "name": "MAX_FILE_SIZE",
+            "location": "form",
+            "sample_value": "100000",
+            "input_type": "hidden"
+          },
+          {
+            "name": "uploaded",
+            "location": "form",
+            "sample_value": "",
+            "input_type": "file"
+          },
+          {
+            "name": "user_token",
+            "location": "form",
+            "sample_value": "20944fafe391c394115f80c4151d768b",
+            "input_type": "hidden"
+          }
+        ],
+        "found_on": "http://127.0.0.1:4280/vulnerabilities/upload/",
+        "buttons": {
+          "Upload": "Upload"
+        }
+      },
+      "plan": [
+        {
+          "name": "MAX_FILE_SIZE",
+          "type": "number",
+          "by": "llm",
+          "checks": [
+            {
+              "code": "SI",
+              "kisa": [
+                "SI"
+              ],
+              "name": "SQL 인젝션",
+              "owasp": [
+                "A05"
+              ]
+            },
+            {
+              "code": "PV",
+              "kisa": [
+                "PV"
+              ],
+              "name": "프로세스 검증 누락",
+              "owasp": [
+                "A06"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "uploaded",
+          "type": "file",
+          "by": "llm",
+          "checks": [
+            {
+              "code": "FU",
+              "kisa": [
+                "FU"
+              ],
+              "name": "악성 파일 업로드",
+              "owasp": [
+                "A06"
+              ]
+            },
+            {
+              "code": "FD",
+              "kisa": [
+                "FD"
+              ],
+              "name": "파일 다운로드",
+              "owasp": [
+                "A01"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "user_token",
+          "type": "credential",
+          "by": "rule",
+          "checks": [
+            {
+              "code": "CF",
+              "kisa": [
+                "CF"
+              ],
+              "name": "크로스사이트 요청 위조(CSRF)",
+              "owasp": [
+                "A01"
+              ]
+            },
+            {
+              "code": "IS",
+              "kisa": [
+                "IS"
+              ],
+              "name": "불충분한 세션 관리",
+              "owasp": [
+                "A07"
+              ]
+            },
+            {
+              "code": "SN",
+              "kisa": [
+                "SN"
+              ],
+              "name": "데이터 평문 전송",
+              "owasp": [
+                "A04"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "endpoint": {
+        "method": "GET",
+        "url": "http://127.0.0.1:4280/vulnerabilities/captcha/",
+        "params": [],
+        "found_on": "http://127.0.0.1:4280/vulnerabilities/captcha/",
+        "buttons": {}
+      },
+      "plan": []
+    },
+    {
+      "endpoint": {
+        "method": "POST",
+        "url": "http://127.0.0.1:4280/vulnerabilities/captcha/",
+        "params": [
+          {
+            "name": "step",
+            "location": "form",
+            "sample_value": "1",
+            "input_type": "hidden"
+          },
+          {
+            "name": "password_current",
+            "location": "form",
+            "sample_value": "",
+            "input_type": "password"
+          },
+          {
+            "name": "password_new",
+            "location": "form",
+            "sample_value": "",
+            "input_type": "password"
+          },
+          {
+            "name": "password_conf",
+            "location": "form",
+            "sample_value": "",
+            "input_type": "password"
+          },
+          {
+            "name": "user_token",
+            "location": "form",
+            "sample_value": "7fcb4403567e0d70dc1f8101b8e67df5",
+            "input_type": "hidden"
+          }
+        ],
+        "found_on": "http://127.0.0.1:4280/vulnerabilities/captcha/",
+        "buttons": {
+          "Change": "Change"
+        }
+      },
+      "plan": [
+        {
+          "name": "step",
+          "type": "number",
+          "by": "llm",
+          "checks": [
+            {
+              "code": "SI",
+              "kisa": [
+                "SI"
+              ],
+              "name": "SQL 인젝션",
+              "owasp": [
+                "A05"
+              ]
+            },
+            {
+              "code": "PV",
+              "kisa": [
+                "PV"
+              ],
+              "name": "프로세스 검증 누락",
+              "owasp": [
+                "A06"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "password_current",
+          "type": "credential",
+          "by": "rule",
+          "checks": [
+            {
+              "code": "CF",
+              "kisa": [
+                "CF"
+              ],
+              "name": "크로스사이트 요청 위조(CSRF)",
+              "owasp": [
+                "A01"
+              ]
+            },
+            {
+              "code": "IS",
+              "kisa": [
+                "IS"
+              ],
+              "name": "불충분한 세션 관리",
+              "owasp": [
+                "A07"
+              ]
+            },
+            {
+              "code": "SN",
+              "kisa": [
+                "SN"
+              ],
+              "name": "데이터 평문 전송",
+              "owasp": [
+                "A04"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "password_new",
+          "type": "credential",
+          "by": "rule",
+          "checks": [
+            {
+              "code": "CF",
+              "kisa": [
+                "CF"
+              ],
+              "name": "크로스사이트 요청 위조(CSRF)",
+              "owasp": [
+                "A01"
+              ]
+            },
+            {
+              "code": "IS",
+              "kisa": [
+                "IS"
+              ],
+              "name": "불충분한 세션 관리",
+              "owasp": [
+                "A07"
+              ]
+            },
+            {
+              "code": "SN",
+              "kisa": [
+                "SN"
+              ],
+              "name": "데이터 평문 전송",
+              "owasp": [
+                "A04"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "password_conf",
+          "type": "credential",
+          "by": "rule",
+          "checks": [
+            {
+              "code": "CF",
+              "kisa": [
+                "CF"
+              ],
+              "name": "크로스사이트 요청 위조(CSRF)",
+              "owasp": [
+                "A01"
+              ]
+            },
+            {
+              "code": "IS",
+              "kisa": [
+                "IS"
+              ],
+              "name": "불충분한 세션 관리",
+              "owasp": [
+                "A07"
+              ]
+            },
+            {
+              "code": "SN",
+              "kisa": [
+                "SN"
+              ],
+              "name": "데이터 평문 전송",
+              "owasp": [
+                "A04"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "user_token",
+          "type": "credential",
+          "by": "rule",
+          "checks": [
+            {
+              "code": "CF",
+              "kisa": [
+                "CF"
+              ],
+              "name": "크로스사이트 요청 위조(CSRF)",
+              "owasp": [
+                "A01"
+              ]
+            },
+            {
+              "code": "IS",
+              "kisa": [
+                "IS"
+              ],
+              "name": "불충분한 세션 관리",
+              "owasp": [
+                "A07"
+              ]
+            },
+            {
+              "code": "SN",
+              "kisa": [
+                "SN"
+              ],
+              "name": "데이터 평문 전송",
+              "owasp": [
+                "A04"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "endpoint": {
+        "method": "GET",
+        "url": "http://127.0.0.1:4280/vulnerabilities/sqli/",
+        "params": [],
+        "found_on": "http://127.0.0.1:4280/vulnerabilities/sqli/",
+        "buttons": {}
+      },
+      "plan": []
+    },
+    {
+      "endpoint": {
+        "method": "GET",
+        "url": "http://127.0.0.1:4280/vulnerabilities/sqli/",
+        "params": [
+          {
+            "name": "id",
+            "location": "query",
+            "sample_value": "",
+            "input_type": "text"
+          },
+          {
+            "name": "user_token",
+            "location": "query",
+            "sample_value": "c5e57cb9c79f5ee316147cd4a24409ce",
+            "input_type": "hidden"
+          }
+        ],
+        "found_on": "http://127.0.0.1:4280/vulnerabilities/sqli/",
+        "buttons": {
+          "Submit": "Submit"
+        }
+      },
+      "plan": [
+        {
+          "name": "id",
+          "type": "id",
+          "by": "llm",
+          "checks": [
+            {
+              "code": "SI",
+              "kisa": [
+                "SI"
+              ],
+              "name": "SQL 인젝션",
+              "owasp": [
+                "A05"
+              ]
+            },
+            {
+              "code": "AC",
+              "kisa": [
+                "IA",
+                "IN"
+              ],
+              "name": "접근 제어 우회 (IDOR·인증 우회)",
+              "owasp": [
+                "A01",
+                "A07"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "user_token",
+          "type": "credential",
+          "by": "rule",
+          "checks": [
+            {
+              "code": "CF",
+              "kisa": [
+                "CF"
+              ],
+              "name": "크로스사이트 요청 위조(CSRF)",
+              "owasp": [
+                "A01"
+              ]
+            },
+            {
+              "code": "IS",
+              "kisa": [
+                "IS"
+              ],
+              "name": "불충분한 세션 관리",
+              "owasp": [
+                "A07"
+              ]
+            },
+            {
+              "code": "SN",
+              "kisa": [
+                "SN"
+              ],
+              "name": "데이터 평문 전송",
+              "owasp": [
+                "A04"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "endpoint": {
+        "method": "GET",
+        "url": "http://127.0.0.1:4280/vulnerabilities/sqli_blind/",
+        "params": [],
+        "found_on": "http://127.0.0.1:4280/vulnerabilities/sqli_blind/",
+        "buttons": {}
+      },
+      "plan": []
+    },
+    {
+      "endpoint": {
+        "method": "GET",
+        "url": "http://127.0.0.1:4280/vulnerabilities/sqli_blind/",
+        "params": [
+          {
+            "name": "id",
+            "location": "query",
+            "sample_value": "",
+            "input_type": "text"
+          },
+          {
+            "name": "user_token",
+            "location": "query",
+            "sample_value": "661c803eb91716d039d011731ca7d096",
+            "input_type": "hidden"
+          }
+        ],
+        "found_on": "http://127.0.0.1:4280/vulnerabilities/sqli_blind/",
+        "buttons": {
+          "Submit": "Submit"
+        }
+      },
+      "plan": [
+        {
+          "name": "id",
+          "type": "id",
+          "by": "llm",
+          "checks": [
+            {
+              "code": "SI",
+              "kisa": [
+                "SI"
+              ],
+              "name": "SQL 인젝션",
+              "owasp": [
+                "A05"
+              ]
+            },
+            {
+              "code": "AC",
+              "kisa": [
+                "IA",
+                "IN"
+              ],
+              "name": "접근 제어 우회 (IDOR·인증 우회)",
+              "owasp": [
+                "A01",
+                "A07"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "user_token",
+          "type": "credential",
+          "by": "rule",
+          "checks": [
+            {
+              "code": "CF",
+              "kisa": [
+                "CF"
+              ],
+              "name": "크로스사이트 요청 위조(CSRF)",
+              "owasp": [
+                "A01"
+              ]
+            },
+            {
+              "code": "IS",
+              "kisa": [
+                "IS"
+              ],
+              "name": "불충분한 세션 관리",
+              "owasp": [
+                "A07"
+              ]
+            },
+            {
+              "code": "SN",
+              "kisa": [
+                "SN"
+              ],
+              "name": "데이터 평문 전송",
+              "owasp": [
+                "A04"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "endpoint": {
+        "method": "GET",
+        "url": "http://127.0.0.1:4280/vulnerabilities/weak_id/",
+        "params": [],
+        "found_on": "http://127.0.0.1:4280/vulnerabilities/weak_id/",
+        "buttons": {}
+      },
+      "plan": []
+    },
+    {
+      "endpoint": {
+        "method": "POST",
+        "url": "http://127.0.0.1:4280/vulnerabilities/weak_id/",
+        "params": [],
+        "found_on": "http://127.0.0.1:4280/vulnerabilities/weak_id/",
+        "buttons": {}
+      },
+      "plan": []
+    },
+    {
+      "endpoint": {
+        "method": "GET",
+        "url": "http://127.0.0.1:4280/vulnerabilities/xss_d/",
+        "params": [],
+        "found_on": "http://127.0.0.1:4280/vulnerabilities/xss_d/",
+        "buttons": {}
+      },
+      "plan": []
+    },
+    {
+      "endpoint": {
+        "method": "GET",
+        "url": "http://127.0.0.1:4280/vulnerabilities/xss_d/",
+        "params": [
+          {
+            "name": "default",
+            "location": "query",
+            "sample_value": "",
+            "input_type": "select"
+          }
+        ],
+        "found_on": "http://127.0.0.1:4280/vulnerabilities/xss_d/",
+        "buttons": {}
+      },
+      "plan": [
+        {
+          "name": "default",
+          "type": "other",
+          "by": "llm",
+          "checks": [
+            {
+              "code": "CI",
+              "kisa": [
+                "CI"
+              ],
+              "name": "코드 인젝션",
+              "owasp": [
+                "A05"
+              ]
+            },
+            {
+              "code": "SI",
+              "kisa": [
+                "SI"
+              ],
+              "name": "SQL 인젝션",
+              "owasp": [
+                "A05"
+              ]
+            },
+            {
+              "code": "XS",
+              "kisa": [
+                "XS"
+              ],
+              "name": "크로스사이트 스크립트",
+              "owasp": [
+                "A05"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "endpoint": {
+        "method": "GET",
+        "url": "http://127.0.0.1:4280/vulnerabilities/xss_r/",
+        "params": [],
+        "found_on": "http://127.0.0.1:4280/vulnerabilities/xss_r/",
+        "buttons": {}
+      },
+      "plan": []
+    },
+    {
+      "endpoint": {
+        "method": "GET",
+        "url": "http://127.0.0.1:4280/vulnerabilities/xss_r/",
+        "params": [
+          {
+            "name": "name",
+            "location": "query",
+            "sample_value": "",
+            "input_type": "text"
+          },
+          {
+            "name": "user_token",
+            "location": "query",
+            "sample_value": "23e5674f2b651edc463196327a7fc85c",
+            "input_type": "hidden"
+          }
+        ],
+        "found_on": "http://127.0.0.1:4280/vulnerabilities/xss_r/",
+        "buttons": {}
+      },
+      "plan": [
+        {
+          "name": "name",
+          "type": "text",
+          "by": "llm",
+          "checks": [
+            {
+              "code": "CI",
+              "kisa": [
+                "CI"
+              ],
+              "name": "코드 인젝션",
+              "owasp": [
+                "A05"
+              ]
+            },
+            {
+              "code": "XS",
+              "kisa": [
+                "XS"
+              ],
+              "name": "크로스사이트 스크립트",
+              "owasp": [
+                "A05"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "user_token",
+          "type": "credential",
+          "by": "rule",
+          "checks": [
+            {
+              "code": "CF",
+              "kisa": [
+                "CF"
+              ],
+              "name": "크로스사이트 요청 위조(CSRF)",
+              "owasp": [
+                "A01"
+              ]
+            },
+            {
+              "code": "IS",
+              "kisa": [
+                "IS"
+              ],
+              "name": "불충분한 세션 관리",
+              "owasp": [
+                "A07"
+              ]
+            },
+            {
+              "code": "SN",
+              "kisa": [
+                "SN"
+              ],
+              "name": "데이터 평문 전송",
+              "owasp": [
+                "A04"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "endpoint": {
+        "method": "GET",
+        "url": "http://127.0.0.1:4280/vulnerabilities/xss_s/",
+        "params": [],
+        "found_on": "http://127.0.0.1:4280/vulnerabilities/xss_s/",
+        "buttons": {}
+      },
+      "plan": []
+    },
+    {
+      "endpoint": {
+        "method": "POST",
+        "url": "http://127.0.0.1:4280/vulnerabilities/xss_s/",
+        "params": [
+          {
+            "name": "txtName",
+            "location": "form",
+            "sample_value": "",
+            "input_type": "text"
+          },
+          {
+            "name": "mtxMessage",
+            "location": "form",
+            "sample_value": "",
+            "input_type": "textarea"
+          },
+          {
+            "name": "user_token",
+            "location": "form",
+            "sample_value": "6c52a5b4558ae75042b80cf07ac86fc1",
+            "input_type": "hidden"
+          }
+        ],
+        "found_on": "http://127.0.0.1:4280/vulnerabilities/xss_s/",
+        "buttons": {
+          "btnSign": "Sign Guestbook"
+        }
+      },
+      "plan": [
+        {
+          "name": "txtName",
+          "type": "text",
+          "by": "llm",
+          "checks": [
+            {
+              "code": "CI",
+              "kisa": [
+                "CI"
+              ],
+              "name": "코드 인젝션",
+              "owasp": [
+                "A05"
+              ]
+            },
+            {
+              "code": "XS",
+              "kisa": [
+                "XS"
+              ],
+              "name": "크로스사이트 스크립트",
+              "owasp": [
+                "A05"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "mtxMessage",
+          "type": "text",
+          "by": "llm",
+          "checks": [
+            {
+              "code": "CI",
+              "kisa": [
+                "CI"
+              ],
+              "name": "코드 인젝션",
+              "owasp": [
+                "A05"
+              ]
+            },
+            {
+              "code": "XS",
+              "kisa": [
+                "XS"
+              ],
+              "name": "크로스사이트 스크립트",
+              "owasp": [
+                "A05"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "user_token",
+          "type": "credential",
+          "by": "rule",
+          "checks": [
+            {
+              "code": "CF",
+              "kisa": [
+                "CF"
+              ],
+              "name": "크로스사이트 요청 위조(CSRF)",
+              "owasp": [
+                "A01"
+              ]
+            },
+            {
+              "code": "IS",
+              "kisa": [
+                "IS"
+              ],
+              "name": "불충분한 세션 관리",
+              "owasp": [
+                "A07"
+              ]
+            },
+            {
+              "code": "SN",
+              "kisa": [
+                "SN"
+              ],
+              "name": "데이터 평문 전송",
+              "owasp": [
+                "A04"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "endpoint": {
+        "method": "GET",
+        "url": "http://127.0.0.1:4280/vulnerabilities/csp/",
+        "params": [],
+        "found_on": "http://127.0.0.1:4280/vulnerabilities/csp/",
+        "buttons": {}
+      },
+      "plan": []
+    },
+    {
+      "endpoint": {
+        "method": "POST",
+        "url": "http://127.0.0.1:4280/vulnerabilities/csp/",
+        "params": [],
+        "found_on": "http://127.0.0.1:4280/vulnerabilities/csp/",
+        "buttons": {}
+      },
+      "plan": []
+    },
+    {
+      "endpoint": {
+        "method": "GET",
+        "url": "http://127.0.0.1:4280/vulnerabilities/javascript/",
+        "params": [],
+        "found_on": "http://127.0.0.1:4280/vulnerabilities/javascript/",
+        "buttons": {}
+      },
+      "plan": []
+    },
+    {
+      "endpoint": {
+        "method": "GET",
+        "url": "http://127.0.0.1:4280/vulnerabilities/authbypass/",
+        "params": [],
+        "found_on": "http://127.0.0.1:4280/vulnerabilities/authbypass/",
+        "buttons": {}
+      },
+      "plan": []
+    },
+    {
+      "endpoint": {
+        "method": "GET",
+        "url": "http://127.0.0.1:4280/vulnerabilities/open_redirect/",
+        "params": [],
+        "found_on": "http://127.0.0.1:4280/vulnerabilities/open_redirect/",
+        "buttons": {}
+      },
+      "plan": []
+    },
+    {
+      "endpoint": {
+        "method": "GET",
+        "url": "http://127.0.0.1:4280/vulnerabilities/cryptography/",
+        "params": [],
+        "found_on": "http://127.0.0.1:4280/vulnerabilities/cryptography/",
+        "buttons": {}
+      },
+      "plan": []
+    },
+    {
+      "endpoint": {
+        "method": "GET",
+        "url": "http://127.0.0.1:4280/vulnerabilities/cryptography/",
+        "params": [
+          {
+            "name": "token",
+            "location": "query",
+            "sample_value": "",
+            "input_type": "textarea"
+          }
+        ],
+        "found_on": "http://127.0.0.1:4280/vulnerabilities/cryptography/",
+        "buttons": {}
+      },
+      "plan": [
+        {
+          "name": "token",
+          "type": "credential",
+          "by": "llm",
+          "checks": [
+            {
+              "code": "CF",
+              "kisa": [
+                "CF"
+              ],
+              "name": "크로스사이트 요청 위조(CSRF)",
+              "owasp": [
+                "A01"
+              ]
+            },
+            {
+              "code": "IS",
+              "kisa": [
+                "IS"
+              ],
+              "name": "불충분한 세션 관리",
+              "owasp": [
+                "A07"
+              ]
+            },
+            {
+              "code": "SN",
+              "kisa": [
+                "SN"
+              ],
+              "name": "데이터 평문 전송",
+              "owasp": [
+                "A04"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "endpoint": {
+        "method": "GET",
+        "url": "http://127.0.0.1:4280/vulnerabilities/api/",
+        "params": [],
+        "found_on": "http://127.0.0.1:4280/vulnerabilities/api/",
+        "buttons": {}
+      },
+      "plan": []
+    },
+    {
+      "endpoint": {
+        "method": "GET",
+        "url": "http://127.0.0.1:4280/phpinfo.php",
+        "params": [],
+        "found_on": "http://127.0.0.1:4280/phpinfo.php",
+        "buttons": {}
+      },
+      "plan": []
+    },
+    {
+      "endpoint": {
+        "method": "GET",
+        "url": "http://127.0.0.1:4280/about.php",
+        "params": [],
+        "found_on": "http://127.0.0.1:4280/about.php",
+        "buttons": {}
+      },
+      "plan": []
+    },
+    {
+      "endpoint": {
+        "method": "GET",
+        "url": "http://127.0.0.1:4280/instructions.php",
+        "params": [
+          {
+            "name": "doc",
+            "location": "query",
+            "sample_value": "readme",
+            "input_type": ""
+          }
+        ],
+        "found_on": "http://127.0.0.1:4280/instructions.php?doc=readme",
+        "buttons": {}
+      },
+      "plan": [
+        {
+          "name": "doc",
+          "type": "file",
+          "by": "llm",
+          "checks": [
+            {
+              "code": "FU",
+              "kisa": [
+                "FU"
+              ],
+              "name": "악성 파일 업로드",
+              "owasp": [
+                "A06"
+              ]
+            },
+            {
+              "code": "FD",
+              "kisa": [
+                "FD"
+              ],
+              "name": "파일 다운로드",
+              "owasp": [
+                "A01"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "endpoint": {
+        "method": "GET",
+        "url": "http://127.0.0.1:4280/README.ar.md",
+        "params": [],
+        "found_on": "http://127.0.0.1:4280/README.ar.md",
+        "buttons": {}
+      },
+      "plan": []
+    },
+    {
+      "endpoint": {
+        "method": "GET",
+        "url": "http://127.0.0.1:4280/README.zh.md",
+        "params": [],
+        "found_on": "http://127.0.0.1:4280/README.zh.md",
+        "buttons": {}
+      },
+      "plan": []
+    },
+    {
+      "endpoint": {
+        "method": "GET",
+        "url": "http://127.0.0.1:4280/README.fr.md",
+        "params": [],
+        "found_on": "http://127.0.0.1:4280/README.fr.md",
+        "buttons": {}
+      },
+      "plan": []
+    },
+    {
+      "endpoint": {
+        "method": "GET",
+        "url": "http://127.0.0.1:4280/README.ko.md",
+        "params": [],
+        "found_on": "http://127.0.0.1:4280/README.ko.md",
+        "buttons": {}
+      },
+      "plan": []
+    },
+    {
+      "endpoint": {
+        "method": "GET",
+        "url": "http://127.0.0.1:4280/README.fa.md",
+        "params": [],
+        "found_on": "http://127.0.0.1:4280/README.fa.md",
+        "buttons": {}
+      },
+      "plan": []
+    },
+    {
+      "endpoint": {
+        "method": "GET",
+        "url": "http://127.0.0.1:4280/README.pl.md",
+        "params": [],
+        "found_on": "http://127.0.0.1:4280/README.pl.md",
+        "buttons": {}
+      },
+      "plan": []
+    },
+    {
+      "endpoint": {
+        "method": "GET",
+        "url": "http://127.0.0.1:4280/README.pt.md",
+        "params": [],
+        "found_on": "http://127.0.0.1:4280/README.pt.md",
+        "buttons": {}
+      },
+      "plan": []
+    },
+    {
+      "endpoint": {
+        "method": "GET",
+        "url": "http://127.0.0.1:4280/README.es.md",
+        "params": [],
+        "found_on": "http://127.0.0.1:4280/README.es.md",
+        "buttons": {}
+      },
+      "plan": []
+    },
+    {
+      "endpoint": {
+        "method": "GET",
+        "url": "http://127.0.0.1:4280/README.tr.md",
+        "params": [],
+        "found_on": "http://127.0.0.1:4280/README.tr.md",
+        "buttons": {}
+      },
+      "plan": []
+    },
+    {
+      "endpoint": {
+        "method": "GET",
+        "url": "http://127.0.0.1:4280/README.id.md",
+        "params": [],
+        "found_on": "http://127.0.0.1:4280/README.id.md",
+        "buttons": {}
+      },
+      "plan": []
+    },
+    {
+      "endpoint": {
+        "method": "GET",
+        "url": "http://127.0.0.1:4280/README.vi.md",
+        "params": [],
+        "found_on": "http://127.0.0.1:4280/README.vi.md",
+        "buttons": {}
+      },
+      "plan": []
+    },
+    {
+      "endpoint": {
+        "method": "GET",
+        "url": "http://127.0.0.1:4280/README.it.md",
+        "params": [],
+        "found_on": "http://127.0.0.1:4280/README.it.md",
+        "buttons": {}
+      },
+      "plan": []
+    },
+    {
+      "endpoint": {
+        "method": "GET",
+        "url": "http://127.0.0.1:4280/README.uk.md",
+        "params": [],
+        "found_on": "http://127.0.0.1:4280/README.uk.md",
+        "buttons": {}
+      },
+      "plan": []
+    },
+    {
+      "endpoint": {
+        "method": "GET",
+        "url": "http://127.0.0.1:4280/README.ru.md",
+        "params": [],
+        "found_on": "http://127.0.0.1:4280/README.ru.md",
+        "buttons": {}
+      },
+      "plan": []
+    },
+    {
+      "endpoint": {
+        "method": "GET",
+        "url": "http://127.0.0.1:4280/config/config.inc.php.dist",
+        "params": [],
+        "found_on": "http://127.0.0.1:4280/config/config.inc.php.dist",
+        "buttons": {}
+      },
+      "plan": []
+    },
+    {
+      "endpoint": {
+        "method": "GET",
+        "url": "http://127.0.0.1:4280/compose.yml",
+        "params": [],
+        "found_on": "http://127.0.0.1:4280/compose.yml",
+        "buttons": {}
+      },
+      "plan": []
+    },
+    {
+      "endpoint": {
+        "method": "GET",
+        "url": "http://127.0.0.1:4280/vulnerabilities/open_redirect/source/impossible.php",
+        "params": [
+          {
+            "name": "redirect",
+            "location": "query",
+            "sample_value": "1",
+            "input_type": ""
+          }
+        ],
+        "found_on": "http://127.0.0.1:4280/vulnerabilities/open_redirect/source/impossible.php?redirect=1",
+        "buttons": {}
+      },
+      "plan": [
+        {
+          "name": "redirect",
+          "type": "url",
+          "by": "llm",
+          "checks": [
+            {
+              "code": "XS",
+              "kisa": [
+                "XS"
+              ],
+              "name": "크로스사이트 스크립트",
+              "owasp": [
+                "A05"
+              ]
+            },
+            {
+              "code": "SF",
+              "kisa": [
+                "SF"
+              ],
+              "name": "서버사이드 요청 위조(SSRF)",
+              "owasp": [
+                "A01"
+              ]
+            },
+            {
+              "code": "OW-OR",
+              "kisa": [],
+              "name": "오픈 리다이렉트",
+              "owasp": [
+                "A01"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "endpoint": {
+        "method": "GET",
+        "url": "http://127.0.0.1:4280/docs/DVWA_v1.3.pdf",
+        "params": [],
+        "found_on": "http://127.0.0.1:4280/docs/DVWA_v1.3.pdf",
+        "buttons": {}
+      },
+      "plan": []
+    },
+    {
+      "endpoint": {
+        "method": "GET",
+        "url": "http://127.0.0.1:4280/vulnerabilities/open_redirect/source/info.php",
+        "params": [
+          {
+            "name": "id",
+            "location": "query",
+            "sample_value": "1",
+            "input_type": ""
+          }
+        ],
+        "found_on": "http://127.0.0.1:4280/vulnerabilities/open_redirect/source/info.php?id=1",
+        "buttons": {}
+      },
+      "plan": [
+        {
+          "name": "id",
+          "type": "id",
+          "by": "llm",
+          "checks": [
+            {
+              "code": "SI",
+              "kisa": [
+                "SI"
+              ],
+              "name": "SQL 인젝션",
+              "owasp": [
+                "A05"
+              ]
+            },
+            {
+              "code": "AC",
+              "kisa": [
+                "IA",
+                "IN"
+              ],
+              "name": "접근 제어 우회 (IDOR·인증 우회)",
+              "owasp": [
+                "A01",
+                "A07"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "skipped": [
+    {
+      "url": "http://127.0.0.1:4280/setup.php",
+      "kind": "path",
+      "reason": "제외 경로: /setup.php"
+    },
+    {
+      "url": "http://127.0.0.1:4280/security.php",
+      "kind": "path",
+      "reason": "제외 경로: /security.php"
+    },
+    {
+      "url": "http://127.0.0.1:4280/logout.php",
+      "kind": "danger",
+      "reason": "위험 키워드: logout"
+    },
+    {
+      "url": "https://www.virtualbox.org/",
+      "kind": "host",
+      "reason": "허용되지 않은 호스트: www.virtualbox.org"
+    },
+    {
+      "url": "https://www.vmware.com/",
+      "kind": "host",
+      "reason": "허용되지 않은 호스트: www.vmware.com"
+    },
+    {
+      "url": "https://www.apachefriends.org/",
+      "kind": "host",
+      "reason": "허용되지 않은 호스트: www.apachefriends.org"
+    },
+    {
+      "url": "https://github.com/webpwnized/mutillidae",
+      "kind": "host",
+      "reason": "허용되지 않은 호스트: github.com"
+    },
+    {
+      "url": "https://owasp.org/www-project-vulnerable-web-applications-directory",
+      "kind": "host",
+      "reason": "허용되지 않은 호스트: owasp.org"
+    },
+    {
+      "url": "https://www.gnu.org/licenses/",
+      "kind": "host",
+      "reason": "허용되지 않은 호스트: www.gnu.org"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes",
+      "kind": "host",
+      "reason": "허용되지 않은 호스트: en.wikipedia.org"
+    },
+    {
+      "url": "https://github.com/digininja/DVWA/archive/master.zip",
+      "kind": "host",
+      "reason": "허용되지 않은 호스트: github.com"
+    },
+    {
+      "url": "https://github.com/IamCarron",
+      "kind": "host",
+      "reason": "허용되지 않은 호스트: github.com"
+    },
+    {
+      "url": "https://github.com/IamCarron/DVWA-Script",
+      "kind": "host",
+      "reason": "허용되지 않은 호스트: github.com"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=WkyDxNJkgQ4",
+      "kind": "host",
+      "reason": "허용되지 않은 호스트: www.youtube.com"
+    },
+    {
+      "url": "https://youtu.be/Yzksa_WjnY0",
+      "kind": "host",
+      "reason": "허용되지 않은 호스트: youtu.be"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=cak2lQvBRAo",
+      "kind": "host",
+      "reason": "허용되지 않은 호스트: www.youtube.com"
+    },
+    {
+      "url": "https://github.com/hoang-himself",
+      "kind": "host",
+      "reason": "허용되지 않은 호스트: github.com"
+    },
+    {
+      "url": "https://github.com/JGillam",
+      "kind": "host",
+      "reason": "허용되지 않은 호스트: github.com"
+    },
+    {
+      "url": "https://github.com/digininja/DVWA/pkgs/container/dvwa",
+      "kind": "host",
+      "reason": "허용되지 않은 호스트: github.com"
+    },
+    {
+      "url": "https://docs.docker.com/engine/install/",
+      "kind": "host",
+      "reason": "허용되지 않은 호스트: docs.docker.com"
+    },
+    {
+      "url": "https://docs.docker.com/engine/install/ubuntu/",
+      "kind": "host",
+      "reason": "허용되지 않은 호스트: docs.docker.com"
+    },
+    {
+      "url": "https://docs.docker.com/engine/install/fedora/",
+      "kind": "host",
+      "reason": "허용되지 않은 호스트: docs.docker.com"
+    },
+    {
+      "url": "https://www.docker.com/support",
+      "kind": "host",
+      "reason": "허용되지 않은 호스트: www.docker.com"
+    },
+    {
+      "url": "https://github.com/compose-spec/compose-spec/blob/master/05-services.md",
+      "kind": "host",
+      "reason": "허용되지 않은 호스트: github.com"
+    },
+    {
+      "url": "https://getcomposer.org/",
+      "kind": "host",
+      "reason": "허용되지 않은 호스트: getcomposer.org"
+    },
+    {
+      "url": "https://getcomposer.org/doc/00-intro.md",
+      "kind": "host",
+      "reason": "허용되지 않은 호스트: getcomposer.org"
+    },
+    {
+      "url": "https://www.howtogeek.com/205086/beginner-how-to-make-windows-show-file-extensions/",
+      "kind": "host",
+      "reason": "허용되지 않은 호스트: www.howtogeek.com"
+    },
+    {
+      "url": "https://secure.php.net/manual/en/filesystem.configuration.php",
+      "kind": "host",
+      "reason": "허용되지 않은 호스트: secure.php.net"
+    },
+    {
+      "url": "https://secure.php.net/manual/en/errorfunc.configuration.php",
+      "kind": "host",
+      "reason": "허용되지 않은 호스트: secure.php.net"
+    },
+    {
+      "url": "https://www.google.com/recaptcha/admin/create",
+      "kind": "host",
+      "reason": "허용되지 않은 호스트: www.google.com"
+    },
+    {
+      "url": "http://127.0.0.1/login.php",
+      "kind": "host",
+      "reason": "허용되지 않은 호스트: 127.0.0.1"
+    },
+    {
+      "url": "https://youtu.be/C-kig5qrPSA?si=_a4Bop505-1tXb_F",
+      "kind": "host",
+      "reason": "허용되지 않은 호스트: youtu.be"
+    },
+    {
+      "url": "https://youtu.be/C-kig5qrPSA?si=wTS3Aj8fycW3Idfr&t=141",
+      "kind": "host",
+      "reason": "허용되지 않은 호스트: youtu.be"
+    },
+    {
+      "url": "https://youtu.be/C-kig5qrPSA?si=wTS3Aj8fycW3Idfr&t=243",
+      "kind": "host",
+      "reason": "허용되지 않은 호스트: youtu.be"
+    },
+    {
+      "url": "https://youtu.be/C-kig5qrPSA?si=_a4Bop505-1tXb_F&t=973",
+      "kind": "host",
+      "reason": "허용되지 않은 호스트: youtu.be"
+    },
+    {
+      "url": "https://youtu.be/C-kig5qrPSA?si=_a4Bop505-1tXb_F&t=630",
+      "kind": "host",
+      "reason": "허용되지 않은 호스트: youtu.be"
+    },
+    {
+      "url": "https://youtu.be/C-kig5qrPSA?si=_a4Bop505-1tXb_F&t=444",
+      "kind": "host",
+      "reason": "허용되지 않은 호스트: youtu.be"
+    },
+    {
+      "url": "https://mariadb.com/resources/blog/how-to-migrate-from-mysql-to-mariadb-on-linux-in-five-steps/",
+      "kind": "host",
+      "reason": "허용되지 않은 호스트: mariadb.com"
+    },
+    {
+      "url": "https://www.php.net/manual/en/mysqli.requirements.php",
+      "kind": "host",
+      "reason": "허용되지 않은 호스트: www.php.net"
+    },
+    {
+      "url": "https://www.ryadel.com/en/fix-mysql-server-gone-away-packets-order-similar-mysql-related-errors/",
+      "kind": "host",
+      "reason": "허용되지 않은 호스트: www.ryadel.com"
+    },
+    {
+      "url": "https://github.com/MariaDB/mariadb-docker/issues/626",
+      "kind": "host",
+      "reason": "허용되지 않은 호스트: github.com"
+    },
+    {
+      "url": "https://github.com/digininja/DVWA/issues",
+      "kind": "host",
+      "reason": "허용되지 않은 호스트: github.com"
+    },
+    {
+      "url": "https://youtu.be/V4MATqtdxss",
+      "kind": "host",
+      "reason": "허용되지 않은 호스트: youtu.be"
+    },
+    {
+      "url": "https://github.com/digininja/DVWA/graphs/contributors",
+      "kind": "host",
+      "reason": "허용되지 않은 호스트: github.com"
+    },
+    {
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2023-39848",
+      "kind": "host",
+      "reason": "허용되지 않은 호스트: nvd.nist.gov"
+    },
+    {
+      "url": "https://github.com/digininja/DVWA",
+      "kind": "host",
+      "reason": "허용되지 않은 호스트: github.com"
+    },
+    {
+      "url": "https://owasp.org/www-community/attacks/Brute_force_attack",
+      "kind": "host",
+      "reason": "허용되지 않은 호스트: owasp.org"
+    },
+    {
+      "url": "https://www.golinuxcloud.com/brute-force-attack-web-forms",
+      "kind": "host",
+      "reason": "허용되지 않은 호스트: www.golinuxcloud.com"
+    },
+    {
+      "url": "https://www.scribd.com/doc/2530476/Php-Endangers-Remote-Code-Execution",
+      "kind": "host",
+      "reason": "허용되지 않은 호스트: www.scribd.com"
+    },
+    {
+      "url": "http://www.ss64.com/bash/",
+      "kind": "host",
+      "reason": "허용되지 않은 호스트: www.ss64.com"
+    },
+    {
+      "url": "http://www.ss64.com/nt/",
+      "kind": "host",
+      "reason": "허용되지 않은 호스트: www.ss64.com"
+    },
+    {
+      "url": "https://owasp.org/www-community/attacks/Command_Injection",
+      "kind": "host",
+      "reason": "허용되지 않은 호스트: owasp.org"
+    },
+    {
+      "url": "https://web.dev/samesite-cookies-explained/",
+      "kind": "host",
+      "reason": "허용되지 않은 호스트: web.dev"
+    },
+    {
+      "url": "https://chromestatus.com/feature/5088147346030592",
+      "kind": "host",
+      "reason": "허용되지 않은 호스트: chromestatus.com"
+    },
+    {
+      "url": "https://docs.microsoft.com/en-us/microsoft-edge/web-platform/site-impacting-changes",
+      "kind": "host",
+      "reason": "허용되지 않은 호스트: docs.microsoft.com"
+    },
+    {
+      "url": "https://hacks.mozilla.org/2020/08/changes-to-samesite-cookie-behavior/",
+      "kind": "host",
+      "reason": "허용되지 않은 호스트: hacks.mozilla.org"
+    },
+    {
+      "url": "https://owasp.org/www-community/attacks/csrf",
+      "kind": "host",
+      "reason": "허용되지 않은 호스트: owasp.org"
+    },
+    {
+      "url": "https://www.cgisecurity.com/csrf-faq.html",
+      "kind": "host",
+      "reason": "허용되지 않은 호스트: www.cgisecurity.com"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Cross-site_request_forgery ",
+      "kind": "host",
+      "reason": "허용되지 않은 호스트: en.wikipedia.org"
+    },
+    {
+      "url": "https://www.php.net/manual/en/filesystem.configuration.php",
+      "kind": "host",
+      "reason": "허용되지 않은 호스트: www.php.net"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Remote_File_Inclusion",
+      "kind": "host",
+      "reason": "허용되지 않은 호스트: en.wikipedia.org"
+    },
+    {
+      "url": "https://owasp.org/www-project-web-security-testing-guide/stable/4-Web_Application_Security_Testing/07-Input_Validation_Testing/11.1-Testing_for_Local_File_Inclusion",
+      "kind": "host",
+      "reason": "허용되지 않은 호스트: owasp.org"
+    },
+    {
+      "url": "https://owasp.org/www-project-web-security-testing-guide/stable/4-Web_Application_Security_Testing/07-Input_Validation_Testing/11.2-Testing_for_Remote_File_Inclusion",
+      "kind": "host",
+      "reason": "허용되지 않은 호스트: owasp.org"
+    },
+    {
+      "url": "https://owasp.org/www-community/vulnerabilities/Unrestricted_File_Upload",
+      "kind": "host",
+      "reason": "허용되지 않은 호스트: owasp.org"
+    },
+    {
+      "url": "https://www.acunetix.com/websitesecurity/upload-forms-threat/",
+      "kind": "host",
+      "reason": "허용되지 않은 호스트: www.acunetix.com"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/CAPTCHA",
+      "kind": "host",
+      "reason": "허용되지 않은 호스트: en.wikipedia.org"
+    },
+    {
+      "url": "https://www.google.com/recaptcha/",
+      "kind": "host",
+      "reason": "허용되지 않은 호스트: www.google.com"
+    },
+    {
+      "url": "https://owasp.org/www-project-automated-threats-to-web-applications/assets/oats/EN/OAT-009_CAPTCHA_Defeat",
+      "kind": "host",
+      "reason": "허용되지 않은 호스트: owasp.org"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/SQL_injection",
+      "kind": "host",
+      "reason": "허용되지 않은 호스트: en.wikipedia.org"
+    },
+    {
+      "url": "https://www.netsparker.com/blog/web-security/sql-injection-cheat-sheet/",
+      "kind": "host",
+      "reason": "허용되지 않은 호스트: www.netsparker.com"
+    },
+    {
+      "url": "https://owasp.org/www-community/attacks/SQL_Injection",
+      "kind": "host",
+      "reason": "허용되지 않은 호스트: owasp.org"
+    },
+    {
+      "url": "https://bobby-tables.com/",
+      "kind": "host",
+      "reason": "허용되지 않은 호스트: bobby-tables.com"
+    },
+    {
+      "url": "https://pentestmonkey.net/cheat-sheet/sql-injection/mysql-sql-injection-cheat-sheet",
+      "kind": "host",
+      "reason": "허용되지 않은 호스트: pentestmonkey.net"
+    },
+    {
+      "url": "https://owasp.org/www-community/attacks/Blind_SQL_Injection",
+      "kind": "host",
+      "reason": "허용되지 않은 호스트: owasp.org"
+    },
+    {
+      "url": "https://owasp.org/www-community/attacks/xss/",
+      "kind": "host",
+      "reason": "허용되지 않은 호스트: owasp.org"
+    },
+    {
+      "url": "https://owasp.org/www-community/attacks/DOM_Based_XSS",
+      "kind": "host",
+      "reason": "허용되지 않은 호스트: owasp.org"
+    },
+    {
+      "url": "https://www.acunetix.com/blog/articles/dom-xss-explained/",
+      "kind": "host",
+      "reason": "허용되지 않은 호스트: www.acunetix.com"
+    },
+    {
+      "url": "https://owasp.org/www-community/xss-filter-evasion-cheatsheet",
+      "kind": "host",
+      "reason": "허용되지 않은 호스트: owasp.org"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Cross-site_scripting",
+      "kind": "host",
+      "reason": "허용되지 않은 호스트: en.wikipedia.org"
+    },
+    {
+      "url": "https://www.cgisecurity.com/xss-faq.html",
+      "kind": "host",
+      "reason": "허용되지 않은 호스트: www.cgisecurity.com"
+    },
+    {
+      "url": "https://www.scriptalert1.com/",
+      "kind": "host",
+      "reason": "허용되지 않은 호스트: www.scriptalert1.com"
+    },
+    {
+      "url": "https://owasp.org/www-community/attacks/xss",
+      "kind": "host",
+      "reason": "허용되지 않은 호스트: owasp.org"
+    },
+    {
+      "url": "https://content-security-policy.com/",
+      "kind": "host",
+      "reason": "허용되지 않은 호스트: content-security-policy.com"
+    },
+    {
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP",
+      "kind": "host",
+      "reason": "허용되지 않은 호스트: developer.mozilla.org"
+    },
+    {
+      "url": "https://blog.mozilla.org/security/2014/10/04/csp-for-the-web-we-have/",
+      "kind": "host",
+      "reason": "허용되지 않은 호스트: blog.mozilla.org"
+    },
+    {
+      "url": "https://twitter.com/digininja",
+      "kind": "host",
+      "reason": "허용되지 않은 호스트: twitter.com"
+    },
+    {
+      "url": "https://www.w3schools.com/js/",
+      "kind": "host",
+      "reason": "허용되지 않은 호스트: www.w3schools.com"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=cs7EQdWO5o0&index=17&list=WL",
+      "kind": "host",
+      "reason": "허용되지 않은 호스트: www.youtube.com"
+    },
+    {
+      "url": "https://ponyfoo.com/articles/es6-proxies-in-depth",
+      "kind": "host",
+      "reason": "허용되지 않은 호스트: ponyfoo.com"
+    },
+    {
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Unvalidated_Redirects_and_Forwards_Cheat_Sheet.html",
+      "kind": "host",
+      "reason": "허용되지 않은 호스트: cheatsheetseries.owasp.org"
+    },
+    {
+      "url": "https://owasp.org/www-project-web-security-testing-guide/stable/4-Web_Application_Security_Testing/11-Client-side_Testing/04-Testing_for_Client-side_URL_Redirect",
+      "kind": "host",
+      "reason": "허용되지 않은 호스트: owasp.org"
+    },
+    {
+      "url": "https://cwe.mitre.org/data/definitions/601.html",
+      "kind": "host",
+      "reason": "허용되지 않은 호스트: cwe.mitre.org"
+    },
+    {
+      "url": "https://www.scottbrady91.com/cryptopals/implementing-and-breaking-aes-ecb",
+      "kind": "host",
+      "reason": "허용되지 않은 호스트: www.scottbrady91.com"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Block_cipher_mode_of_operation",
+      "kind": "host",
+      "reason": "허용되지 않은 호스트: en.wikipedia.org"
+    },
+    {
+      "url": "https://www.nccgroup.com/us/research-blog/cryptopals-exploiting-cbc-padding-oracles/",
+      "kind": "host",
+      "reason": "허용되지 않은 호스트: www.nccgroup.com"
+    },
+    {
+      "url": "https://yurichev.org/pkcs7/",
+      "kind": "host",
+      "reason": "허용되지 않은 호스트: yurichev.org"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Padding_oracle_attack",
+      "kind": "host",
+      "reason": "허용되지 않은 호스트: en.wikipedia.org"
+    },
+    {
+      "url": "https://medium.com/@masjadaan/oracle-padding-attack-a61369993c86",
+      "kind": "host",
+      "reason": "허용되지 않은 호스트: medium.com"
+    },
+    {
+      "url": "https://robertheaton.com/2013/07/29/padding-oracle-attack/",
+      "kind": "host",
+      "reason": "허용되지 않은 호스트: robertheaton.com"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Padding_%28cryptography%29",
+      "kind": "host",
+      "reason": "허용되지 않은 호스트: en.wikipedia.org"
+    },
+    {
+      "url": "https://gchq.github.io/CyberChef/",
+      "kind": "host",
+      "reason": "허용되지 않은 호스트: gchq.github.io"
+    },
+    {
+      "url": "https://www.101computing.net/xor-encryption-algorithm/",
+      "kind": "host",
+      "reason": "허용되지 않은 호스트: www.101computing.net"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/XOR_cipher",
+      "kind": "host",
+      "reason": "허용되지 않은 호스트: en.wikipedia.org"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=7WySPRERN0Q",
+      "kind": "host",
+      "reason": "허용되지 않은 호스트: www.youtube.com"
+    },
+    {
+      "url": "https://oauth.net/2/",
+      "kind": "host",
+      "reason": "허용되지 않은 호스트: oauth.net"
+    },
+    {
+      "url": "https://www.postman.com/",
+      "kind": "host",
+      "reason": "허용되지 않은 호스트: www.postman.com"
+    },
+    {
+      "url": "https://portswigger.net/burp",
+      "kind": "host",
+      "reason": "허용되지 않은 호스트: portswigger.net"
+    },
+    {
+      "url": "https://learning.postman.com/docs/sending-requests/authorization/oauth-20/",
+      "kind": "host",
+      "reason": "허용되지 않은 호스트: learning.postman.com"
+    },
+    {
+      "url": "https://blog.postman.com/what-is-oauth-2-0/",
+      "kind": "host",
+      "reason": "허용되지 않은 호스트: blog.postman.com"
+    },
+    {
+      "url": "https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/12-API_Testing/00-API_Testing_Overview",
+      "kind": "host",
+      "reason": "허용되지 않은 호스트: owasp.org"
+    },
+    {
+      "url": "https://portswigger.net/bappstore/6bf7574b632847faaaa4eb5e42f1757c",
+      "kind": "host",
+      "reason": "허용되지 않은 호스트: portswigger.net"
+    },
+    {
+      "url": "https://www.zaproxy.org/docs/desktop/addons/openapi-support/",
+      "kind": "host",
+      "reason": "허용되지 않은 호스트: www.zaproxy.org"
+    },
+    {
+      "url": "https://swagger.io/tools/swagger-ui/",
+      "kind": "host",
+      "reason": "허용되지 않은 호스트: swagger.io"
+    },
+    {
+      "url": "https://www.php.net/",
+      "kind": "host",
+      "reason": "허용되지 않은 호스트: www.php.net"
+    },
+    {
+      "url": "https://www.zend.com/",
+      "kind": "host",
+      "reason": "허용되지 않은 호스트: www.zend.com"
+    },
+    {
+      "url": "https://github.com/digininja/DVWA/wiki",
+      "kind": "host",
+      "reason": "허용되지 않은 호스트: github.com"
+    },
+    {
+      "url": "http://brooksgarrett.com/",
+      "kind": "host",
+      "reason": "허용되지 않은 호스트: brooksgarrett.com"
+    },
+    {
+      "url": "https://blog.g0tmi1k.com/",
+      "kind": "host",
+      "reason": "허용되지 않은 호스트: blog.g0tmi1k.com"
+    },
+    {
+      "url": "https://www.creativenucleus.com/",
+      "kind": "host",
+      "reason": "허용되지 않은 호스트: www.creativenucleus.com"
+    },
+    {
+      "url": "https://wpscan.com/",
+      "kind": "host",
+      "reason": "허용되지 않은 호스트: wpscan.com"
+    },
+    {
+      "url": "https://evil.blog/",
+      "kind": "host",
+      "reason": "허용되지 않은 호스트: evil.blog"
+    },
+    {
+      "url": "http://tedi.heriyanto.net/",
+      "kind": "host",
+      "reason": "허용되지 않은 호스트: tedi.heriyanto.net"
+    },
+    {
+      "url": "https://digi.ninja/",
+      "kind": "host",
+      "reason": "허용되지 않은 호스트: digi.ninja"
+    },
+    {
+      "url": "https://github.com/songzy12/",
+      "kind": "host",
+      "reason": "허용되지 않은 호스트: github.com"
+    },
+    {
+      "url": "http://hiderefer.com",
+      "kind": "host",
+      "reason": "허용되지 않은 호스트: hiderefer.com"
+    },
+    {
+      "url": "http://www.dvwa.co.uk",
+      "kind": "host",
+      "reason": "허용되지 않은 호스트: www.dvwa.co.uk"
+    },
+    {
+      "url": "http://fsf.org/",
+      "kind": "host",
+      "reason": "허용되지 않은 호스트: fsf.org"
+    }
+  ],
+  "verify": {
+    "findings": [
+      {
+        "code": "OW-SH",
+        "name": "보안 헤더 미적용",
+        "severity": "하",
+        "kisa": [],
+        "owasp": [
+          "A02"
+        ],
+        "url": "http://127.0.0.1:4280/login.php",
+        "param": "",
+        "title": "Content-Security-Policy 없음",
+        "evidence": "HTML 응답 34개 중 33개에서 확인. 예: http://127.0.0.1:4280/login.php",
+        "confidence": "confirmed"
+      },
+      {
+        "code": "OW-SH",
+        "name": "보안 헤더 미적용",
+        "severity": "하",
+        "kisa": [],
+        "owasp": [
+          "A02"
+        ],
+        "url": "http://127.0.0.1:4280/login.php",
+        "param": "",
+        "title": "X-Frame-Options 없음 (CSP frame-ancestors 도 없음)",
+        "evidence": "HTML 응답 34개 중 34개에서 확인. 예: http://127.0.0.1:4280/login.php",
+        "confidence": "confirmed"
+      },
+      {
+        "code": "OW-SH",
+        "name": "보안 헤더 미적용",
+        "severity": "하",
+        "kisa": [],
+        "owasp": [
+          "A02"
+        ],
+        "url": "http://127.0.0.1:4280/login.php",
+        "param": "",
+        "title": "X-Content-Type-Options: nosniff 없음",
+        "evidence": "HTML 응답 34개 중 34개에서 확인. 예: http://127.0.0.1:4280/login.php",
+        "confidence": "confirmed"
+      },
+      {
+        "code": "OW-SH",
+        "name": "보안 헤더 미적용",
+        "severity": "하",
+        "kisa": [],
+        "owasp": [
+          "A02"
+        ],
+        "url": "http://127.0.0.1:4280/login.php",
+        "param": "",
+        "title": "Referrer-Policy 없음",
+        "evidence": "HTML 응답 34개 중 34개에서 확인. 예: http://127.0.0.1:4280/login.php",
+        "confidence": "confirmed"
+      },
+      {
+        "code": "SN",
+        "name": "데이터 평문 전송",
+        "severity": "상",
+        "kisa": [
+          "SN"
+        ],
+        "owasp": [
+          "A04"
+        ],
+        "url": "http://127.0.0.1:4280/vulnerabilities/brute/",
+        "param": "",
+        "title": "비밀번호 평문 전송",
+        "evidence": "비밀번호 입력 폼이 암호화되지 않은 HTTP 로 전송됨: http://127.0.0.1:4280/vulnerabilities/brute/ (발견 위치: http://127.0.0.1:4280/vulnerabilities/brute/)",
+        "confidence": "confirmed"
+      },
+      {
+        "code": "SN",
+        "name": "데이터 평문 전송",
+        "severity": "상",
+        "kisa": [
+          "SN"
+        ],
+        "owasp": [
+          "A04"
+        ],
+        "url": "http://127.0.0.1:4280/vulnerabilities/csrf/",
+        "param": "",
+        "title": "비밀번호 평문 전송",
+        "evidence": "비밀번호 입력 폼이 암호화되지 않은 HTTP 로 전송됨: http://127.0.0.1:4280/vulnerabilities/csrf/ (발견 위치: http://127.0.0.1:4280/vulnerabilities/csrf/)",
+        "confidence": "confirmed"
+      },
+      {
+        "code": "SN",
+        "name": "데이터 평문 전송",
+        "severity": "상",
+        "kisa": [
+          "SN"
+        ],
+        "owasp": [
+          "A04"
+        ],
+        "url": "http://127.0.0.1:4280/vulnerabilities/csrf/",
+        "param": "",
+        "title": "비밀번호가 URL 쿼리로 전송",
+        "evidence": "비밀번호 칸이 있는 폼의 method 가 GET (발견 위치: http://127.0.0.1:4280/vulnerabilities/csrf/)",
+        "confidence": "confirmed"
+      },
+      {
+        "code": "SN",
+        "name": "데이터 평문 전송",
+        "severity": "상",
+        "kisa": [
+          "SN"
+        ],
+        "owasp": [
+          "A04"
+        ],
+        "url": "http://127.0.0.1:4280/vulnerabilities/captcha/",
+        "param": "",
+        "title": "비밀번호 평문 전송",
+        "evidence": "비밀번호 입력 폼이 암호화되지 않은 HTTP 로 전송됨: http://127.0.0.1:4280/vulnerabilities/captcha/ (발견 위치: http://127.0.0.1:4280/vulnerabilities/captcha/)",
+        "confidence": "confirmed"
+      },
+      {
+        "code": "EP",
+        "name": "에러 페이지 적용 미흡",
+        "severity": "상",
+        "kisa": [
+          "EP"
+        ],
+        "owasp": [
+          "A02",
+          "A10"
+        ],
+        "url": "http://127.0.0.1:4280/9b46fcf2ca814d47_webscanner_404/'",
+        "param": "",
+        "title": "에러 페이지 정보 노출 — 서버 버전 배너",
+        "evidence": "존재하지 않는 경로 요청(상태 404)에서 서버 버전 배너 노출",
+        "confidence": "confirmed"
+      },
+      {
+        "code": "IL",
+        "name": "정보 누출",
+        "severity": "상",
+        "kisa": [
+          "IL"
+        ],
+        "owasp": [
+          "A02"
+        ],
+        "url": "http://127.0.0.1:4280/phpinfo.php",
+        "param": "",
+        "title": "정보 누출 — phpinfo 페이지 노출",
+        "evidence": "/phpinfo.php 가 200 응답이고 phpinfo 페이지 고유 내용이 확인됨",
+        "confidence": "confirmed"
+      },
+      {
+        "code": "CF",
+        "name": "크로스사이트 요청 위조(CSRF)",
+        "severity": "상",
+        "kisa": [
+          "CF"
+        ],
+        "owasp": [
+          "A01"
+        ],
+        "url": "http://127.0.0.1:4280/vulnerabilities/exec/",
+        "param": "",
+        "title": "CSRF 토큰을 검증하지 않음",
+        "evidence": "토큰 파라미터 'user_token' 을 비우거나 틀린 값으로 보내도 정상과 같은 응답 (토큰이 있지만 서버가 검증하지 않음)",
+        "confidence": "confirmed"
+      },
+      {
+        "code": "CF",
+        "name": "크로스사이트 요청 위조(CSRF)",
+        "severity": "상",
+        "kisa": [
+          "CF"
+        ],
+        "owasp": [
+          "A01"
+        ],
+        "url": "http://127.0.0.1:4280/vulnerabilities/upload/",
+        "param": "",
+        "title": "CSRF 토큰을 검증하지 않음",
+        "evidence": "토큰 파라미터 'user_token' 을 비우거나 틀린 값으로 보내도 정상과 같은 응답 (토큰이 있지만 서버가 검증하지 않음)",
+        "confidence": "confirmed"
+      },
+      {
+        "code": "CF",
+        "name": "크로스사이트 요청 위조(CSRF)",
+        "severity": "상",
+        "kisa": [
+          "CF"
+        ],
+        "owasp": [
+          "A01"
+        ],
+        "url": "http://127.0.0.1:4280/vulnerabilities/weak_id/",
+        "param": "",
+        "title": "CSRF 토큰 없는 상태 변경 요청",
+        "evidence": "POST http://127.0.0.1:4280/vulnerabilities/weak_id/ 요청에 CSRF 토큰으로 보이는 값이 없음. SameSite 쿠키 등 다른 방어가 있는지 확인 필요",
+        "confidence": "candidate"
+      },
+      {
+        "code": "CF",
+        "name": "크로스사이트 요청 위조(CSRF)",
+        "severity": "상",
+        "kisa": [
+          "CF"
+        ],
+        "owasp": [
+          "A01"
+        ],
+        "url": "http://127.0.0.1:4280/vulnerabilities/xss_s/",
+        "param": "",
+        "title": "CSRF 토큰을 검증하지 않음",
+        "evidence": "토큰 파라미터 'user_token' 을 비우거나 틀린 값으로 보내도 정상과 같은 응답 (토큰이 있지만 서버가 검증하지 않음)",
+        "confidence": "confirmed"
+      },
+      {
+        "code": "CF",
+        "name": "크로스사이트 요청 위조(CSRF)",
+        "severity": "상",
+        "kisa": [
+          "CF"
+        ],
+        "owasp": [
+          "A01"
+        ],
+        "url": "http://127.0.0.1:4280/vulnerabilities/csp/",
+        "param": "",
+        "title": "CSRF 토큰 없는 상태 변경 요청",
+        "evidence": "POST http://127.0.0.1:4280/vulnerabilities/csp/ 요청에 CSRF 토큰으로 보이는 값이 없음. SameSite 쿠키 등 다른 방어가 있는지 확인 필요",
+        "confidence": "candidate"
+      },
+      {
+        "code": "PV",
+        "name": "프로세스 검증 누락",
+        "severity": "상",
+        "kisa": [
+          "PV"
+        ],
+        "owasp": [
+          "A06"
+        ],
+        "url": "http://127.0.0.1:4280/vulnerabilities/captcha/",
+        "param": "",
+        "title": "프로세스 검증 누락 가능 (수동 확인 대상)",
+        "evidence": "다음을 사람이 확인:\n- 단계 의미 파라미터 'step' (단계 건너뛰기 확인 필요)",
+        "confidence": "candidate"
+      }
+    ],
+    "skipped": [
+      {
+        "code": "SF",
+        "reason": "전제 조건 없음: oob"
+      },
+      {
+        "code": "SI",
+        "target": "POST http://127.0.0.1:4280/vulnerabilities/captcha/ [step]",
+        "reason": "비밀번호 칸이 있는 폼 (계정 정보가 바뀔 수 있음)"
+      }
+    ],
+    "errors": [],
+    "runs_by_code": {
+      "OW-SH": 1,
+      "OW-CK": 1,
+      "SN": 3,
+      "XS": 5,
+      "SI": 6,
+      "FD": 3,
+      "CI": 5,
+      "DI": 1,
+      "EP": 1,
+      "AE": 1,
+      "WM": 1,
+      "OW-CO": 1,
+      "OW-OR": 1,
+      "OW-VC": 1,
+      "IL": 1,
+      "IS": 1,
+      "CF": 8,
+      "FU": 1,
+      "CC": 1,
+      "PV": 1,
+      "AC": 3
+    }
+  },
+  "catalog": [
+    {
+      "code": "CI",
+      "name": "코드 인젝션",
+      "severity": "상",
+      "kisa": [
+        "CI"
+      ],
+      "owasp": [
+        "A05"
+      ],
+      "automation": "auto",
+      "needs": [],
+      "fix": "사용자 입력을 명령·템플릿 문자열에 이어 붙이지 않는다. OS 명령은 인자 배열 방식 API 로 호출하고, 템플릿은 사용자 입력을 렌더링 대상이 아닌 데이터로만 넘긴다. 허용 문자 화이트리스트 검증을 함께 둔다."
+    },
+    {
+      "code": "SI",
+      "name": "SQL 인젝션",
+      "severity": "상",
+      "kisa": [
+        "SI"
+      ],
+      "owasp": [
+        "A05"
+      ],
+      "automation": "auto",
+      "needs": [],
+      "fix": "모든 쿼리를 Prepared Statement(바인딩 변수)로 작성한다. 정렬 컬럼처럼 바인딩이 안 되는 자리는 허용 값 목록으로만 받는다. DB 계정 권한을 최소화하고 DB 에러 메시지를 화면에 출력하지 않는다."
+    },
+    {
+      "code": "DI",
+      "name": "디렉터리 인덱싱",
+      "severity": "상",
+      "kisa": [
+        "DI"
+      ],
+      "owasp": [
+        "A02"
+      ],
+      "automation": "auto",
+      "needs": [],
+      "fix": "웹 서버의 디렉터리 목록 기능을 끈다 (Apache Options -Indexes, Nginx autoindex off). 목록이 필요한 폴더도 인덱스 파일을 둔다."
+    },
+    {
+      "code": "EP",
+      "name": "에러 페이지 적용 미흡",
+      "severity": "상",
+      "kisa": [
+        "EP"
+      ],
+      "owasp": [
+        "A02",
+        "A10"
+      ],
+      "automation": "auto",
+      "needs": [],
+      "fix": "공통 에러 페이지를 지정하고 상세 에러·스택 트레이스·서버 버전을 응답에 내보내지 않는다 (ServerTokens Prod, display_errors Off 등)."
+    },
+    {
+      "code": "IL",
+      "name": "정보 누출",
+      "severity": "상",
+      "kisa": [
+        "IL"
+      ],
+      "owasp": [
+        "A02"
+      ],
+      "automation": "llm_assist",
+      "needs": [],
+      "fix": "주석·백업 파일·테스트 페이지를 배포물에서 제거하고, 개인정보는 화면·응답에 마스킹해 출력한다. phpinfo 등 진단 페이지는 운영에서 삭제한다."
+    },
+    {
+      "code": "XS",
+      "name": "크로스사이트 스크립트",
+      "severity": "상",
+      "kisa": [
+        "XS"
+      ],
+      "owasp": [
+        "A05"
+      ],
+      "automation": "auto",
+      "needs": [],
+      "fix": "출력 위치(HTML 본문·속성·JS·URL)에 맞게 출력 인코딩을 적용하고, 리치 텍스트는 검증된 HTML 새니타이저로만 허용한다. Content-Security-Policy 를 함께 적용한다."
+    },
+    {
+      "code": "CF",
+      "name": "크로스사이트 요청 위조(CSRF)",
+      "severity": "상",
+      "kisa": [
+        "CF"
+      ],
+      "owasp": [
+        "A01"
+      ],
+      "automation": "llm_assist",
+      "needs": [
+        "auth"
+      ],
+      "fix": "상태를 바꾸는 요청에 세션별 예측 불가 CSRF 토큰을 넣고 서버에서 검증한다. 세션 쿠키에 SameSite=Lax 이상을 설정하고, 비밀번호 변경 등 중요 요청은 현재 비밀번호를 재확인한다."
+    },
+    {
+      "code": "SF",
+      "name": "서버사이드 요청 위조(SSRF)",
+      "severity": "상",
+      "kisa": [
+        "SF"
+      ],
+      "owasp": [
+        "A01"
+      ],
+      "automation": "auto",
+      "needs": [
+        "oob"
+      ],
+      "fix": "서버가 요청할 대상은 허용 목록(스킴·호스트·포트)으로 제한하고, URL 은 문자열 비교가 아니라 파싱한 호스트로 검사한다. 리다이렉트 추종을 끄고, 내부망·메타데이터 주소(169.254.169.254 등)로의 egress 를 네트워크에서도 차단한다."
+    },
+    {
+      "code": "AC",
+      "name": "접근 제어 우회 (IDOR·인증 우회)",
+      "severity": "상",
+      "kisa": [
+        "IA",
+        "IN"
+      ],
+      "owasp": [
+        "A01",
+        "A07"
+      ],
+      "automation": "llm_assist",
+      "needs": [
+        "auth",
+        "second_account"
+      ],
+      "fix": "모든 요청에서 서버가 세션 사용자의 권한과 데이터 소유자를 확인한다. 식별자만으로 조회하지 말고 '세션 사용자 소유인지' 조건을 쿼리에 포함한다. 인증이 필요한 페이지는 공통 필터로 강제한다."
+    },
+    {
+      "code": "PV",
+      "name": "프로세스 검증 누락",
+      "severity": "상",
+      "kisa": [
+        "PV"
+      ],
+      "owasp": [
+        "A06"
+      ],
+      "automation": "manual",
+      "needs": [
+        "auth"
+      ],
+      "fix": "단계·금액·수량 등 업무 로직 값은 서버가 세션 상태와 DB 기준으로 다시 계산·검증한다. 클라이언트가 보낸 단계 번호나 가격을 신뢰하지 않는다."
+    },
+    {
+      "code": "FU",
+      "name": "악성 파일 업로드",
+      "severity": "상",
+      "kisa": [
+        "FU"
+      ],
+      "owasp": [
+        "A06"
+      ],
+      "automation": "llm_assist",
+      "needs": [
+        "auth"
+      ],
+      "fix": "허용 확장자 화이트리스트와 파일 내용(매직 바이트) 검증을 하고, 저장 파일명은 서버가 새로 만든다. 업로드 폴더는 웹 루트 밖에 두거나 스크립트 실행을 끈다."
+    },
+    {
+      "code": "FD",
+      "name": "파일 다운로드",
+      "severity": "상",
+      "kisa": [
+        "FD"
+      ],
+      "owasp": [
+        "A01"
+      ],
+      "automation": "auto",
+      "needs": [],
+      "fix": "파일은 경로가 아니라 DB 의 파일 ID 로 지정하게 한다. 경로를 받아야 하면 정규화(realpath) 후 허용 폴더 안인지 확인하고 ../ 등 경로 문자를 거부한다."
+    },
+    {
+      "code": "IS",
+      "name": "불충분한 세션 관리",
+      "severity": "상",
+      "kisa": [
+        "IS"
+      ],
+      "owasp": [
+        "A07"
+      ],
+      "automation": "auto",
+      "needs": [
+        "auth"
+      ],
+      "fix": "세션 ID 는 충분히 긴 난수로 만들고, 로그인 성공 시 새로 발급한다. 로그아웃·타임아웃 시 서버에서 세션을 폐기한다. JWT 는 서명 알고리즘을 고정하고 강한 키와 만료(exp)를 사용한다."
+    },
+    {
+      "code": "SN",
+      "name": "데이터 평문 전송",
+      "severity": "상",
+      "kisa": [
+        "SN"
+      ],
+      "owasp": [
+        "A04"
+      ],
+      "automation": "auto",
+      "needs": [],
+      "fix": "로그인·개인정보 입력 페이지를 포함한 전 구간에 HTTPS 를 적용하고 HTTP 요청은 HTTPS 로 리다이렉트한다. HSTS 를 설정하고, 비밀번호를 GET 파라미터로 보내지 않는다."
+    },
+    {
+      "code": "CC",
+      "name": "쿠키 변조",
+      "severity": "상",
+      "kisa": [
+        "CC"
+      ],
+      "owasp": [
+        "A08",
+        "A07"
+      ],
+      "automation": "llm_assist",
+      "needs": [
+        "auth"
+      ],
+      "fix": "권한·사용자 식별 정보를 쿠키에 두지 않고 서버 세션에 저장한다. 쿠키에 둬야 하면 서명(HMAC)해 변조를 검출한다."
+    },
+    {
+      "code": "AE",
+      "name": "관리자 페이지 노출",
+      "severity": "상",
+      "kisa": [
+        "AE"
+      ],
+      "owasp": [
+        "A01",
+        "A02"
+      ],
+      "automation": "auto",
+      "needs": [],
+      "fix": "관리자 페이지는 별도 포트·접속 IP 제한·추가 인증으로 보호하고, 유추하기 쉬운 경로(/admin 등)를 피한다."
+    },
+    {
+      "code": "WM",
+      "name": "불필요한 Method 악용",
+      "severity": "상",
+      "kisa": [
+        "WM"
+      ],
+      "owasp": [
+        "A02"
+      ],
+      "automation": "auto",
+      "needs": [],
+      "fix": "필요한 메서드(GET·POST 등)만 허용하고 PUT·DELETE·TRACE 등 쓰지 않는 메서드는 웹 서버에서 차단한다."
+    },
+    {
+      "code": "OW-OR",
+      "name": "오픈 리다이렉트",
+      "severity": "중",
+      "kisa": [],
+      "owasp": [
+        "A01"
+      ],
+      "automation": "auto",
+      "needs": [],
+      "fix": "이동할 주소는 허용 목록의 내부 경로·호스트로만 받는다. 외부 URL 을 받아야 하면 파싱한 호스트를 허용 목록과 비교하고, // 로 시작하는 값도 외부 주소로 취급한다."
+    },
+    {
+      "code": "OW-SH",
+      "name": "보안 헤더 미적용",
+      "severity": "하",
+      "kisa": [],
+      "owasp": [
+        "A02"
+      ],
+      "automation": "auto",
+      "needs": [],
+      "fix": "Content-Security-Policy, X-Frame-Options(또는 CSP frame-ancestors), X-Content-Type-Options: nosniff, Referrer-Policy, HTTPS 구간의 Strict-Transport-Security 를 응답에 추가한다."
+    },
+    {
+      "code": "OW-CK",
+      "name": "쿠키 보안 속성 미설정",
+      "severity": "중",
+      "kisa": [],
+      "owasp": [
+        "A02",
+        "A07"
+      ],
+      "automation": "auto",
+      "needs": [],
+      "fix": "세션 쿠키에 HttpOnly, Secure(HTTPS), SameSite=Lax 이상을 설정한다."
+    },
+    {
+      "code": "OW-CO",
+      "name": "CORS 설정 오류",
+      "severity": "중",
+      "kisa": [],
+      "owasp": [
+        "A02",
+        "A01"
+      ],
+      "automation": "auto",
+      "needs": [],
+      "fix": "Access-Control-Allow-Origin 은 허용 목록의 Origin 만 돌려주고, 요청 Origin 을 그대로 반사하거나 null 을 허용하지 않는다. 자격 증명이 필요 없으면 Allow-Credentials 를 끈다."
+    },
+    {
+      "code": "OW-VC",
+      "name": "알려진 취약 컴포넌트 사용",
+      "severity": "중",
+      "kisa": [],
+      "owasp": [
+        "A03"
+      ],
+      "automation": "llm_assist",
+      "needs": [],
+      "fix": "취약 버전 컴포넌트를 보안 패치된 버전으로 올리고, 응답 헤더·파일명에서 버전 정보를 숨긴다. 의존성 목록을 정기적으로 취약점 DB(OSV·NVD)와 대조한다."
+    }
+  ]
+}

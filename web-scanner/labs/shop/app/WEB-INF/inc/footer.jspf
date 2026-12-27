@@ -1,0 +1,16 @@
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="fl">
+      <a class="logo sm" href="/index.jsp"><span class="mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></span>JW<b>SHOP</b></a>
+      <p>(주)제이더블유샵 · 대표 홍길동 · 사업자등록번호 000-00-00000 · 통신판매업 제2026-연습-0000호</p>
+      <p>서울특별시 어딘가 연습로 1 · 고객센터 1588-0000 (평일 09:00~18:00)</p>
+      <p class="warn">이 사이트는 보안 점검 실습용입니다. 실제 판매·결제가 이루어지지 않습니다.</p>
+    </div>
+    <nav>
+      <a href="/notice.jsp">공지사항</a><a href="/notice.jsp">이용약관</a><a href="/notice.jsp"><b>개인정보처리방침</b></a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

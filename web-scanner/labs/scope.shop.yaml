@@ -1,0 +1,32 @@
+# JW SHOP (labs/shop, JSP 쇼핑몰) 점검용 스코프
+targets:
+  - http://127.0.0.1:4300/index.jsp
+allowed_hosts:
+  - 127.0.0.1:4300
+max_requests_per_second: 10
+max_pages: 100
+
+# logout.jsp 는 exclude_paths 에 넣지 않음: 크롤러가 'logout' 키워드로 알아서 건너뛰고,
+# 넣으면 IS 점검(logout_url 로 로그아웃 후 세션 재사용 확인)까지 막힘
+
+# 연습용 앱이라 POST 폼 제출 허용 (리뷰·주문이 등록됨 → labs/reset_shop.py 로 정리)
+submit_forms: true
+upload_files: false
+
+# 연습용 공개 계정 (labs/shop/db/init.sql)
+auth:
+  login_url: http://127.0.0.1:4300/login.jsp
+  username: user1
+  password: user1234!
+  success_text: 로그아웃
+  logout_url: http://127.0.0.1:4300/logout.jsp
+
+# AC(IDOR) 점검용 둘째 계정
+second_account:
+  login_url: http://127.0.0.1:4300/login.jsp
+  username: user2
+  password: user2345!
+  success_text: 로그아웃
+
+llm:
+  provider: none

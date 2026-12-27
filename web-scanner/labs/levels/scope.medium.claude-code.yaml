@@ -1,0 +1,40 @@
+# DVWA (labs/compose.yaml) 점검용 스코프
+targets:
+  - http://127.0.0.1:4280/index.php
+allowed_hosts:
+  - 127.0.0.1:4280
+max_requests_per_second: 10
+max_pages: 100
+
+# setup.php 는 DB 초기화, security.php 는 보안 수준 변경 페이지라 제외
+# (크롤러는 폼을 제출하지 않지만 안전하게)
+exclude_paths:
+  - /setup.php
+  - /security.php
+
+# 연습용 앱이라 POST 폼 제출 허용 (xss_s 방명록 등에 마커 문자열이 등록됨. setup.php 로 초기화 가능)
+submit_forms: true
+upload_files: true   # FU: 무해 마커 파일 업로드 허용 (실측 후 reset_dvwa.py 로 정리)
+
+# DVWA 공개 기본 계정 (연습용 앱이라 파일에 직접 씀. 실제 서비스 계정은 password_env 사용)
+auth:
+  login_url: http://127.0.0.1:4280/login.php
+  username: admin
+  password: password
+  success_text: Logout
+  logout_url: http://127.0.0.1:4280/logout.php
+  cookies:
+    security: medium      # DVWA 보안 수준 (low / medium / high / impossible)
+
+# AC(IDOR) 점검용 둘째 계정. DVWA 공개 기본 계정 gordonb
+second_account:
+  login_url: http://127.0.0.1:4280/login.php
+  username: gordonb
+  password: abc123
+  success_text: Logout
+  cookies:
+    security: medium
+
+llm:
+  provider: claude-code
+  model: claude-sonnet-5-5

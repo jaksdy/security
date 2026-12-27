@@ -1,0 +1,23 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>테스트 쇼핑몰</title></head>
+<body>
+  <h1>테스트 쇼핑몰 (크롤러 확인용)</h1>
+  <ul>
+    <li><a href="/products.html?id=1">상품 1</a></li>
+    <li><a href="/products.html?id=2&amp;sort=price">상품 2</a></li>
+    <li><a href="/download.html?file=manual.pdf">매뉴얼 다운로드</a></li>
+    <li><a href="/go.html?next=/index.html">이동</a></li>
+    <li><a href="/logout">로그아웃 (제외 경로)</a></li>
+    <li><a href="/board/delete?id=3">게시글 삭제 (위험 링크)</a></li>
+    <li><a href="https://example.com/">외부 사이트 (스코프 밖)</a></li>
+  </ul>
+  <form action="/search.html" method="get">
+    <input name="q" value="">
+    <button>검색</button>
+  </form>
+  <form action="/login" method="post">
+    <input name="username"><input name="password" type="password">
+    <input type="hidden" name="csrf_token" value="abc123">
+    <button>로그인</button>
+  </form>
+</body></html>

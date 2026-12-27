@@ -1,0 +1,14 @@
+# VulnHub 풀이
+
+VulnHub 취약 머신 풀이 모음. 각 글은 **정찰 → 취약점 식별 → 익스플로잇 → 권한 상승 → 정리** 흐름으로, 명령어와 판단 근거, MITRE ATT&CK 매핑을 함께 남겼다.
+
+| 머신 | 핵심 기법 |
+|---|---|
+| Kioptrix Level 1 | (작성 예정) |
+| Kioptrix Level 2 | (작성 예정) |
+| Kioptrix Level 3 | (작성 예정) |
+| Kioptrix Level 4 | (작성 예정) |
+| DC-1 | (작성 예정) |
+| Basic Pentesting 1 | (작성 예정) |
+
+> 모든 머신은 로컬 호스트 전용 네트워크의 격리된 랩에서 실습했다.
