@@ -7,7 +7,7 @@
 
 | 분야 | 내용 |
 |---|---|
-| [VulnHub 풀이](vulnhub/) | Kioptrix 1~4, DC-1, Basic Pentesting 1 — 정찰부터 권한 상승까지 |
+| [VulnHub 풀이](vulnhub/) | Kioptrix 1·2·3, DC-1, Basic Pentesting 1 — 정찰부터 권한 상승까지 |
 | [Active Directory](active-directory/) | GOAD-Light 랩: 정찰부터 포레스트 장악까지의 킬체인 |
 | [CVE](cve/) | 오픈소스 취약점 분석·제보 (AI 보조 리서치 중심) |
 | [Web Scanner](web-scanner/) | LLM을 보조로 쓰는 웹 취약점 점검 도구 (설계 + 소스) |
