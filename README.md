@@ -9,6 +9,8 @@
 |---|---|
 | [VulnHub 풀이](vulnhub/) | Kioptrix 1·2·3, DC-1, Basic Pentesting 1 — 정찰부터 권한 상승까지 |
 | [Active Directory](active-directory/) | GOAD-Light 랩: 정찰부터 포레스트 장악까지의 킬체인 |
+| [내부 침투 연습 랩](internal-pentest/) | 웹쉘 업로드 → 자격증명 탈취 → 내부망 피벗(SOCKS 터널) 전체 체인 |
+| [탐지 홈랩](detection-homelab/) | Elastic SIEM+EDR·Sysmon purple-team 사격장 — 공격→탐지 매핑 |
 | [CVE](cve/) | 오픈소스 취약점 분석·제보 (AI 보조 리서치 중심) |
 | [Web Scanner](web-scanner/) | LLM을 보조로 쓰는 웹 취약점 점검 도구 (설계 + 소스) |
 | [모바일 앱 진단](mobile/) | SSL Pinning 우회, anti-repackaging, 루팅·탈옥 탐지, Frida 환경 (대상 비식별) |
