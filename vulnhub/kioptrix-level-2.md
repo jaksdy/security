@@ -150,3 +150,7 @@ ATT&CK Navigator 레이어로도 만들었다(레이어 JSON: [kioptrix-level-2-
 ## 사용 도구
 
 `nmap` · 웹 브라우저(수동 SQLi·커맨드 인젝션) · `nc` · bash `/dev/tcp` · `python http.server` · `searchsploit` · `gcc` · 9545.c(sock_sendpage / CVE-2009-2692)
+
+## 개념 정리
+
+이 머신을 풀며 정리한 방법론 Q&A(익스 탐색 순서, 리버스 쉘 선택, 커널 익스 판단 등)는 [kioptrix-level-2-concepts.md](kioptrix-level-2-concepts.md) 참고.

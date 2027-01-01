@@ -151,3 +151,7 @@ ATT&CK Navigator 레이어로 만들어 공격 체인 순서(Recon → Privilege
 ## 사용 도구
 
 `nmap` · `gobuster` · `curl` · `nc` · `sqlmap` · `ssh` · `ht` · LotusCMS RCE(CVE-2011-0518)
+
+## 개념 정리
+
+이 머신을 풀며 정리한 방법론 Q&A(2벡터 비교, credential reuse 검증, sudo 권한 남용 등)는 [kioptrix-level-3-concepts.md](kioptrix-level-3-concepts.md) 참고.
