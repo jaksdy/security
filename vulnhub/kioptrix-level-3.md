@@ -120,17 +120,33 @@ UID 0은 root 권한이지만 **이미 인증된 세션은 그대로**라, SSH �
 
 ## MITRE ATT&CK 매핑
 
-| 수행 내용 | Tactic | Technique | ID |
-|---|---|---|---|
-| nmap 호스트/서비스 스캔 | Reconnaissance | Active Scanning: IP Blocks / Vulnerability Scanning | T1595.001 / .002 |
-| gobuster 디렉터리 스캔 | Reconnaissance | Active Scanning: Wordlist Scanning | T1595.003 |
-| LotusCMS `eval()` RCE / Gallery SQLi | Initial Access | Exploit Public-Facing Application | T1190 |
-| `nc -e` 리버스 쉘 | Execution | Command and Scripting Interpreter: Unix Shell | T1059.004 |
-| `dev_accounts` 덤프 | Credential Access | Unsecured Credentials | T1552 |
-| 솔트 없는 MD5 크랙 | Credential Access | Brute Force: Password Cracking | T1110.002 |
-| SSH로 사람 계정 전환 | Lateral Movement | Remote Services: SSH | T1021.004 |
-| `sudo -l`, SUID 열거 | Discovery | Permission Groups Discovery: Local Groups | T1069.001 |
-| `sudo ht`로 `/etc/passwd` 편집 → root | Privilege Escalation | Abuse Elevation Control Mechanism: Sudo | T1548.003 |
+> **원칙:** ATT&CK은 취약점 종류(CWE)가 아니라 **피해자 환경에서 관측 가능한 공격자 행위**를 분류한다. "타깃 로그에 흔적이 남나?"가 매핑 여부의 기준.
+
+### 매핑 지도
+
+ATT&CK Navigator 레이어로 만들어 공격 체인 순서(Recon → Privilege Escalation)를 점수로 표시했다(레이어 JSON: [kioptrix-level-3-attack-layer.json](kioptrix-level-3-attack-layer.json)).
+
+![ATT&CK Navigator 매핑 캡처](images/kioptrix-level-3/01_attck-navigator.png)
+
+### 매핑 표
+
+| 수행 내용 | Tactic | Technique | ID | 비고 |
+|---|---|---|---|---|
+| `nmap -sn` 호스트 디스커버리 | Reconnaissance | Active Scanning: Scanning IP Blocks | T1595.001 | Kali에서 수행 |
+| `nmap -sV -sC` 서비스·버전 스캔 | Reconnaissance | Active Scanning: Vulnerability Scanning | T1595.002 | SSH/Apache 버전, LotusCMS 식별 |
+| `gobuster dir` 워드리스트 스캔 | Reconnaissance | Active Scanning: Wordlist Scanning | T1595.003 | `/gallery/`, `/phpmyadmin/` 발견. 2026-10 개정으로 신설된 ID |
+| LotusCMS `page` 파라미터 `eval()` RCE | Initial Access | Exploit Public-Facing Application | T1190 | CVE-2011-0518 — 벡터 A |
+| Gallery `id` 파라미터 SQL Injection (sqlmap) | Initial Access | Exploit Public-Facing Application | T1190 | 벡터 B. 같은 Technique, 다른 취약점(CWE-89) |
+| `nc -e` 리버스쉘 (+ `pty.spawn` TTY 안정화) | Execution | Command and Scripting Interpreter: Unix Shell | T1059.004 | www-data(uid=33) 획득 |
+| `dev_accounts` 테이블 덤프 | Credential Access | Unsecured Credentials | T1552 | 앱 DB에 솔트 없는 MD5로 저장된 자격증명 |
+| 솔트 없는 MD5 해시 크랙 | Credential Access | Brute Force: Password Cracking | T1110.002 | 솔트 없어 즉시 크랙됨 |
+| `ssh`로 사람 계정 전환 (credential reuse) | Lateral Movement | Remote Services: SSH | T1021.004 | www-data 발판 → 사람 계정 |
+| `find -perm -4000`, `sudo -l` 로컬 열거 | Discovery | Permission Groups Discovery: Local Groups | T1069.001 | 비표준 SUID(`ht`)·NOPASSWD sudo 식별 |
+| `sudo ht`로 `/etc/passwd` 편집 → root | Privilege Escalation | Abuse Elevation Control Mechanism: Sudo | T1548.003 | 공식 매핑상 Privilege Escalation·Defense Evasion 두 Tactic에 걸침 |
+
+**매핑 제외 (타깃에 흔적 없음):** `searchsploit` 검색·PoC 열람, Metasploit 모듈 선택/시도, `pty.spawn`(이미 얻은 쉘의 사용성 작업), 인젝션 불가로 끝난 네거티브 테스트(phpMyAdmin·관리자 로그인 `'` 테스트) → 매핑 대상 아님.
+
+**Recon vs Discovery:** `nmap`·`gobuster`는 침투 전·Kali에서 → Reconnaissance. `find`·`sudo -l`은 셸 확보 후 타깃 내부에서 → Discovery. 기준은 네트워크가 아니라 **발판 유무**.
 
 ## 사용 도구
 

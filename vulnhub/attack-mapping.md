@@ -29,10 +29,12 @@
 > boot2root 류 실습은 보통 **Reconnaissance → Initial Access/Execution → Discovery → (Credential Access) → Privilege Escalation** 범위에 집중되고, Lateral Movement·C2·Exfiltration·Impact는 단일 호스트라 잘 안 나온다.
 
 ## 머신별 매핑 (각 풀이 글의 ATT&CK 섹션 참고)
-| 머신 | 풀이 글 |
-|---|---|
-| Basic Pentesting 1 | [basic-pentesting-1.md](basic-pentesting-1.md) |
-| DC-1 | [dc-1.md](dc-1.md) |
-| Kioptrix Level 1 | [kioptrix-level-1.md](kioptrix-level-1.md) |
-| Kioptrix Level 2 | [kioptrix-level-2.md](kioptrix-level-2.md) |
-| Kioptrix Level 3 | [kioptrix-level-3.md](kioptrix-level-3.md) |
+| 머신 | 풀이 글 | Navigator 레이어 |
+|---|---|---|
+| Basic Pentesting 1 | [basic-pentesting-1.md](basic-pentesting-1.md) | — |
+| DC-1 | [dc-1.md](dc-1.md) | — |
+| Kioptrix Level 1 | [kioptrix-level-1.md](kioptrix-level-1.md) | — |
+| Kioptrix Level 2 | [kioptrix-level-2.md](kioptrix-level-2.md) | [레이어 JSON](kioptrix-level-2-attack-layer.json) + 매핑 지도 |
+| Kioptrix Level 3 | [kioptrix-level-3.md](kioptrix-level-3.md) | [레이어 JSON](kioptrix-level-3-attack-layer.json) + 매핑 지도 |
+
+> 레이어 JSON은 [ATT&CK Navigator](https://mitre-attack.github.io/attack-navigator/)에서 *Open Existing Layer*로 바로 열어볼 수 있다. 각 풀이 글에 같은 매핑을 캡처한 지도 이미지도 함께 실었다.

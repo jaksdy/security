@@ -121,16 +121,31 @@ gcc -o pwn2 9545.c && ./pwn2
 
 ## MITRE ATT&CK 매핑
 
-| 수행 내용 | Tactic | Technique | ID |
-|---|---|---|---|
-| nmap 호스트/서비스 스캔 | Reconnaissance | Active Scanning (Scanning IP Blocks / Vulnerability Scanning) | T1595.001 / .002 |
-| SQLi 인증 우회 + ping 콘솔 커맨드 인젝션 | Initial Access | Exploit Public-Facing Application | T1190 |
-| bash `/dev/tcp` 리버스 쉘 | Execution | Command and Scripting Interpreter: Unix Shell | T1059.004 |
-| `wget`으로 익스(9545.c) 반입 | Command and Control | Ingress Tool Transfer | T1105 |
-| sock_sendpage 커널 익스 → root | Privilege Escalation | Exploitation for Privilege Escalation | T1068 |
-| 타깃에서 `gcc` 컴파일 | Defense Evasion | Compile After Delivery | T1027.004 |
+> **원칙:** ATT&CK은 취약점 종류(CWE)가 아니라 **피해자 환경에서 관측 가능한 공격자 행위**를 분류한다. "타깃 로그에 흔적이 남나?"가 매핑 여부의 기준.
 
-> ATT&CK은 취약점 종류(CWE)가 아니라 **피해자 환경에서 관측 가능한 공격자 행위**를 분류한다. 그래서 SQLi·커맨드 인젝션은 "무엇을 했나"(T1190)로 매핑되고, 공격자 VM에서만 한 searchsploit·익스 선택은 타깃에 흔적이 없어 매핑하지 않는다.
+### 매핑 지도
+
+![Kioptrix 2 ATT&CK 매핑 지도](images/kioptrix-level-2/attck-chain-map.png)
+
+ATT&CK Navigator 레이어로도 만들었다(레이어 JSON: [kioptrix-level-2-attack-layer.json](kioptrix-level-2-attack-layer.json)).
+
+![ATT&CK Navigator 매핑 캡처](images/kioptrix-level-2/01_attck-navigator.png)
+
+### 매핑 표
+
+| 수행 내용 | Tactic | Technique | ID | 비고 |
+|---|---|---|---|---|
+| `nmap -sn` IP 대역 스윕 | Reconnaissance | Active Scanning: Scanning IP Blocks | T1595.001 | Kali에서 수행, 타깃에 스캔 트래픽 발생 |
+| `nmap -sV -sC` 버전·서비스 식별 | Reconnaissance | Active Scanning: Vulnerability Scanning | T1595.002 | 구형 취약 버전 탐색 의도 |
+| SQLi 인증 우회 + ping 콘솔 OS 커맨드 인젝션 | Initial Access | Exploit Public-Facing Application | T1190 | CWE-89(SQLi) + CWE-78(Cmd Injection) |
+| bash `/dev/tcp` 리버스 쉘 (apache) | Execution | Command and Scripting Interpreter: Unix Shell | T1059.004 | nc 리스너로 연결 수신 |
+| `wget`으로 익스(9545.c) 타깃에 전송 | Command and Control | Ingress Tool Transfer | T1105 | 공격자 http.server에서 반입 |
+| sock_sendpage 커널 익스 → root | Privilege Escalation | Exploitation for Privilege Escalation | T1068 | CVE-2009-2692 |
+| (선택) 타깃에서 `gcc`로 익스 컴파일 | Defense Evasion | Obfuscated Files or Information: Compile After Delivery | T1027.004 | 랩에선 회피 의도 아님, 형식상 해당 |
+
+**매핑 제외 (타깃에 흔적 없음):** `searchsploit` 익스 검색 · 익스플로잇 선택/판단 · `msf` 콘솔 조작 · Kali에서 코드 열람 → 전부 공격자 머신(Kali)에서만 수행되어 피해자 로그에 남지 않으므로 매핑 대상이 아니다.
+
+**Recon vs Discovery:** 이번 nmap은 전부 침투 전·공격자 머신에서 수행 → Reconnaissance(T1595). 만약 쉘을 잡은 뒤 **타깃 박스 안에서** 다른 호스트를 스캔했다면 Discovery(T1046)가 된다. 기준은 네트워크가 아니라 **발판(foothold) 유무**.
 
 ## 사용 도구
 

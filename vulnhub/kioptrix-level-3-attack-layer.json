@@ -1,0 +1,183 @@
+{
+  "name": "Kioptrix Level 3",
+  "versions": {
+    "attack": "17",
+    "navigator": "5.1.0",
+    "layer": "4.5"
+  },
+  "domain": "enterprise-attack",
+  "description": "Kioptrix Level 3 (#1.2) 공격 체인 ATT&CK 매핑 (생성 2026-12-20). 색 = 택틱별. 두 초기 침투 벡터(LotusCMS eval RCE / Gallery SQLi)가 모두 자격증명 노출로 수렴 → SSH lateral movement → sudo ht privesc. 매핑 제외: searchsploit/msf 모듈 선택/pty.spawn 등 공격자측·사용성 행위(타깃 흔적 없음 또는 기존 행에 포함).",
+  "filters": {
+    "platforms": [
+      "PRE",
+      "Windows",
+      "Linux",
+      "macOS",
+      "Network",
+      "Containers"
+    ]
+  },
+  "sorting": 0,
+  "layout": {
+    "layout": "side",
+    "aggregateFunction": "average",
+    "showID": true,
+    "showName": true,
+    "showAggregateScores": false,
+    "countUnscored": false,
+    "expandedSubtechniques": "annotated"
+  },
+  "hideDisabled": false,
+  "techniques": [
+    {
+      "techniqueID": "T1595",
+      "tactic": "reconnaissance",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1595.001",
+      "tactic": "reconnaissance",
+      "color": "#5b6fb3",
+      "enabled": true,
+      "comment": "nmap -sn (호스트 디스커버리) — DHCP/ARP로 동일 호스트가 두 IP로 보이는 것 확인"
+    },
+    {
+      "techniqueID": "T1595.002",
+      "tactic": "reconnaissance",
+      "color": "#5b6fb3",
+      "enabled": true,
+      "comment": "nmap -sV -sC kioptrix3.com — 서비스/버전 식별, LotusCMS 확인"
+    },
+    {
+      "techniqueID": "T1595.003",
+      "tactic": "reconnaissance",
+      "color": "#5b6fb3",
+      "enabled": true,
+      "comment": "gobuster dir — /gallery/, /phpmyadmin/ 등 디렉토리 발견"
+    },
+    {
+      "techniqueID": "T1190",
+      "tactic": "initial-access",
+      "color": "#2e8b8b",
+      "enabled": true,
+      "comment": "벡터 A: LotusCMS page 파라미터 eval() RCE (CVE-2011-0518) / 벡터 B: Gallery id 파라미터 SQLi (CWE-89)"
+    },
+    {
+      "techniqueID": "T1059",
+      "tactic": "execution",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1059.004",
+      "tactic": "execution",
+      "color": "#c0392b",
+      "enabled": true,
+      "comment": "nc -e /bin/bash 리버스쉘 (www-data) + python pty.spawn TTY 안정화"
+    },
+    {
+      "techniqueID": "T1552",
+      "tactic": "credential-access",
+      "color": "#8e44ad",
+      "enabled": true,
+      "comment": "sqlmap -D gallery -T dev_accounts --dump — 앱 DB에 평문급(솔트 없는 MD5)으로 저장된 자격증명 노출. 정확히 맞는 하위기법 없어 상위 기법으로 매핑"
+    },
+    {
+      "techniqueID": "T1110",
+      "tactic": "credential-access",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1110.002",
+      "tactic": "credential-access",
+      "color": "#8e44ad",
+      "enabled": true,
+      "comment": "sqlmap 자동 MD5 크랙 — dreg/loneferret 평문 복원 (솔트 없어 즉시 크랙)"
+    },
+    {
+      "techniqueID": "T1021",
+      "tactic": "lateral-movement",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1021.004",
+      "tactic": "lateral-movement",
+      "color": "#27ae60",
+      "enabled": true,
+      "comment": "ssh loneferret@... (credential reuse 가설 검증 — www-data 발판 → 사람 계정 전환)"
+    },
+    {
+      "techniqueID": "T1069",
+      "tactic": "discovery",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1069.001",
+      "tactic": "discovery",
+      "color": "#1abc9c",
+      "enabled": true,
+      "comment": "find / -perm -4000 (비표준 SUID ht 식별), sudo -l (NOPASSWD ht 확인)"
+    },
+    {
+      "techniqueID": "T1548",
+      "tactic": "privilege-escalation",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1548.003",
+      "tactic": "privilege-escalation",
+      "color": "#d68910",
+      "enabled": true,
+      "comment": "sudo ht로 /etc/passwd 편집(loneferret UID 1000→0) → 재로그인 후 root. MITRE 공식상 Privilege Escalation·Defense Evasion 두 Tactic에 걸침"
+    }
+  ],
+  "gradient": {
+    "colors": [
+      "#ffffff",
+      "#66b1ff"
+    ],
+    "minValue": 0,
+    "maxValue": 100
+  },
+  "legendItems": [
+    {
+      "label": "Reconnaissance (T1595.*)",
+      "color": "#5b6fb3"
+    },
+    {
+      "label": "Initial Access (T1190)",
+      "color": "#2e8b8b"
+    },
+    {
+      "label": "Execution (T1059.004)",
+      "color": "#c0392b"
+    },
+    {
+      "label": "Credential Access (T1552, T1110.002)",
+      "color": "#8e44ad"
+    },
+    {
+      "label": "Lateral Movement (T1021.004)",
+      "color": "#27ae60"
+    },
+    {
+      "label": "Discovery (T1069.001)",
+      "color": "#1abc9c"
+    },
+    {
+      "label": "Privilege Escalation (T1548.003)",
+      "color": "#d68910"
+    }
+  ],
+  "metadata": [],
+  "links": [],
+  "showTacticRowBackground": true,
+  "tacticRowBackground": "#2c3e50",
+  "selectTechniquesAcrossTactics": true,
+  "selectSubtechniquesWithParent": false
+}
